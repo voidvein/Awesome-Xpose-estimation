@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-26",
-  "total": 399,
+  "updated_at": "2026-11-28",
+  "total": 408,
   "counts": {
     "complete": 67,
-    "figure_pending": 332,
+    "figure_pending": 341,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4395,6 +4395,105 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-25",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "memhand",
+      "category": "Hand",
+      "title": "MemHand: Memory-Enhanced World-Space Hand Motion Reconstruction from Egocentric Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.32876v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-26",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "sparsehps",
+      "category": "Human",
+      "title": "SparseHPS: A Unified Model for Human Pose and Shape Estimation across Depth Cameras and LiDARs",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.26730v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-26",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "unicon3r",
+      "category": "Human",
+      "title": "UniCon3R: Unified Contact-aware 4D Human-Scene Reconstruction from Monocular Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2604.19923v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-26",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "fmpose3d",
+      "category": "Human",
+      "title": "FMPose3D: Monocular 3D Pose Estimation via Flow Matching",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FMPose3D_monocular_3D_pose_estimation_via_flow_matching_CVPR_2026_paper.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-26",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "mvp-motion-prior",
+      "category": "Human",
+      "title": "MvP: Learning Motion Prior for Diffusion-Based 3D Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/TPAMI.2026.3751442",
+      "reading_level": "primary_abstract",
+      "figure_status": "architecture_not_located",
+      "reviewed_at": "2026-11-26",
+      "figure_note": "链接为论文索引及摘要；未确认架构图。"
+    },
+    {
+      "id": "cohere4d",
+      "category": "Human",
+      "title": "COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human–Scene Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.32482v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-28",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "physhandi",
+      "category": "Hand",
+      "title": "PhysHanDI: Physics-Based Reconstruction of Hand-Deformable Object Interactions",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.mlr.press/v306/lee26ao.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-28",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "trgv2",
+      "category": "Head",
+      "title": "Bidirectional Regression for Monocular 6DoF Head Pose Estimation and Reference System Alignment",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1016/j.patcog.2026.113585",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-28",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "radpose",
+      "category": "Human",
+      "title": "RadPose: ISAC-based RF 3D Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.01400v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-28",
       "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     }
   ]

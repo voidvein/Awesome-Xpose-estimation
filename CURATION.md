@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-11-26。共 399 篇，已展开 399 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-11-28。共 408 篇，已展开 408 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -410,3 +410,12 @@
 - [BBoxMaskPose v2: Expanding Mutual Conditioning to 3D](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=bboxmaskpose-v2)
 - [AbdHPE: Learning Abductive Relationships for Human Pose Estimation via Syntactic Holistic Perception](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=abdhpe)
 - [WorldPose: A World Cup Dataset for Global 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=worldpose)
+- [MemHand: Memory-Enhanced World-Space Hand Motion Reconstruction from Egocentric Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand)
+- [SparseHPS: A Unified Model for Human Pose and Shape Estimation across Depth Cameras and LiDARs](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sparsehps)
+- [UniCon3R: Unified Contact-aware 4D Human-Scene Reconstruction from Monocular Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unicon3r)
+- [FMPose3D: Monocular 3D Pose Estimation via Flow Matching](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d)
+- [MvP: Learning Motion Prior for Diffusion-Based 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mvp-motion-prior)
+- [COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human–Scene Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cohere4d)
+- [PhysHanDI: Physics-Based Reconstruction of Hand-Deformable Object Interactions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=physhandi)
+- [Bidirectional Regression for Monocular 6DoF Head Pose Estimation and Reference System Alignment](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2)
+- [RadPose: ISAC-based RF 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=radpose)

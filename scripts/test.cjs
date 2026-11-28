@@ -145,6 +145,15 @@ assert.equal(paperPipeline({pipeline:{steps:[{title:'one',description:'text'},{t
 const pipelinePapers=papers.filter(p=>p.pipeline);
 const verifiedAuthorPdf=/^https:\/\/(?:faculty\.cc\.gatech\.edu\/~hic\/CS7616\/Papers\/Yang-Ramanan-2013|www\.cs\.toronto\.edu\/~fleet\/research\/Papers\/handTrackerPAMI|www\.ece\.ualberta\.ca\/~lcheng5\/papers\/XuEtAl_IJCV16|collomosse\.com\/pubs\/Gilbert-IJCV-2019|vision\.imar\.ro\/human3\.6m\/pami-h36m|www\.microsoft\.com\/en-us\/research\/wp-content\/uploads\/2016\/(?:02\/BodyPartRecognition|04\/iccv_2015_camready))\.pdf#page=\d+$/;
 const publisherPreviews=new Map([
+ ["cohere4d", new Set(["https://arxiv.org/html/2611.32482v1#S3", "https://arxiv.org/html/2611.32482v1#S4.SS3", "https://wangzhumei.github.io/cohere4D/", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rich"])],
+ ["physhandi", new Set(["https://arxiv.org/html/2605.09538v1#S3", "https://arxiv.org/html/2605.09538v1#S4.SS2", "https://proceedings.mlr.press/v306/lee26ao.html", "https://jyunlee.github.io/projects/physhandi/"])],
+ ["trgv2", new Set(["https://arxiv.org/html/2407.14136v2#S3", "https://arxiv.org/html/2407.14136v2#S4", "https://research.birmingham.ac.uk/en/publications/bidirectional-regression-for-monocular-6dof-head-pose-estimation--2/", "https://arxiv.org/abs/2407.14136v1"])],
+ ["radpose", new Set(["https://arxiv.org/html/2611.01400v1#S4", "https://arxiv.org/html/2611.01400v1#S5", "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=radpose"])],
+ ["memhand", new Set(["https://arxiv.org/html/2611.32876v1#S3", "https://arxiv.org/html/2611.32876v1#S4.SS3", "https://arxiv.org/html/2611.32876v1#S4.SS6", "https://github.com/IRMVLab/MemHand", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"])],
+ ["sparsehps", new Set(["https://arxiv.org/html/2611.26730v2#S3", "https://arxiv.org/html/2611.26730v2#S4", "https://arxiv.org/html/2611.26730v2#S5", "https://ghostlate.github.io/SparseHPS/", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=form-hoi"])],
+ ["unicon3r", new Set(["https://arxiv.org/html/2604.19923v2#S3", "https://arxiv.org/html/2604.19923v2#S4", "https://arxiv.org/html/2604.19923v2#S5", "https://neurips.cc/Downloads/2026", "https://surtantheta.github.io/UniCon3R/", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rich"])],
+ ["fmpose3d", new Set(["https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_FMPose3D_monocular_3D_pose_estimation_via_flow_matching_CVPR_2026_paper.pdf#page=4", "https://arxiv.org/html/2602.05755v1#S3"])],
+ ["mvp-motion-prior", new Set(["https://pubmed.ncbi.nlm.nih.gov/42993644/", "https://doi.org/10.1109/TPAMI.2026.3751442"])],
  ["horcrux",new Set(["https://shpark97.github.io/horcrux/"])],
  ["cadence-whole-body",new Set(["https://github.com/keniel123/cadence#license"])],
  ["bboxmaskpose-v2",new Set(["https://mirapurkrabek.github.io/BBox-Mask-Pose/static/pdfs/IJCV26-BBoxMaskPose-v2.pdf#page=5", "https://mirapurkrabek.github.io/BBox-Mask-Pose/static/pdfs/IJCV26-BBoxMaskPose-v2.pdf#page=15", "https://huggingface.co/datasets/vrg-prague/OCHuman-Pose"])],
@@ -210,8 +219,8 @@ assert.equal(ccfTier(fresh['bboxmaskpose-v2']),'A');
 assert.equal(ccfTier(fresh.abdhpe),'B');
 assert.equal(ccfTier(fresh.worldpose),'B');
 assert.equal(fresh.worldpose.year,2024);
-const nov26Home=fs.readFileSync(path.join(__dirname,root,'index.html'),'utf8');
 for (const id of ['horcrux','cadence-whole-body','bboxmaskpose-v2','abdhpe','worldpose']) {
- assert.ok(nov26Home.includes('href="#paper='+id+'"'));
  assert.ok(markdown.includes('#paper='+id));
 }
+
+assert.doesNotMatch(fs.readFileSync(path.join(__dirname,root,'index.html'),'utf8'), /aria-label=["']最近更新["']/u, 'Catalog must not show a daily update banner');

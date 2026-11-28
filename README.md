@@ -4,7 +4,16 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
-## 最近更新 · 2026-11-26（UTC+8）
+## 最近更新 · 2026-11-28（UTC+8）
+
+- **新增 4 篇：** [COHERE4D](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cohere4d) · [PhysHanDI](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=physhandi) · [TRGv2](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2) · [RadPose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=radpose)。当前共 408 篇。
+- **更新 2 个已有详情：** [TRG](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trg) · [ReVA-HPE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=reva-hpe)。
+
+### 2026-11-27
+
+- **新增 5 篇：** [MemHand](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=memhand) · [SparseHPS](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sparsehps) · [UniCon3R](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unicon3r) · [FMPose3D](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fmpose3d) · [MvP](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mvp-motion-prior)。当前共 404 篇。MvP 为 TPAMI 在线优先，UniCon3R 已列入 NeurIPS 名录。
+
+### 2026-11-26
 
 - **新增 5 篇：** [BBoxMaskPose v2](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=bboxmaskpose-v2) · [AbdHPE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=abdhpe) · [HORCRUX](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=horcrux) · [CADENCE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cadence-whole-body) · [WorldPose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=worldpose)。当前共 399 篇。HORCRUX 与 CADENCE 是预印本；WorldPose 是 ECCV 历史补录。
 
@@ -47,12 +56,14 @@ Serve the repository root with `python -m http.server 8000`.
 
 ### Head
 
+- [code](https://github.com/asw91666/TRGv2_PR26_Released) **[Bidirectional Regression for Monocular 6DoF Head Pose Estimation and Reference System Alignment](https://doi.org/10.1016/j.patcog.2026.113585)** · Pattern Recognition 2026 · Published · 3D. TRGv2 以投影约束联合估计头部 6DoF 和人脸几何，并单独核对跨库参考系偏差。
+
 - **[Mitigating Data Imbalance in Head Pose Estimation Through Diffusion Model Generated Synthetic Data with Pose Reference](https://doi.org/10.3390/app162110839)** — Applied Sciences 2026 · Published · 3D. 用姿态参考控制人脸图像生成，补充少见头部朝向，再由已有模型为合成图重新标注并训练头部旋转估计器。收益随真实测试域和训练组合变化。
 
 - **[RRL: reciprocity relationship learning with rotation-adaptive transformers for accurate head pose estimation](https://doi.org/10.1016/j.ins.2026.124033)** — Information Sciences 2027 · Published · 3D. RRL 通过自适应训练特征融合和面部结构互易性建模，利用不同脸部区域在转头时的联动线索估计三维头部朝向。
 - [code](https://github.com/hnuzhy/SemiUHPE) **[Semi-Supervised Unconstrained Head Pose Estimation in the Wild](https://doi.org/10.1109/TPAMI.2025.3631642)** — TPAMI 2026 · Published · 3D. 利用未标注野外头部图像进行半监督全范围旋转估计；预印本首发于 2024 年，正式发表于 TPAMI 2026 年第 48 卷第 3 期。
 - **[Coordinate Singularities Break Conformal Coverage for Gaze and Head Pose](https://link.springer.com/chapter/10.1007/978-3-032-37252-9_17)** — ECCV 2026 · Published · 3D. 校准已有视线与头姿模型的三维预测集合。以流形测地距离代替欧拉角残差，可减少高俯仰区域被整体覆盖率掩盖的漏覆盖。
-- [code](https://github.com/VasilikiVas/ReVA-HPE) **[ReVA-HPE: Relative 6DoF Head Pose Estimation with Synthetic Pose Supervision and Personalized Virtual Anchors](https://arxiv.org/abs/2611.03283)** — arXiv; accepted WACV 2027 (author-reported) 2026 · Preprint · 3D. 利用个性化虚拟参考图像进行相对 6DoF 估计，减少对真实参考图像已知姿态的依赖。
+- [code](https://github.com/VasilikiVas/ReVA-HPE) **[ReVA-HPE: Relative 6DoF Head Pose Estimation with Synthetic Pose Supervision and Personalized Virtual Anchors](https://arxiv.org/abs/2611.03283)** — WACV 2027 · Accepted（官方接收，预印本 2026） · 3D. 利用个性化虚拟参考图像进行相对 6DoF 估计，减少对真实参考图像已知姿态的依赖。
 - [code](https://github.com/asirigawesha/STAGNet) **[STAG-Net: Structure-Aware Attention over Landmark Groups for Lightweight Head Pose Estimation](https://arxiv.org/abs/2611.07828)** — arXiv 2026 · Preprint · 3D. 基于关键点分组和结构注意力进行轻量头姿回归，面向低计算成本部署。
 - [code](https://github.com/VasilikiVas/vggt-hpe) **[VGGT-HPE: Reframing Head Pose Estimation as Relative Pose Prediction](https://openaccess.thecvf.com/content/CVPR2026W/ABAW/html/Vasileiou_VGGT-HPE_Reframing_Head_Pose_Estimation_as_Relative_Pose_Prediction_CVPRW_2026_paper.html)** — CVPR 2026 ABAW Workshop · Published · 3D. 将绝对头姿回归改写为相对于已知姿态参考图像的几何变换预测；以合成数据微调几何基础模型。
 - [code](https://github.com/Kartik-3004/facexformer) **[FaceXFormer: A Unified Transformer for Facial Analysis](https://openaccess.thecvf.com/content/ICCV2025/html/Narayan_FaceXFormer_A_Unified_Transformer_for_Facial_Analysis_ICCV_2025_paper.html)** — ICCV 2025 · Published · 2D / 3D. 统一人脸分析 Transformer，覆盖关键点、头姿、人脸解析及属性等多任务。
@@ -161,6 +172,10 @@ Serve the repository root with `python -m http.server 8000`.
 - **[Head Pose Estimation in Computer Vision: A Survey](https://doi.org/10.1109/TPAMI.2008.106)** — TPAMI 2009 · Published · 3D. 提供非约束头姿估计的历史脉络与方法比较，可作为深度学习前研究的入口。
 
 ### Hand
+
+- **[PhysHanDI: Physics-Based Reconstruction of Hand-Deformable Object Interactions](https://proceedings.mlr.press/v306/lee26ao.html)** · ICML 2026 · Published · 3D. 从稀疏 RGB-D 重建手部和可变形物体，用逆物理更新初始手部网格。
+
+- **[MemHand: Memory-Enhanced World-Space Hand Motion Reconstruction from Egocentric Videos](https://arxiv.org/abs/2611.32876v1)** · arXiv 2026 · Preprint · 3D. MemHand 从第一视角视频恢复双手的公制世界坐标轨迹。短期记忆补遮挡和出画，长期记忆用于尺度校准。
 
 - **[Generalizable Feed-Forward 3D Hand-Object Reconstruction with Coarse-to-Fine Contact Estimation](https://arxiv.org/abs/2611.31812v1)** — arXiv 2026 · Preprint · 3D. HORCRUX 用物体网格与手部图像特征联合估计三维姿态，再用重建几何将接触细化到手表面区域。
 
@@ -308,6 +323,14 @@ Serve the repository root with `python -m http.server 8000`.
 - **[Model-Based 3D Hand Pose Estimation from Monocular Video](https://doi.org/10.1109/TPAMI.2011.33)** — TPAMI 2011 · Published · 3D. 展示利用明暗和时序纹理连续性进行生成式手跟踪的路径，强调遮挡边界项的重要性。
 
 ### Human
+
+- **[COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human–Scene Reconstruction](https://arxiv.org/abs/2611.32482v1)** · arXiv 2026 · Preprint · 3D. COHERE4D 对齐人体可见表面与场景点图，把两套预训练模型的结果放入同一公制世界。
+- **[RadPose: ISAC-based RF 3D Human Pose Estimation](https://arxiv.org/abs/2611.01400v1)** · WACV 2027 · Accepted · 3D. RadPose 从连续射频点云估计人体三维关节，并用图网络细化骨架结构。
+
+- **[SparseHPS: A Unified Model for Human Pose and Shape Estimation across Depth Cameras and LiDARs](https://arxiv.org/abs/2611.26730v2)** · arXiv 2026 · Preprint · 3D. SparseHPS 用一套稀疏体素模型从深度相机或 LiDAR 点云估计 SMPL-X，并可加入前七帧历史。
+- **[UniCon3R: Unified Contact-aware 4D Human-Scene Reconstruction from Monocular Video](https://arxiv.org/abs/2604.19923v2)** · NeurIPS 2026 · Accepted · 3D. UniCon3R 从单目视频同时恢复场景和人体，把估计的人体接触反馈给 SMPL-X 姿态回归。
+- [code](https://github.com/AdaptiveMotorControlLab/FMPose3D) **[FMPose3D: Monocular 3D Pose Estimation via Flow Matching](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FMPose3D_monocular_3D_pose_estimation_via_flow_matching_CVPR_2026_paper.html)** · CVPR 2026 · Published · 3D. FMPose3D 以 2D 关节为条件生成多种可行 3D 骨架，再按重投影误差聚合。
+- **[MvP: Learning Motion Prior for Diffusion-Based 3D Human Pose Estimation](https://doi.org/10.1109/TPAMI.2026.3751442)** · TPAMI 2026 · Published · 3D. MvP 分别去噪关键帧姿态与帧间关节位移，再做端点校正，兼顾空间骨架与连续运动。
 
 - [code](https://github.com/keniel123/cadence) **[CADENCE: Temporally Coherent Whole-Body Human Mesh Recovery that Preserves Expressive Hand Motion](https://arxiv.org/abs/2611.26783v1)** — arXiv 2026 · Preprint · 3D. CADENCE 在整身网格恢复中使用高分辨率手部特征，再按关节与帧学习时序滤波，减少抖动并尽量保留快速手势。
 - [code](https://github.com/MiraPurkrabek/BBoxMaskPose) **[BBoxMaskPose v2: Expanding Mutual Conditioning to 3D](https://doi.org/10.1007/s11263-026-03113-6)** — IJCV 2026 · Published · 2D. 通过人体检测、二维关键点和实例掩码的迭代互相提示，拆分拥挤场景中的遮挡人物，并把掩码传给下游三维模型。
