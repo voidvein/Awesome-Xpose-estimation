@@ -145,6 +145,14 @@ assert.equal(paperPipeline({pipeline:{steps:[{title:'one',description:'text'},{t
 const pipelinePapers=papers.filter(p=>p.pipeline);
 const verifiedAuthorPdf=/^https:\/\/(?:faculty\.cc\.gatech\.edu\/~hic\/CS7616\/Papers\/Yang-Ramanan-2013|www\.cs\.toronto\.edu\/~fleet\/research\/Papers\/handTrackerPAMI|www\.ece\.ualberta\.ca\/~lcheng5\/papers\/XuEtAl_IJCV16|collomosse\.com\/pubs\/Gilbert-IJCV-2019|vision\.imar\.ro\/human3\.6m\/pami-h36m|www\.microsoft\.com\/en-us\/research\/wp-content\/uploads\/2016\/(?:02\/BodyPartRecognition|04\/iccv_2015_camready))\.pdf#page=\d+$/;
 const publisherPreviews=new Map([
+ ["dimhand", new Set(["https://hanlingzhan.github.io/DimHand/", "https://hanlingzhan.github.io/DimHand/supp.pdf", "https://2026.acmmm.org/site/technical-programme.html", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dimhand"])],
+ ["vera-hand", new Set(["https://gibranbenitez.github.io/VERA_Hand/", "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers", "https://github.com/GibranBenitez/VERA-Hand#quick-start", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=vera-hand"])],
+ ["orpose", new Set(["https://link.springer.com/article/10.1007/s11548-026-03610-6", "https://arxiv.org/html/2601.15918v1", "https://github.com/aelvyr/ORPose", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=orpose"])],
+ ["cs-vit", new Set(["https://arxiv.org/html/2609.24424v2#S3", "https://arxiv.org/html/2609.24424v2#S4", "https://arxiv.org/html/2609.24424v2#A4.SS2", "https://github.com/Mine268/CS-ViT"])],
+ ["fhtp", new Set(["https://kuai-lab.github.io/bmvc2023fhtp/", "https://arxiv.org/html/2609.34149v1#S5", "https://arxiv.org/html/2609.34149v1#A1", "https://github.com/kuai-lab/functional_hand_type"])],
+ ["egosurghands", new Set(["https://egosurghands.github.io/", "https://arxiv.org/html/2611.27101v1#S5", "https://arxiv.org/html/2611.27101v1#S5.T2", "https://github.com/monk1337/EgoSurgHands#known-fixes", "https://neurips.cc/virtual/2026/poster/139540", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egosurghands"])],
+ ["hopformer", new Set(["https://arxiv.org/html/2606.30598v1#S4", "https://arxiv.org/html/2606.30598v1#S5", "https://sid2697.github.io/epic-contact/", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=epic-contact"])],
+ ["egohandicl", new Set(["https://arxiv.org/html/2601.19850v1#S3", "https://arxiv.org/html/2601.19850v1#S4", "https://egohandbench.github.io/leaderboard.html", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ego-exo4d"])],
  ["cohere4d", new Set(["https://arxiv.org/html/2611.32482v1#S3", "https://arxiv.org/html/2611.32482v1#S4.SS3", "https://wangzhumei.github.io/cohere4D/", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rich"])],
  ["physhandi", new Set(["https://arxiv.org/html/2605.09538v1#S3", "https://arxiv.org/html/2605.09538v1#S4.SS2", "https://proceedings.mlr.press/v306/lee26ao.html", "https://jyunlee.github.io/projects/physhandi/"])],
  ["trgv2", new Set(["https://arxiv.org/html/2407.14136v2#S3", "https://arxiv.org/html/2407.14136v2#S4", "https://research.birmingham.ac.uk/en/publications/bidirectional-regression-for-monocular-6dof-head-pose-estimation--2/", "https://arxiv.org/abs/2407.14136v1"])],
@@ -224,3 +232,14 @@ for (const id of ['horcrux','cadence-whole-body','bboxmaskpose-v2','abdhpe','wor
 }
 
 assert.doesNotMatch(fs.readFileSync(path.join(__dirname,root,'index.html'),'utf8'), /aria-label=["']最近更新["']/u, 'Catalog must not show a daily update banner');
+
+assert.equal(ccfTier(fresh.hopformer),'B');
+assert.equal(ccfTier(fresh.egohandicl),'');
+for(const id of ['hopformer','egohandicl']) assert.ok(markdown.includes('#paper='+id));
+
+assert.equal(ccfTier(fresh['cs-vit']),'A');
+assert.equal(ccfTier(fresh.fhtp),'C');
+assert.equal(ccfTier(fresh.egosurghands),'');
+
+assert.equal(ccfTier(fresh.dimhand),'A');
+assert.equal(ccfTier(fresh['vera-hand']),'');

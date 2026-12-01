@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-28",
-  "total": 408,
+  "updated_at": "2026-12-01",
+  "total": 416,
   "counts": {
     "complete": 67,
-    "figure_pending": 341,
+    "figure_pending": 349,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4495,6 +4495,94 @@
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-28",
       "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "hopformer",
+      "category": "Hand",
+      "title": "Towards in-the-wild Egocentric 3D Hand-Object Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://link.springer.com/chapter/10.1007/978-3-032-37595-7_2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-29",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "egohandicl",
+      "category": "Hand",
+      "title": "EgoHandICL: Egocentric 3D Hand Reconstruction with In-Context Learning",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3a7cb31c8f4fa170aaa38f0e28d6042e-Abstract-Conference.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-29",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "cs-vit",
+      "category": "Hand",
+      "title": "Estimating Accurate Hand Pose in Camera Space with Vision Transformer",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1145/3767308.3836423",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-30",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "fhtp",
+      "category": "Hand",
+      "title": "Functional Hand Type Prior for 3D Hand Pose Estimation and Action Recognition from Egocentric View Monocular Videos",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.bmvc2023.org/193/",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-30",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "egosurghands",
+      "category": "Hand",
+      "title": "EgoSurgHands: An Egocentric 3D Hand Pose Dataset & Benchmark for Open Surgery Training",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.27101v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-11-30",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "dimhand",
+      "category": "Hand",
+      "title": "DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1145/3767308.3835262",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-01",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "vera-hand",
+      "category": "Hand",
+      "title": "VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2610.32517",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-01",
+      "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "orpose",
+      "category": "Hand",
+      "title": "A multi-view pipeline and benchmark dataset for 3D hand pose estimation in surgery",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/s11548-026-03610-6",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-01",
+      "figure_note": "原文方法链接；未嵌入素材。"
     }
   ]
 }

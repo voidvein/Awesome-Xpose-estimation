@@ -4,7 +4,19 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
-## 最近更新 · 2026-11-28（UTC+8）
+## 最近更新 · 2026-12-01（UTC+8）
+
+- 新增 3 篇：[dimhand](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dimhand) · [vera-hand](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vera-hand) · [orpose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpose)。共 416 篇。
+
+### 2026-11-30
+
+- 新增 3 篇：[CS-ViT](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cs-vit) · [FHTP](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fhtp) · [EgoSurgHands](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egosurghands)。共 413 篇。
+
+### 2026-11-29
+
+- 新增 2 篇：[HOPformer](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hopformer) · [EgoHandICL](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl)。共 410 篇。
+
+### 2026-11-28
 
 - **新增 4 篇：** [COHERE4D](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cohere4d) · [PhysHanDI](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=physhandi) · [TRGv2](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2) · [RadPose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=radpose)。当前共 408 篇。
 - **更新 2 个已有详情：** [TRG](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trg) · [ReVA-HPE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=reva-hpe)。
@@ -172,6 +184,17 @@ Serve the repository root with `python -m http.server 8000`.
 - **[Head Pose Estimation in Computer Vision: A Survey](https://doi.org/10.1109/TPAMI.2008.106)** — TPAMI 2009 · Published · 3D. 提供非约束头姿估计的历史脉络与方法比较，可作为深度学习前研究的入口。
 
 ### Hand
+
+- [code](https://github.com/HanlingZhan/DimHand) **[DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions](https://doi.org/10.1145/3767308.3835262)** · ACM MM 2026 · Published · 3D. DimHand 采集弱光下的动态手部姿态；DimNet 从低光 RGB 直接回归三维手。
+- [code](https://github.com/GibranBenitez/VERA-Hand) **[VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos](https://arxiv.org/abs/2610.32517)** · WACV 2026 · Accepted · 2D. VERA-Hand 用人工核验的第三人称手部关键点评测手部检测、定位、左右手和时序稳定性。
+- [code](https://github.com/aelvyr/ORPose) **[A multi-view pipeline and benchmark dataset for 3D hand pose estimation in surgery](https://doi.org/10.1007/s11548-026-03610-6)** · IJCARS 2026 · Published · 3D. ORPose 用外部固定多视角 RGB 重建模拟手术环境中的三维手部姿态。
+
+- [code](https://github.com/Mine268/CS-ViT) **[Estimating Accurate Hand Pose in Camera Space with Vision Transformer](https://doi.org/10.1145/3767308.3836423)** · ACM MM 2026 · Published · 3D. CS-ViT 以检测框和相机内参编码透视信息，联合估计相机坐标系中的手部关节与腕部位置。
+- [code](https://github.com/kuai-lab/functional_hand_type) **[Functional Hand Type Prior for 3D Hand Pose Estimation and Action Recognition from Egocentric View Monocular Videos](https://proceedings.bmvc2023.org/193/)** · BMVC 2023 · Published · 3D. FHTP 将手的功能类型加入单目第一视角 3D 手部姿态与动作联合建模。
+- [code](https://github.com/monk1337/EgoSurgHands) **[EgoSurgHands: An Egocentric 3D Hand Pose Dataset & Benchmark for Open Surgery Training](https://arxiv.org/abs/2611.27101v1)** · NeurIPS Datasets and Benchmarks 2026 · Accepted · 3D. EgoSurgHands 在模拟手术场景比较零样本手部估计和残差适配，并显式区分对齐与相机空间误差。
+
+- [code](https://github.com/Sid2697/HOPformer) **[Towards in-the-wild Egocentric 3D Hand-Object Pose Estimation](https://link.springer.com/chapter/10.1007/978-3-032-37595-7_2)** · ECCV 2026 · Published · 3D. HOPformer 将手部几何作为物体解码的先验，从第一视角 RGB 同时预测双手与物体姿态。
+- [code](https://github.com/Nicous20/EgoHandICL) **[EgoHandICL: Egocentric 3D Hand Reconstruction with In-Context Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3a7cb31c8f4fa170aaa38f0e28d6042e-Abstract-Conference.html)** · ICLR 2026 · Published · 3D. EgoHandICL 检索与当前遮挡、交互情境相近的示例，再细化粗略的手部网格。
 
 - **[PhysHanDI: Physics-Based Reconstruction of Hand-Deformable Object Interactions](https://proceedings.mlr.press/v306/lee26ao.html)** · ICML 2026 · Published · 3D. 从稀疏 RGB-D 重建手部和可变形物体，用逆物理更新初始手部网格。
 
