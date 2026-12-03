@@ -4,7 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
-## 最近更新 · 2026-12-02（UTC+8）
+## 最近更新 · 2026-12-03（UTC+8）
+
+- 新增 [sdpose-ood-liang](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sdpose-ood-liang) · [adccr](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=adccr) · [whip](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=whip) · [genhoi](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=genhoi)，共 423 篇。
+
+### 2026-12-02
 
 - 新增 AlignHand、InsHaPE、2S-SGCN，共 419 篇；更正 VERA-Hand 录用年份。
 
@@ -193,6 +197,7 @@ Serve the repository root with `python -m http.server 8000`.
 
 - **[AlignHand: Multi-View Hand Reconstruction from a Frozen Monocular Prior](https://arxiv.org/abs/2611.28979v1)** · arXiv 2026 · Preprint · 3D. 把冻结单目模型的输出对齐至共享坐标，再融合为标定多视角手网格。
 - **[Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning](https://arxiv.org/abs/2611.29163v1)** · arXiv 2026 · Preprint · 3D. 从深度估计三维手姿，研究手指结构持续缺失时的形状推断。
+- **[GenHOI: Generalized Hand-Object Pose Estimation with Occlusion Awareness](https://doi.org/10.1007/978-3-032-37324-3_37)** · ECCV 2026 · Published · 3D. 用层次描述和遮挡建模从单张 RGB 恢复手与物体姿态，并用手几何约束物体。
 
 - [code](https://github.com/HanlingZhan/DimHand) **[DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions](https://doi.org/10.1145/3767308.3835262)** · ACM MM 2026 · Published · 3D. DimHand 采集弱光下的动态手部姿态；DimNet 从低光 RGB 直接回归三维手。
 - [code](https://github.com/GibranBenitez/VERA-Hand) **[VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos](https://arxiv.org/abs/2610.32517)** · WACV 2027 · Accepted · 2D. VERA-Hand 用人工核验的第三人称手部关键点评测手部检测、定位、左右手和时序稳定性。
@@ -355,6 +360,10 @@ Serve the repository root with `python -m http.server 8000`.
 - **[Model-Based 3D Hand Pose Estimation from Monocular Video](https://doi.org/10.1109/TPAMI.2011.33)** — TPAMI 2011 · Published · 3D. 展示利用明暗和时序纹理连续性进行生成式手跟踪的路径，强调遮挡边界项的重要性。
 
 ### Human
+
+- [code](https://github.com/T-S-Liang/SDPose-OOD) **[SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation](https://arxiv.org/abs/2509.24980v4)** · WACV 2027 · Accepted · 2D. 借用 Stable Diffusion 图像先验进行二维人体关键点估计，训练加 RGB 重建任务，推理只运行一次姿态分支。
+- [code](https://github.com/kkNewW/ADCCR) **[ADCCR: Adaptive Description Composition and Coarse-to-Fine Refinement for Language-Guided Human Keypoint Localization](https://www.mdpi.com/2313-7673/11/11/779)** · Biomimetics 2026 · Published · 2D. 组合关节名称及可选线索，再用局部热图校正粗定位，降低同义改写对二维关节预测的影响。
+- [code](https://github.com/abcamiletto/whip) **[Towards Real-World Wearable Motion Reconstruction](https://doi.org/10.1007/978-3-032-37281-9_17)** · ECCV 2026 · Published · 3D. 条件流模型接收多种穿戴设备的任意可用子集，输出全身三维动作。
 
 - **[COHERE4D: Training-Free Dense Surface Alignment for Coherent Metric 4D Human–Scene Reconstruction](https://arxiv.org/abs/2611.32482v1)** · arXiv 2026 · Preprint · 3D. COHERE4D 对齐人体可见表面与场景点图，把两套预训练模型的结果放入同一公制世界。
 - **[RadPose: ISAC-based RF 3D Human Pose Estimation](https://arxiv.org/abs/2611.01400v1)** · WACV 2027 · Accepted · 3D. RadPose 从连续射频点云估计人体三维关节，并用图网络细化骨架结构。

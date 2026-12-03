@@ -1014,13 +1014,15 @@
       "method": "由无标注注册图像重建个性化头像并渲染已知姿态的虚拟锚点；多锚点共识估计旋转，真实锚点经关键点 PnP 提供平移参考，预测深度归一化相对平移。",
       "inputs_outputs": "同一个人的注册图像及查询图像；输出相机坐标系中的旋转与度量平移。",
       "contribution": "用合成位姿监督和个性化虚拟锚点消除真实锚点姿态真值要求，并提供将锚点库成本摊到注册阶段的高效变体。",
-      "limitations": "摘要明确说明 FaMoS 上的旋转结果以近正脸注册图像为条件；高效变体存在一定精度牺牲。 WACV 2027 官方名单已列入；未核验正式论文集。",
+      "limitations": "摘要明确说明 FaMoS 上的旋转结果以近正脸注册图像为条件；高效变体存在一定精度牺牲。 WACV 2027 官方名单已列入；未核验正式论文集。 FaMoS 限相机 0 的 188 个查询（10 人）；6DoF 参考由注册网格经刚性对齐导出。表 2 默认首帧为 3.78°／29.13 mm；表 5 真值角度选近正面帧是诊断子集，覆盖 84.57%，不要与默认整组混算。",
       "sources": [
         "https://arxiv.org/abs/2611.03283",
         "https://arxiv.org/html/2611.03283v1",
         "https://arxiv.org/html/2611.03283v1#S1.F2",
         "https://github.com/VasilikiVas/ReVA-HPE",
-        "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+        "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=famos",
+        "https://github.com/VasilikiVas/ReVA-HPE/blob/main/protocols/famos_188_query_keys.csv"
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据所列版本摘要、方法相关正文及图示或算法整理；未进行全文实验复核或独立复现，不将未核实的局限写成论文结论。",
@@ -33778,7 +33780,8 @@
         "https://arxiv.org/html/2406.04659v1#S3",
         "https://arxiv.org/html/2406.04659v1#S5",
         "https://github.com/kennethwdk/LocLLM",
-        "https://arxiv.org/html/2406.04659v1#S3.F2"
+        "https://arxiv.org/html/2406.04659v1#S3.F2",
+        "https://www.mdpi.com/2313-7673/11/11/779"
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "定向核对原文方法与讨论/局限段落；未复现，也不是全文逐段复核。 本轮定向核对 2406.04659v1 的方法结构、训练/推理路径和图示；不是全文实验复核或独立复现。",
@@ -43758,6 +43761,437 @@
       "version": "2025",
       "caption": "读图时区分输入、表征、中间估计与输出。",
       "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    }
+  },
+  {
+    "id": "adccr",
+    "title": "ADCCR: Adaptive Description Composition and Coarse-to-Fine Refinement for Language-Guided Human Keypoint Localization",
+    "authors": [
+      "Kuokuo Zhang",
+      "Nan Xu",
+      "Xi Li",
+      "Hai Liu",
+      "Fei Wang",
+      "Zhenhua Xiao"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "Biomimetics",
+    "status": "Published",
+    "url": "https://www.mdpi.com/2313-7673/11/11/779",
+    "summary": "组合关节名称及可选线索，再用局部热图校正粗定位，降低同义改写对二维关节预测的影响。",
+    "tags": [
+      "LocLLM",
+      "prompt robustness",
+      "human keypoint",
+      "top-down"
+    ],
+    "doi": "10.3390/biomimetics11110779",
+    "code": "https://github.com/kkNewW/ADCCR",
+    "code_provenance": {
+      "url": "https://github.com/kkNewW/ADCCR",
+      "source": "https://github.com/kkNewW/ADCCR",
+      "verified_at": "2026-12-03",
+      "note": "作者仓库与可用性说明已核对，未运行。"
+    },
+    "analysis": {
+      "problem": "描述的措辞会变，目标关节不变；粗坐标预测也不够精细。",
+      "method": "保留目标名，按可靠性选择解剖、相对关系和外观提示；生成粗坐标并用局部热图细化。",
+      "inputs_outputs": "RGB 人体框裁剪和关节描述；输出原图二维关键点。",
+      "contribution": "COCO 验证集固定真值人框。表 13 的五次训练均值中 ADCCR 80.1 AP，作者本地重训的 LocLLM 77.3；表 14 换未见同义描述后为 79.8 和 75.1。",
+      "limitations": "测试的是同一目标的措辞变化，并非任意新关节；使用真值人框，指标不含人检误差。Human-Art 也是给定真值框，不横比不同框源的结果。",
+      "sources": [
+        "https://www.mdpi.com/2313-7673/11/11/779",
+        "https://github.com/kkNewW/ADCCR",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对正式发表记录及作者稿方法与指定表格，未复跑。",
+      "verified_at": "2026-12-03"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "组合关节名称及可选线索，再用局部热图校正粗定位，降低同义改写对二维关节预测的影响。",
+      "steps": [
+        {
+          "title": "构造提示",
+          "description": "固定关节名，生成多颗粒度的可选描述。"
+        },
+        {
+          "title": "挑选线索",
+          "description": "评价解剖、关系和外观描述可靠性。"
+        },
+        {
+          "title": "给出粗坐标",
+          "description": "用条件化图像表征定位所问关节。"
+        },
+        {
+          "title": "细化坐标",
+          "description": "在局部区域生成热图并回映原图。"
+        }
+      ],
+      "training": "对定位、线索选择和局部热图进行监督。",
+      "inference": "需给定人体实例；保持关键点语义不变才是表 14 的协议。",
+      "figure_reading": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "正式论文及表 13–14",
+          "url": "https://www.mdpi.com/2313-7673/11/11/779"
+        },
+        {
+          "label": "作者实现",
+          "url": "https://github.com/kkNewW/ADCCR"
+        },
+        {
+          "label": "Human-Art 数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art"
+        }
+      ],
+      "reviewed_at": "2026-12-03"
+    },
+    "figure": {
+      "source": "https://www.mdpi.com/2313-7673/11/11/779",
+      "figure_number": "Figure 4",
+      "version": "Biomimetics 2026",
+      "caption": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    }
+  },
+  {
+    "id": "genhoi",
+    "title": "GenHOI: Generalized Hand-Object Pose Estimation with Occlusion Awareness",
+    "authors": [
+      "Hui Yang",
+      "Wei Sun",
+      "Jian Liu",
+      "Jian Xiao",
+      "Tao Xie",
+      "Hossein Rahmani",
+      "Ajmal Mian",
+      "Nicu Sebe",
+      "Gim Hee Lee"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "url": "https://doi.org/10.1007/978-3-032-37324-3_37",
+    "summary": "用层次描述和遮挡建模从单张 RGB 恢复手与物体姿态，并用手几何约束物体。",
+    "tags": [
+      "hand-object",
+      "occlusion",
+      "DexYCB",
+      "text priors"
+    ],
+    "doi": "10.1007/978-3-032-37324-3_37",
+    "analysis": {
+      "problem": "手物彼此遮挡，未见的被抓物体难以直接定位。",
+      "method": "语言先验描述物、手和交互；遮蔽训练融合视觉与三维表征，再使用估计手几何约束物体。",
+      "inputs_outputs": "单张 RGB、由图像得到的点样本和视觉语言描述；输出三维手和物体姿态。",
+      "contribution": "DexYCB S3 的三种被抓物体、交互帧：物体 ADD-0.5D AUC 89.34% 对 UniHOPE 43.06%；手 MJE 13.67 对 13.31 mm。",
+      "limitations": "主要提升是物体定位。表 H 的 90.44→90.22 是用模型类别替代真值类别的单独消融，非主表 S3。18 FPS 不含离线文字生成；未核验实现或权重。",
+      "sources": [
+        "https://doi.org/10.1007/978-3-032-37324-3_37",
+        "https://arxiv.org/html/2603.19013v4#S3",
+        "https://arxiv.org/html/2603.19013v4#S4",
+        "https://arxiv.org/html/2603.19013v4#A2",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对正式发表记录及作者稿方法与指定表格，未复跑。",
+      "verified_at": "2026-12-03"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用层次描述和遮挡建模从单张 RGB 恢复手与物体姿态，并用手几何约束物体。",
+      "steps": [
+        {
+          "title": "生成结构化描述",
+          "description": "从物体、手及交互三层组织文本。"
+        },
+        {
+          "title": "多模态遮蔽",
+          "description": "训练中重建不完整模态表征。"
+        },
+        {
+          "title": "估计手与物体",
+          "description": "从互补表示回归关节和物体姿态。"
+        },
+        {
+          "title": "几何约束",
+          "description": "利用手部结构约束交互中的物体位置。"
+        }
+      ],
+      "training": "训练遮蔽重建和姿态学习，区分真值点采样与推理点采样。",
+      "inference": "推理依赖图像派生输入，文本生成另计。",
+      "figure_reading": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "方法与框架",
+          "url": "https://arxiv.org/html/2603.19013v4#S3"
+        },
+        {
+          "label": "主评测",
+          "url": "https://arxiv.org/html/2603.19013v4#S4"
+        },
+        {
+          "label": "类别消融与速度",
+          "url": "https://arxiv.org/html/2603.19013v4#A2"
+        },
+        {
+          "label": "DexYCB 数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        }
+      ],
+      "reviewed_at": "2026-12-03"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2603.19013v4#S3",
+      "figure_number": "Figure 2",
+      "version": "ECCV 2026",
+      "caption": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    "ccf": {
+      "tier": "B",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=58",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ECCV"
+    }
+  },
+  {
+    "id": "sdpose-ood-liang",
+    "title": "SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation",
+    "authors": [
+      "Shuang Liang",
+      "Jing He",
+      "Lejun Liao",
+      "Chuanmeizhi Wang",
+      "Guo Zhang",
+      "Yingcong Chen",
+      "Yuan Yuan"
+    ],
+    "year": 2027,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "WACV",
+    "status": "Accepted",
+    "url": "https://arxiv.org/abs/2509.24980v4",
+    "version": "2509.24980v4",
+    "summary": "借用 Stable Diffusion 图像先验进行二维人体关键点估计，训练加 RGB 重建任务，推理只运行一次姿态分支。",
+    "tags": [
+      "diffusion prior",
+      "domain shift",
+      "whole-body keypoints",
+      "top-down",
+      "Human-Art",
+      "COCO-OOD"
+    ],
+    "code": "https://github.com/T-S-Liang/SDPose-OOD",
+    "code_provenance": {
+      "url": "https://github.com/T-S-Liang/SDPose-OOD",
+      "verified_at": "2026-11-20",
+      "basis": "核对预印本 v4 的图 2、实验协议和表 1/11，以及作者的推理、评测、模型与发表状态说明；未下载权重、数据或检测框，未复跑。",
+      "source": "https://github.com/T-S-Liang/SDPose-OOD",
+      "note": "核对作者仓库的推理和评估入口，未复跑。"
+    },
+    "analysis": {
+      "problem": "在绘画、雕塑等分布外场景或受退化干扰的图像上保持二维人体姿态估计精度。",
+      "method": "冻结 VAE 编码人体裁剪。共享 SD v2 U-Net 通过任务嵌入区分关键点与辅助 RGB 潜变量重建；姿态路聚合选定的上采样特征，回归二维热图。",
+      "inputs_outputs": "RGB 人物裁剪和框；Body 输出 17 点，Wholebody 输出 133 点。",
+      "contribution": "表 11 同分辨率 1024 × 768 Body 对比：Human-Art AP 71.8 对 ViTPose-H 67.4；COCO-OOD Monet AP 64.0 对 61.7。表 1 的原始 COCO 验证集上 SDPose AP 81.2，Sapiens-2B 为 82.2。",
+      "limitations": "这些结果不代表在所有场景领先。Human-Art 是异域内容且仅比较 COCO 兼容的 17 点，COCO-OOD 是同内容变换；Wholebody 不能混用 Body 表。作者 COCO 系列评测配置使用单独受限的 Sapiens 人体检测框，不能把端到端检测框差异视为姿态模型自身收益。",
+      "sources": [
+        "https://arxiv.org/abs/2509.24980v4",
+        "https://arxiv.org/html/2509.24980v4",
+        "https://github.com/T-S-Liang/SDPose-OOD",
+        "https://huggingface.co/noahcao/sapiens-pose-coco/tree/main/sapiens_host/pose/person_detection_results",
+        "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-ood"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对预印本 v4 的图 2、实验协议和表 1/11，以及作者的推理、评测、模型与发表状态说明；未下载权重、数据或检测框，未复跑。",
+      "verification_note": "WACV 2027 官方录用名单已核验；尚未核验正式论文集。2025 年首次预印本，2026 年 10 月 v4；ECCV 2026 HuMoWM 为非归档活动，与 CVPR 2024 同名方法不同。",
+      "verified_at": "2026-12-03"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "冻结 VAE 编码人体裁剪。共享 SD v2 U-Net 通过任务嵌入区分关键点与辅助 RGB 潜变量重建；姿态路聚合选定的上采样特征，回归二维热图。",
+      "steps": [
+        {
+          "title": "检测与裁剪",
+          "description": "自顶向下先取得人体框，再裁剪并用冻结 VAE 编码。"
+        },
+        {
+          "title": "共享扩散骨干",
+          "description": "在训练中用任务嵌入区分姿态特征和 RGB 潜变量重建，后者保留部分预训练表示。"
+        },
+        {
+          "title": "融合上采样特征",
+          "description": "从指定的 U-Net 上采样层取出不同尺度特征，经双向融合和对齐。"
+        },
+        {
+          "title": "单次前向生成热图",
+          "description": "推理固定扩散时间步并选择姿态路，无需重建 RGB 或迭代采样；预测热图并还原到图像坐标。"
+        }
+      ],
+      "training": "Body 和 Wholebody 使用不同关键点定义；重建分支仅辅助训练。",
+      "inference": "先确定人体框来源及输入分辨率，再比较同关键点定义的 OKS 指标；COCO 系列作者配置依赖单独受限共享的检测框。",
+      "figure_reading": "原文图 2：从左至右看人物裁剪、VAE、两种训练任务进入共享 U-Net 的路径，再看姿态分支如何取多尺度特征生成热图。RGB 重建不是推理必需。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "图 2 · 网络训练结构",
+          "url": "https://arxiv.org/html/2509.24980v4#S2.F2"
+        },
+        {
+          "label": "§4 · 方法与推理",
+          "url": "https://arxiv.org/html/2509.24980v4#S4"
+        },
+        {
+          "label": "表 1 · 数据集对比",
+          "url": "https://arxiv.org/html/2509.24980v4#S4.T1"
+        },
+        {
+          "label": "附录 A.4 · 评测",
+          "url": "https://arxiv.org/html/2509.24980v4#A1.SS4"
+        },
+        {
+          "label": "表 11 · 对照实验",
+          "url": "https://arxiv.org/html/2509.24980v4#A3.T11"
+        }
+      ],
+      "reviewed_at": "2026-12-03"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2509.24980v4#S2.F2",
+      "figure_number": "Figure 2",
+      "version": "2509.24980v4",
+      "caption": "原文图 2：从左至右看人物裁剪、VAE、两种训练任务进入共享 U-Net 的路径，再看姿态分支如何取多尺度特征生成热图。RGB 重建不是推理必需。",
+      "note": "仅链接固定版本的原文图 2；本文注明 CC BY 4.0，未单独核验图内素材再利用。"
+    },
+    "arxiv_year": 2025,
+    "arxiv": "2509.24980"
+  },
+  {
+    "id": "whip",
+    "title": "Towards Real-World Wearable Motion Reconstruction",
+    "authors": [
+      "Andrea Boscolo Camiletto",
+      "Rishabh Dabral",
+      "Eduardo Alvarado",
+      "Thabo Beeler",
+      "Marc Habermann",
+      "Christian Theobalt"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "url": "https://doi.org/10.1007/978-3-032-37281-9_17",
+    "summary": "条件流模型接收多种穿戴设备的任意可用子集，输出全身三维动作。",
+    "tags": [
+      "wearable",
+      "IMU",
+      "flow matching",
+      "Nymeria"
+    ],
+    "doi": "10.1007/978-3-032-37281-9_17",
+    "code": "https://github.com/abcamiletto/whip",
+    "code_provenance": {
+      "url": "https://github.com/abcamiletto/whip",
+      "source": "https://github.com/abcamiletto/whip",
+      "verified_at": "2026-12-03",
+      "note": "作者仓库与可用性说明已核对，未运行。"
+    },
+    "analysis": {
+      "problem": "真实穿戴设备并非总齐全，不同传感器覆盖的身体部位也不同。",
+      "method": "对各传感器分别编码；以可用信号的交叉注意力和条件流匹配生成关节轨迹。",
+      "inputs_outputs": "手机、手表、压力鞋垫、头显跟踪的子集，可有动作类别；输出全身三维关节轨迹。",
+      "contribution": "作者 Nymeria 表 4 在自己划分下加入腕带跟踪后，上身 N-MPJPE 从 85.7 降至 67.3 mm，下身仍 91.2；再加入骨盆 IMU 和参考接触标签后，下身依次降至 82.6、76.3。",
+      "limitations": "参考接触标签代替压力鞋垫；不是设备因果实验。实验室手机与手表佩戴偏移由动捕按 20 秒动作段估计。数据归档和权重未核验。",
+      "sources": [
+        "https://doi.org/10.1007/978-3-032-37281-9_17",
+        "https://arxiv.org/html/2607.09780v1#S4",
+        "https://arxiv.org/html/2607.09780v1#S5",
+        "https://arxiv.org/html/2607.09780v1#S5.SS3",
+        "https://github.com/abcamiletto/whip/blob/main/whip/eval.py"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对正式发表记录及作者稿方法与指定表格，未复跑。",
+      "verified_at": "2026-12-03"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "条件流模型接收多种穿戴设备的任意可用子集，输出全身三维动作。",
+      "steps": [
+        {
+          "title": "对齐传感器",
+          "description": "把可用信号同步到动作窗。"
+        },
+        {
+          "title": "编码每种输入",
+          "description": "异质设备各自时序编码。"
+        },
+        {
+          "title": "按可用性融合",
+          "description": "仅计算有输入的交叉注意力。"
+        },
+        {
+          "title": "采样后平均",
+          "description": "生成轨迹并先取均值再评分。"
+        }
+      ],
+      "training": "随机丢弃部分传感器，覆盖稀疏或缺失组合。",
+      "inference": "论文用 10 个轨迹样本的坐标均值而非最佳样本，公开脚本默认 4 个，匹配采样数用 --samples 10。",
+      "figure_reading": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "方法与网络图",
+          "url": "https://arxiv.org/html/2607.09780v1#S4"
+        },
+        {
+          "label": "采样与评测",
+          "url": "https://arxiv.org/html/2607.09780v1#S5"
+        },
+        {
+          "label": "Nymeria 协议",
+          "url": "https://arxiv.org/html/2607.09780v1#S5.SS3"
+        },
+        {
+          "label": "评测脚本",
+          "url": "https://github.com/abcamiletto/whip/blob/main/whip/eval.py"
+        }
+      ],
+      "reviewed_at": "2026-12-03"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2607.09780v1#S4",
+      "figure_number": "Figure 3",
+      "version": "ECCV 2026",
+      "caption": "查看原文结构图，区分训练监督与推理需要的输入。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    "ccf": {
+      "tier": "B",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=58",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ECCV"
     }
   }
 ]

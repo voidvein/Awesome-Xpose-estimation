@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-02",
-  "total": 419,
+  "updated_at": "2026-12-03",
+  "total": 423,
   "counts": {
     "complete": 67,
-    "figure_pending": 352,
+    "figure_pending": 356,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4615,6 +4615,50 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-02",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "adccr",
+      "category": "Human",
+      "title": "ADCCR: Adaptive Description Composition and Coarse-to-Fine Refinement for Language-Guided Human Keypoint Localization",
+      "status": "figure_pending",
+      "paper_url": "https://www.mdpi.com/2313-7673/11/11/779",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-03",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "genhoi",
+      "category": "Hand",
+      "title": "GenHOI: Generalized Hand-Object Pose Estimation with Occlusion Awareness",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-032-37324-3_37",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-03",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "sdpose-ood-liang",
+      "category": "Human",
+      "title": "SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2509.24980v4",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-03",
+      "figure_note": "仅链接固定版本的原文图 2；本文注明 CC BY 4.0，未单独核验图内素材再利用。"
+    },
+    {
+      "id": "whip",
+      "category": "Human",
+      "title": "Towards Real-World Wearable Motion Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-032-37281-9_17",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-03",
       "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     }
   ]
