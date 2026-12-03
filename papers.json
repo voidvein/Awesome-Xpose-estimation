@@ -43283,7 +43283,7 @@
       "Gibran Benitez-Garcia",
       "Hiroki Takahashi"
     ],
-    "year": 2026,
+    "year": 2027,
     "category": "Hand",
     "dimensions": [
       "2D"
@@ -43310,7 +43310,7 @@
       "method": "在 IPN Hand 视频选取关键帧，核验 21 点及左右手，分轴报告并以 Pose-F1 联合考察检测和定位。",
       "inputs_outputs": "输入第三人称手势图像与视频；输出二维像素关键点和左右手。",
       "contribution": "原始 WiLoR 检测 F1 0.978、Pose-F1 0.407；RTMW-wb 为 0.932、0.477。联合真阳性需检出且在 0.10 手大小阈值下 PCK 至少 0.50。",
-      "limitations": "13 人、52 段来自同一源库；定量对比依赖匹配协议。当前 WACV 2027 官方接收，未核实正式论文集。",
+      "limitations": "13 人、52 段来自同一源库；定量对比依赖匹配协议。当前 WACV 2027 官方接收，未核实正式论文集。 分层比较应使用共同有标签的实例；初始化不同的协议不要直接归因为模型差异。",
       "sources": [
         "https://arxiv.org/abs/2610.32517",
         "https://gibranbenitez.github.io/VERA_Hand/",
@@ -43320,7 +43320,7 @@
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对官方接收、作者表及评测说明；未运行。",
-      "verified_at": "2026-12-01"
+      "verified_at": "2026-12-02"
     },
     "pipeline": {
       "kind": "benchmark",
@@ -43374,7 +43374,8 @@
       "caption": "对照标注核验和评测四个轴。",
       "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
-    "arxiv": "2610.32517"
+    "arxiv": "2610.32517",
+    "arxiv_year": 2026
   },
   {
     "id": "orpose",
@@ -43485,5 +43486,278 @@
       "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     "arxiv": "2601.15918"
+  },
+  {
+    "id": "alignhand",
+    "title": "AlignHand: Multi-View Hand Reconstruction from a Frozen Monocular Prior",
+    "authors": [
+      "Zhilu Yang",
+      "Kun Yang",
+      "Shiyan Wang",
+      "Anqi Xu",
+      "Xinran Huang",
+      "Yizheng Jiao",
+      "Huan Yang",
+      "Rolandos Alexandros Potamias"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2611.28979v1",
+    "summary": "把冻结单目模型的输出对齐至共享坐标，再融合为标定多视角手网格。",
+    "tags": [
+      "multi-view",
+      "hand mesh",
+      "HaMeR"
+    ],
+    "analysis": {
+      "problem": "不同视角独立恢复的网格在尺度、位置和关节上可能不一致。",
+      "method": "细化跨视角关节并估计可信度，建立度量参考，按解剖区域融合，再用像素对齐特征估计有界残差。",
+      "inputs_outputs": "标定多视角 RGB；三维手网格与关节。",
+      "contribution": "比匹配几何基线，作者表 1 报告 DexYCB-MV、HanCo、HO3D-Eval-MV 的 MPVPE 分别降低 30.1%、29.1%、8.0%。",
+      "limitations": "仅为各自协议内的结果。HO3D-MV 有有效样本差异和训练划分重叠的对照，不能外推到未标定或单目。",
+      "sources": [
+        "https://arxiv.org/abs/2611.28979v1",
+        "https://arxiv.org/html/2611.28979v1#S3",
+        "https://arxiv.org/html/2611.28979v1#S4"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "阅读正式论文或版本化作者稿的相关章节与评测；未复跑。",
+      "verified_at": "2026-12-02"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "把冻结单目模型的输出对齐至共享坐标，再融合为标定多视角手网格。",
+      "steps": [
+        {
+          "title": "单目初始化",
+          "description": "冻结模型产生各视角初始网格。"
+        },
+        {
+          "title": "共享参考",
+          "description": "用可信关节估计跨视角对齐。"
+        },
+        {
+          "title": "区域融合",
+          "description": "结合解剖部位的互补视角信息。"
+        },
+        {
+          "title": "局部细化",
+          "description": "对像素特征回归有界表面残差。"
+        }
+      ],
+      "training": "固定单目模型，学习跨视角融合。",
+      "inference": "需要标定相机与有效单目预测。",
+      "figure_reading": "读图时区分输入、表征、中间估计与输出。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法",
+          "url": "https://arxiv.org/html/2611.28979v1#S3"
+        },
+        {
+          "label": "原文实验",
+          "url": "https://arxiv.org/html/2611.28979v1#S4"
+        }
+      ],
+      "reviewed_at": "2026-12-02"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2611.28979v1#S3",
+      "figure_number": "原文框架",
+      "version": "2026",
+      "caption": "读图时区分输入、表征、中间估计与输出。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    "arxiv": "2611.28979"
+  },
+  {
+    "id": "inshape",
+    "title": "Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning",
+    "authors": [
+      "Kanglei Zhou",
+      "Zikai Hao",
+      "Liyuan Wang",
+      "Xiaohui Liang"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2611.29163v1",
+    "summary": "从深度估计三维手姿，研究手指结构持续缺失时的形状推断。",
+    "tags": [
+      "depth",
+      "kinematic chain",
+      "IncNYU"
+    ],
+    "analysis": {
+      "problem": "用完整手训练的模型面对结构性缺失容易产生不稳定预测。",
+      "method": "通过完整手教师蒸馏拓扑关系，结合深度外观与点云，从手腕向指尖依次推断。",
+      "inputs_outputs": "单帧深度及反投影点云；固定拓扑三维关节。",
+      "contribution": "表 III 从 MSRA 直接泛化到合成 IncMSRA、不重训：InsHaPE 6.23、HandDAGT 6.79 mm MPJPE。完整 NYU 上为 7.07、7.12 mm。",
+      "limitations": "IncNYU 与 IncMSRA 的缺失为合成；被移除部位的参考位置来自完整手而非实测。不要外推到常规 RGB 或临床表现。",
+      "sources": [
+        "https://arxiv.org/abs/2611.29163v1",
+        "https://arxiv.org/html/2611.29163v1#S4",
+        "https://arxiv.org/html/2611.29163v1#S6"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "阅读正式论文或版本化作者稿的相关章节与评测；未复跑。",
+      "verified_at": "2026-12-02"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从深度估计三维手姿，研究手指结构持续缺失时的形状推断。",
+      "steps": [
+        {
+          "title": "准备深度与点云",
+          "description": "反投影同一深度观测。"
+        },
+        {
+          "title": "蒸馏拓扑先验",
+          "description": "完整手对应关系帮助学习关节结构。"
+        },
+        {
+          "title": "融合表征",
+          "description": "聚合点云与深度图像线索。"
+        },
+        {
+          "title": "沿运动链推断",
+          "description": "依次从腕部估计至指尖。"
+        }
+      ],
+      "training": "成对完整、合成缺失样本用于蒸馏。",
+      "inference": "单帧深度，区分观测与参考补全。",
+      "figure_reading": "读图时区分输入、表征、中间估计与输出。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "方法与图 4",
+          "url": "https://arxiv.org/html/2611.29163v1#S4"
+        },
+        {
+          "label": "对照与消融",
+          "url": "https://arxiv.org/html/2611.29163v1#S6"
+        }
+      ],
+      "reviewed_at": "2026-12-02"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2611.29163v1#S4",
+      "figure_number": "原文框架",
+      "version": "2026",
+      "caption": "读图时区分输入、表征、中间估计与输出。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    "arxiv": "2611.29163"
+  },
+  {
+    "id": "2s-sgcn",
+    "title": "2S-SGCN: A two-stage stratified graph convolutional network model for facial landmark detection on 3D data",
+    "authors": [
+      "Jacopo Burger",
+      "Giorgio Blandano",
+      "Giuseppe Maurizio Facchi",
+      "Raffaella Lanzarotti"
+    ],
+    "year": 2025,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "CVIU",
+    "status": "Published",
+    "url": "https://doi.org/10.1016/j.cviu.2024.104227",
+    "summary": "从三维人脸扫描粗定位关键点热区，并在原始网格上细化。",
+    "tags": [
+      "3D landmarks",
+      "graph convolution",
+      "heatmap"
+    ],
+    "doi": "10.1016/j.cviu.2024.104227",
+    "code": "https://github.com/gfacchi-dev/CVIU-2S-SGCN",
+    "code_provenance": {
+      "url": "https://github.com/gfacchi-dev/CVIU-2S-SGCN",
+      "source": "https://github.com/gfacchi-dev/CVIU-2S-SGCN",
+      "verified_at": "2026-12-02",
+      "note": "作者仓库与可用性说明已核对，未运行。"
+    },
+    "analysis": {
+      "problem": "扫描网格密度变化时，需要兼顾全局结构与原网格定位。",
+      "method": "先规范化并重采样扫描，分层图卷积聚合局部与远程依赖，再以 MSE-over-mesh 在原网格上细化。",
+      "inputs_outputs": "三维面部网格或拟合点云；三维面部标志点。",
+      "contribution": "论文评估 FaceScape、Headspace 原始扫描和 DAD-3DHeads 派生点云，区分输入类型。",
+      "limitations": "采用输入规范化，不能视为已验证的旋转等变方法。派生点云也不可当成独立扫描。",
+      "sources": [
+        "https://doi.org/10.1016/j.cviu.2024.104227",
+        "https://air.unimi.it/handle/2434/1118272",
+        "https://github.com/gfacchi-dev/CVIU-2S-SGCN",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=facescape",
+        "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=headspace"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "阅读正式论文或版本化作者稿的相关章节与评测；未复跑。",
+      "verified_at": "2026-12-02"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从三维人脸扫描粗定位关键点热区，并在原始网格上细化。",
+      "steps": [
+        {
+          "title": "规范化",
+          "description": "中心化、主轴对齐并统一尺度。"
+        },
+        {
+          "title": "重采样建图",
+          "description": "对输入构建用于卷积的层级图。"
+        },
+        {
+          "title": "粗定位",
+          "description": "回归关键点区域的热图。"
+        },
+        {
+          "title": "原网格细化",
+          "description": "将热图信息转回原网格求解。"
+        }
+      ],
+      "training": "训练关键点热图。",
+      "inference": "需要三维输入，再在原网格估计位置。",
+      "figure_reading": "读图时区分输入、表征、中间估计与输出。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "正式论文及方法 PDF",
+          "url": "https://air.unimi.it/handle/2434/1118272"
+        },
+        {
+          "label": "作者实现",
+          "url": "https://github.com/gfacchi-dev/CVIU-2S-SGCN"
+        },
+        {
+          "label": "FaceScape",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=facescape"
+        },
+        {
+          "label": "Headspace",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=headspace"
+        }
+      ],
+      "reviewed_at": "2026-12-02"
+    },
+    "figure": {
+      "source": "https://air.unimi.it/handle/2434/1118272",
+      "figure_number": "原文框架",
+      "version": "2025",
+      "caption": "读图时区分输入、表征、中间估计与输出。",
+      "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    }
   }
 ]

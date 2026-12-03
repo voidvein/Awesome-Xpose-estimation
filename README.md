@@ -4,7 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
-## 最近更新 · 2026-12-01（UTC+8）
+## 最近更新 · 2026-12-02（UTC+8）
+
+- 新增 AlignHand、InsHaPE、2S-SGCN，共 419 篇；更正 VERA-Hand 录用年份。
+
+### 2026-12-01
 
 - 新增 3 篇：[dimhand](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dimhand) · [vera-hand](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vera-hand) · [orpose](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpose)。共 416 篇。
 
@@ -67,6 +71,8 @@ Serve the repository root with `python -m http.server 8000`.
 ## Index
 
 ### Head
+
+- [code](https://github.com/gfacchi-dev/CVIU-2S-SGCN) **[2S-SGCN: A two-stage stratified graph convolutional network model for facial landmark detection on 3D data](https://doi.org/10.1016/j.cviu.2024.104227)** · CVIU 2025 · Published · 3D. 从三维人脸扫描粗定位关键点热区，并在原始网格上细化。
 
 - [code](https://github.com/asw91666/TRGv2_PR26_Released) **[Bidirectional Regression for Monocular 6DoF Head Pose Estimation and Reference System Alignment](https://doi.org/10.1016/j.patcog.2026.113585)** · Pattern Recognition 2026 · Published · 3D. TRGv2 以投影约束联合估计头部 6DoF 和人脸几何，并单独核对跨库参考系偏差。
 
@@ -185,8 +191,11 @@ Serve the repository root with `python -m http.server 8000`.
 
 ### Hand
 
+- **[AlignHand: Multi-View Hand Reconstruction from a Frozen Monocular Prior](https://arxiv.org/abs/2611.28979v1)** · arXiv 2026 · Preprint · 3D. 把冻结单目模型的输出对齐至共享坐标，再融合为标定多视角手网格。
+- **[Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning](https://arxiv.org/abs/2611.29163v1)** · arXiv 2026 · Preprint · 3D. 从深度估计三维手姿，研究手指结构持续缺失时的形状推断。
+
 - [code](https://github.com/HanlingZhan/DimHand) **[DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions](https://doi.org/10.1145/3767308.3835262)** · ACM MM 2026 · Published · 3D. DimHand 采集弱光下的动态手部姿态；DimNet 从低光 RGB 直接回归三维手。
-- [code](https://github.com/GibranBenitez/VERA-Hand) **[VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos](https://arxiv.org/abs/2610.32517)** · WACV 2026 · Accepted · 2D. VERA-Hand 用人工核验的第三人称手部关键点评测手部检测、定位、左右手和时序稳定性。
+- [code](https://github.com/GibranBenitez/VERA-Hand) **[VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos](https://arxiv.org/abs/2610.32517)** · WACV 2027 · Accepted · 2D. VERA-Hand 用人工核验的第三人称手部关键点评测手部检测、定位、左右手和时序稳定性。
 - [code](https://github.com/aelvyr/ORPose) **[A multi-view pipeline and benchmark dataset for 3D hand pose estimation in surgery](https://doi.org/10.1007/s11548-026-03610-6)** · IJCARS 2026 · Published · 3D. ORPose 用外部固定多视角 RGB 重建模拟手术环境中的三维手部姿态。
 
 - [code](https://github.com/Mine268/CS-ViT) **[Estimating Accurate Hand Pose in Camera Space with Vision Transformer](https://doi.org/10.1145/3767308.3836423)** · ACM MM 2026 · Published · 3D. CS-ViT 以检测框和相机内参编码透视信息，联合估计相机坐标系中的手部关节与腕部位置。

@@ -145,6 +145,9 @@ assert.equal(paperPipeline({pipeline:{steps:[{title:'one',description:'text'},{t
 const pipelinePapers=papers.filter(p=>p.pipeline);
 const verifiedAuthorPdf=/^https:\/\/(?:faculty\.cc\.gatech\.edu\/~hic\/CS7616\/Papers\/Yang-Ramanan-2013|www\.cs\.toronto\.edu\/~fleet\/research\/Papers\/handTrackerPAMI|www\.ece\.ualberta\.ca\/~lcheng5\/papers\/XuEtAl_IJCV16|collomosse\.com\/pubs\/Gilbert-IJCV-2019|vision\.imar\.ro\/human3\.6m\/pami-h36m|www\.microsoft\.com\/en-us\/research\/wp-content\/uploads\/2016\/(?:02\/BodyPartRecognition|04\/iccv_2015_camready))\.pdf#page=\d+$/;
 const publisherPreviews=new Map([
+ ["alignhand", new Set(["https://arxiv.org/html/2611.28979v1#S3", "https://arxiv.org/html/2611.28979v1#S4"])],
+ ["inshape", new Set(["https://arxiv.org/html/2611.29163v1#S4", "https://arxiv.org/html/2611.29163v1#S6"])],
+ ["2s-sgcn", new Set(["https://air.unimi.it/handle/2434/1118272", "https://github.com/gfacchi-dev/CVIU-2S-SGCN", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=facescape", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=headspace"])],
  ["dimhand", new Set(["https://hanlingzhan.github.io/DimHand/", "https://hanlingzhan.github.io/DimHand/supp.pdf", "https://2026.acmmm.org/site/technical-programme.html", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dimhand"])],
  ["vera-hand", new Set(["https://gibranbenitez.github.io/VERA_Hand/", "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers", "https://github.com/GibranBenitez/VERA-Hand#quick-start", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=vera-hand"])],
  ["orpose", new Set(["https://link.springer.com/article/10.1007/s11548-026-03610-6", "https://arxiv.org/html/2601.15918v1", "https://github.com/aelvyr/ORPose", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=orpose"])],

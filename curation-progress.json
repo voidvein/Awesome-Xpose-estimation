@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-01",
-  "total": 416,
+  "updated_at": "2026-12-02",
+  "total": 419,
   "counts": {
     "complete": 67,
-    "figure_pending": 349,
+    "figure_pending": 352,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4583,6 +4583,39 @@
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-01",
       "figure_note": "原文方法链接；未嵌入素材。"
+    },
+    {
+      "id": "alignhand",
+      "category": "Hand",
+      "title": "AlignHand: Multi-View Hand Reconstruction from a Frozen Monocular Prior",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.28979v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-02",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "inshape",
+      "category": "Hand",
+      "title": "Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.29163v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-02",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "2s-sgcn",
+      "category": "Head",
+      "title": "2S-SGCN: A two-stage stratified graph convolutional network model for facial landmark detection on 3D data",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1016/j.cviu.2024.104227",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-02",
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     }
   ]
 }
