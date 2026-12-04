@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-03。共 423 篇，已展开 423 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-04。共 429 篇，已展开 429 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -419,3 +419,24 @@
 - [PhysHanDI: Physics-Based Reconstruction of Hand-Deformable Object Interactions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=physhandi)
 - [Bidirectional Regression for Monocular 6DoF Head Pose Estimation and Reference System Alignment](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=trgv2)
 - [RadPose: ISAC-based RF 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=radpose)
+- [Towards in-the-wild Egocentric 3D Hand-Object Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hopformer)
+- [EgoHandICL: Egocentric 3D Hand Reconstruction with In-Context Learning](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohandicl)
+- [Estimating Accurate Hand Pose in Camera Space with Vision Transformer](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cs-vit)
+- [Functional Hand Type Prior for 3D Hand Pose Estimation and Action Recognition from Egocentric View Monocular Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=fhtp)
+- [EgoSurgHands: An Egocentric 3D Hand Pose Dataset & Benchmark for Open Surgery Training](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egosurghands)
+- [DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dimhand)
+- [VERA-Hand: A Verified Multidimensional Benchmark for 2D Hand Pose Estimation in Third-Person Dynamic Gesture Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vera-hand)
+- [A multi-view pipeline and benchmark dataset for 3D hand pose estimation in surgery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpose)
+- [AlignHand: Multi-View Hand Reconstruction from a Frozen Monocular Prior](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=alignhand)
+- [Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=inshape)
+- [2S-SGCN: A two-stage stratified graph convolutional network model for facial landmark detection on 3D data](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=2s-sgcn)
+- [ADCCR: Adaptive Description Composition and Coarse-to-Fine Refinement for Language-Guided Human Keypoint Localization](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=adccr)
+- [GenHOI: Generalized Hand-Object Pose Estimation with Occlusion Awareness](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=genhoi)
+- [SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sdpose-ood-liang)
+- [Towards Real-World Wearable Motion Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=whip)
+- [Parse Graph-Based Visual-Language Interaction for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl)
+- [InfantNet: A Large Scale Dataset for Infant Body Pose and Shape Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=infantnet)
+- [Ground Reaction Inertial Poser: Physics-based Human Motion Capture from Sparse IMUs and Insole Pressure Sensors](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=grip)
+- [EgoM3: Multi-View Multi-Human Mesh Reconstruction from Egocentric Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egom3)
+- [CATCH: Contact-Aware Trajectory Diffusion for Coupled Hand-Object Reconstruction from Egocentric Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=catch-hoi)
+- [Towards Unified Dynamic Face Landmark Detection](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unified-dynamic-fld)

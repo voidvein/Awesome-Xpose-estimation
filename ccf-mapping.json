@@ -29,7 +29,7 @@
   "venues": {
     "CVPR": {
       "rank": "A",
-      "count": 197,
+      "count": 198,
       "status": "verified",
       "label": "CCF A",
       "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
@@ -59,7 +59,7 @@
     },
     "Pattern Recognition": {
       "rank": "B",
-      "count": 4,
+      "count": 5,
       "status": "verified",
       "label": "CCF B",
       "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
@@ -195,7 +195,7 @@
     },
     "NeurIPS": {
       "rank": "A",
-      "count": 2,
+      "count": 3,
       "status": "verified",
       "label": "CCF A",
       "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",

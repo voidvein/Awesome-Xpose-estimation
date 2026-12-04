@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-03",
-  "total": 423,
+  "updated_at": "2026-12-04",
+  "total": 429,
   "counts": {
     "complete": 67,
-    "figure_pending": 356,
+    "figure_pending": 362,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4505,7 +4505,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-29",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "egohandicl",
@@ -4516,7 +4516,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-29",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "cs-vit",
@@ -4527,7 +4527,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-30",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "fhtp",
@@ -4538,7 +4538,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-30",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "egosurghands",
@@ -4549,7 +4549,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-11-30",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "dimhand",
@@ -4560,7 +4560,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-01",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "vera-hand",
@@ -4571,7 +4571,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-01",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "orpose",
@@ -4582,7 +4582,7 @@
       "reading_level": "primary_abstract_and_targeted_fulltext",
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-01",
-      "figure_note": "原文方法链接；未嵌入素材。"
+      "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
     {
       "id": "alignhand",
@@ -4660,6 +4660,72 @@
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-03",
       "figure_note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    {
+      "id": "pgvl",
+      "category": "Human",
+      "title": "Parse Graph-Based Visual-Language Interaction for Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1016/j.patcog.2026.113547",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "infantnet",
+      "category": "Human",
+      "title": "InfantNet: A Large Scale Dataset for Infant Body Pose and Shape Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2610.40467",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "grip",
+      "category": "Human",
+      "title": "Ground Reaction Inertial Poser: Physics-based Human Motion Capture from Sparse IMUs and Insole Pressure Sensors",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Hori_Ground_Reaction_Inertial_Poser_Physics-based_Human_Motion_Capture_from_Sparse_CVPR_2026_paper.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "egom3",
+      "category": "Human",
+      "title": "EgoM3: Multi-View Multi-Human Mesh Reconstruction from Egocentric Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.38950",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "catch-hoi",
+      "category": "Hand",
+      "title": "CATCH: Contact-Aware Trajectory Diffusion for Coupled Hand-Object Reconstruction from Egocentric Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.40662",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "unified-dynamic-fld",
+      "category": "Head",
+      "title": "Towards Unified Dynamic Face Landmark Detection",
+      "status": "figure_pending",
+      "paper_url": "https://neurips.cc/virtual/2026/poster/151381",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-04",
+      "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
     }
   ]
 }
