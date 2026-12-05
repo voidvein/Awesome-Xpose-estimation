@@ -4,7 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
-## 最近更新 · 2026-12-04（UTC+8）
+## 最近更新 · 2026-12-05（UTC+8）
+
+- 新增 [EHLE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehle)、[FreqFLD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=freqfld)、[EvEgoIMU](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evegoimu)，共 432 篇。更正 [PGVL](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl) 的评测协议，补齐 REACH 数据集入口。
+
+### 2026-12-04
 
 - 新增 [PGVL](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl) · [InfantNet](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=infantnet) · [GRIP](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=grip) · [EgoM³](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egom3) · [CATCH](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=catch-hoi) · [Unified Dynamic FLD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unified-dynamic-fld)，共 429 篇。
 

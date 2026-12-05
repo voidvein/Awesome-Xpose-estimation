@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-04",
-  "total": 429,
+  "updated_at": "2026-12-05",
+  "total": 432,
   "counts": {
     "complete": 67,
-    "figure_pending": 362,
+    "figure_pending": 365,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4726,6 +4726,39 @@
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-04",
       "figure_note": "保留原文图源链接；未重新发布原图或第三方素材。"
+    },
+    {
+      "id": "ehle",
+      "category": "Hand",
+      "title": "Ego Hands’ Last Exam",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.05796v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-05",
+      "figure_note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    {
+      "id": "freqfld",
+      "category": "Head",
+      "title": "FreqFLD: Towards All-in-One Facial Landmark Detection via Frequency Modulation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1016/j.neunet.2026.109604",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-05",
+      "figure_note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    {
+      "id": "evegoimu",
+      "category": "Human",
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.06320v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-05",
+      "figure_note": "仅保留原文链接，未转载图像或第三方素材。"
     }
   ]
 }

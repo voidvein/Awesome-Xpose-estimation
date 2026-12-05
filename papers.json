@@ -4770,7 +4770,11 @@
         "https://vision.ist.i.kyoto-u.ac.jp/publication/",
         "https://vision.is.kit.ac.jp/bibliography/nakamura2026reach/",
         "https://arxiv.org/html/2605.22231v1",
-        "https://arxiv.org/html/2605.22231v1#S4.F4"
+        "https://arxiv.org/html/2605.22231v1#S4.F4",
+        {
+          "label": "Xpose 数据集详情 · REACH",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=reach"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "正式发表信息据作者实验室项目页和 KIT 书目核对；oral 据京都大学实验室 publication 列表。CCF C 据 2026 第七版目录第 59 页，属载体评级而非单篇论文质量评价。",
@@ -44222,7 +44226,7 @@
       "problem": "被遮挡的点缺少局部证据，提示措辞又会影响视觉语言定位。",
       "method": "构造关键点及其结构关系的解析图，用跨模态交互强化关键点与可见邻域的对应。",
       "inputs_outputs": "人物裁剪和关键点语言描述输入，二维人体关键点输出。",
-      "contribution": "论文报告仅用 COCO 训练时，OCHuman 验证为 62.8 AP（真值人框），CrowdPose 测试为 68.2 AP（检测框）。该工作还检查同义词、拼写错误和回译。",
+      "contribution": "OCHuman 验证集使用 COCO 训练和真值人框，报告 62.8 AP；CrowdPose 测试使用 CrowdPose 训练数据和检测人框，报告 68.2 AP。MPII 表 8 移除关节描述中的方向词后，PCKh@0.5 从 91.7 降至 91.5。",
       "limitations": "两库的框来源及关键点定义不同，不能把 62.8 与 68.2 直接作模型难度对比。作者配置指向同名权重，复现应确认获取的实际权重。",
       "sources": [
         "https://doi.org/10.1016/j.patcog.2026.113547",
@@ -44230,11 +44234,15 @@
         "https://github.com/lushbng/PGVL",
         "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ochuman",
         "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=crowdpose",
-        "https://arxiv.org/html/2509.07385v1#S4"
+        "https://arxiv.org/html/2509.07385v1#S4",
+        {
+          "label": "PGVL 表 8：方向词消融",
+          "url": "https://arxiv.org/html/2509.07385v1#S4.T8"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对作者论文及指定实验；未复跑。",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-05"
     },
     "pipeline": {
       "kind": "method",
@@ -44749,5 +44757,291 @@
       "version": "2026 第七版（目录原文转载）",
       "venue": "NeurIPS"
     }
+  },
+  {
+    "id": "ehle",
+    "title": "Ego Hands’ Last Exam",
+    "authors": [
+      "Hui En Pang",
+      "Fangzhou Hong",
+      "Hanfei Zhao",
+      "Xinhao Ji",
+      "Tianqi Liu",
+      "Kairui Hu",
+      "Bo Zhou",
+      "Rui Qian",
+      "Zhaoxi Chen",
+      "Ziwei Liu"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.05796v1",
+    "summary": "用真实第一视角双目视频评估佩戴者双手漏检、左右身份与定位误差。",
+    "tags": [
+      "egocentric",
+      "benchmark",
+      "stereo",
+      "hand tracking"
+    ],
+    "arxiv": "2612.05796",
+    "analysis": {
+      "problem": "佩戴者手与旁观者手会交叠，能检测到手不等于能正确定位关键点。",
+      "method": "从双目视频筛出难例并复核手框、归属、左右与 21 点标注，分开评测检测、关键点及三角化手中心。",
+      "inputs_outputs": "输入全图或固定手框协议、左右视图及标定；输出多类诊断指标。3D 参考是派生手中心，不是 21 点三维真值。",
+      "contribution": "左视角全图 IoU≥0.5 时 ViDiHand2 的佩戴者手召回率为 88.2%，HaMeR 为 86.1%；表 11 漏检计零的关键点召回@0.1 则为 31.7% 和 43.2%。九个系统共同匹配的 17,858 手帧上，PCK@0.1 分别为 59.9 和 76.9。",
+      "limitations": "论文关键点口径为 77,391 个合格参考手帧，当前发布说明为 77,389；全九系统共同匹配不能仅靠外部基线预测包复算。ViDiHand2 全片推理，检测召回对投影框扩边敏感。",
+      "sources": [
+        "https://arxiv.org/abs/2612.05796v1",
+        "https://arxiv.org/html/2612.05796v1#S3",
+        "https://arxiv.org/html/2612.05796v1#S6",
+        "https://huggingface.co/datasets/ropedia-ai/EHLE",
+        "https://github.com/Ropedia/EHLE",
+        {
+          "label": "Xpose 数据集详情 · EHLE",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ehle"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者论文、方法和指定评测；未独立复跑。",
+      "verified_at": "2026-12-05"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用真实第一视角双目视频评估佩戴者双手漏检、左右身份与定位误差。",
+      "steps": [
+        {
+          "title": "采样双目片段",
+          "description": "对 3,600 个五秒片段区分困难条件、干净与随机片段。"
+        },
+        {
+          "title": "复核手部标注",
+          "description": "复核手框、归属、左右及 21 点二维关键点；不把插值帧纳入评分。"
+        },
+        {
+          "title": "计算联合失败",
+          "description": "将未匹配的手计为关键点失败，另报各方法共同命中子集的定位误差。"
+        },
+        {
+          "title": "检查三维放置",
+          "description": "借助校准双目三角化派生参考手中心，不当作全手绝对 3D 关节监督。"
+        }
+      ],
+      "training": "EHLE 是单测试集评测，不是给定训练或开发切分；各基线沿用各自权重和配置。",
+      "inference": "区分全图与给定手框、左视角与双目、单方法匹配与共同匹配。",
+      "figure_reading": "从双目视频筛出难例并复核手框、归属、左右与 21 点标注，分开评测检测、关键点及三角化手中心。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与图",
+          "url": "https://arxiv.org/html/2612.05796v1#S3"
+        },
+        {
+          "label": "原文评测",
+          "url": "https://arxiv.org/html/2612.05796v1#S6"
+        }
+      ],
+      "reviewed_at": "2026-12-05"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.05796v1#S3",
+      "figure_number": "原文方法示意",
+      "version": "arXiv:2612.05796v1",
+      "caption": "从双目视频筛出难例并复核手框、归属、左右与 21 点标注，分开评测检测、关键点及三角化手中心。",
+      "note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    "preprint_date": "2026-12-03",
+    "project": "https://github.com/Ropedia/EHLE"
+  },
+  {
+    "id": "freqfld",
+    "title": "FreqFLD: Towards All-in-One Facial Landmark Detection via Frequency Modulation",
+    "authors": [
+      "Shun Ren",
+      "Yancheng Wang",
+      "Ziyu Guo",
+      "Sheng Huang"
+    ],
+    "year": 2026,
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "Neural Networks",
+    "status": "Published",
+    "url": "https://doi.org/10.1016/j.neunet.2026.109604",
+    "summary": "将四套人脸关键点映射到固定 124 点，用频域调制共享热图预测。",
+    "tags": [
+      "face landmarks",
+      "frequency modulation",
+      "cross-dataset"
+    ],
+    "arxiv": "2609.10278",
+    "analysis": {
+      "problem": "人脸标注拓扑不同；跨库训练时同一位置需一致解释。",
+      "method": "构造 300W、WFLW、COFW、AFLW 的固定 124 点索引，通过频率调制和混合专家路由生成共享热图。",
+      "inputs_outputs": "RGB 人脸裁剪输入；输出预先定义的二维人脸关键点。",
+      "contribution": "表 6 在同一 300W Challenging 分割上，单用 300W 与联合四库训练的眼间距归一化 NME 分别是 4.97% 和 4.52%。表 7 的留一库实验仍沿用预定义索引，不表示可定位任意新语义。",
+      "limitations": "论文 §4.1 的 COFW 845 训练／500 测试与 ICCV 原始 1,345／507 协议冲突；未核实实际测试列表。作者仓库未能核实 README 所述 Main.py 或公开权重。2026 年 9 月在线，2027 年 1 月刊期。",
+      "sources": [
+        "https://arxiv.org/abs/2609.10278v1",
+        "https://arxiv.org/html/2609.10278v1#S3",
+        "https://arxiv.org/html/2609.10278v1#S4.SS3",
+        "https://doi.org/10.1016/j.neunet.2026.109604",
+        "https://github.com/jkj1059657014/FreqFLD/tree/4dbdd1153c1ed26e6fbaa11c113ab3aa3e8f2631",
+        "https://openaccess.thecvf.com/content_iccv_2013/papers/Burgos-Artizzu_Robust_Face_Landmark_2013_ICCV_paper.pdf#page=4",
+        {
+          "label": "对照 · Unified Dynamic FLD",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unified-dynamic-fld"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者论文、方法和指定评测；未独立复跑。",
+      "verified_at": "2026-12-05"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将四套人脸关键点映射到固定 124 点，用频域调制共享热图预测。",
+      "steps": [
+        {
+          "title": "统一索引",
+          "description": "将四个数据集标注预先映射到共享索引。"
+        },
+        {
+          "title": "频率调制",
+          "description": "设置低频和高频特征分支以保留结构和局部细节。"
+        },
+        {
+          "title": "路由专家",
+          "description": "根据频率条件选择专家，用路由一致性项辅助训练。"
+        },
+        {
+          "title": "转回目标模板",
+          "description": "从共享热图选出目标数据集定义的点并按其归一化口径评分。"
+        }
+      ],
+      "training": "用四库关键点的预定义映射组织监督；留一库只留出对应图像而非重定义索引。",
+      "inference": "根据已知模板从共享热图读取二维点；不接受自由文本指定任意新点。",
+      "figure_reading": "构造 300W、WFLW、COFW、AFLW 的固定 124 点索引，通过频率调制和混合专家路由生成共享热图。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与图",
+          "url": "https://arxiv.org/html/2609.10278v1#S3"
+        },
+        {
+          "label": "原文评测",
+          "url": "https://arxiv.org/html/2609.10278v1#S4.SS3"
+        }
+      ],
+      "reviewed_at": "2026-12-05"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2609.10278v1#S3",
+      "figure_number": "原文方法示意",
+      "version": "arXiv:2609.10278v1",
+      "caption": "构造 300W、WFLW、COFW、AFLW 的固定 124 点索引，通过频率调制和混合专家路由生成共享热图。",
+      "note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    "doi": "10.1016/j.neunet.2026.109604",
+    "publication_date": "2026-09-07",
+    "issue_date": "2027-01",
+    "ccf": {
+      "tier": "B",
+      "source": "https://ccf.atom.im/v7/",
+      "version": "2026 第七版（目录转录）",
+      "venue": "Neural Networks"
+    }
+  },
+  {
+    "id": "evegoimu",
+    "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+    "authors": [
+      "Wataru Ikeda",
+      "Ryosuke Hori",
+      "Mariko Isogawa",
+      "Vladislav Golyanik"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.06320v1",
+    "summary": "以头戴事件相机和可穿戴 IMU 互补估计第一视角的三维全身姿态。",
+    "tags": [
+      "event camera",
+      "IMU",
+      "egocentric",
+      "sensor fusion"
+    ],
+    "arxiv": "2612.06320",
+    "analysis": {
+      "problem": "快速动作和遮挡会削弱视觉观测，纯惯性传感器则缺少局部视觉位置线索。",
+      "method": "以事件与惯性专用编码器构造时空 token，再用关节查询的时间交叉注意力聚合。",
+      "inputs_outputs": "头戴向下看人体的单目事件相机，加 1–6 个身体 IMU；输出 3D 全身姿态。",
+      "contribution": "三折跨受试者表 2：EIHP-FastMotion 中 EventEgo3D++ 为 176.57 mm MPJPE，事件加六 IMU 融合为 161.79 mm。表 3 的 EIHP-Visibility 上，作者的仅事件分支为 122.44 mm，融合为 118.80 mm；只用六 IMU 的 GlobalPose 为 237.21 mm。",
+      "limitations": "跨方法比较更换了模型和输入，不能等同纯传感器消融；不同 IMU 数量需按各配置核对，不把 PA-MPJPE 和 MPJPE 混用。未核验代码、权重或数据下载。",
+      "sources": [
+        "https://arxiv.org/abs/2612.06320v1",
+        "https://arxiv.org/html/2612.06320v1#S3.F2",
+        "https://arxiv.org/html/2612.06320v1#S6.SS1"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者论文、方法和指定评测；未独立复跑。",
+      "verified_at": "2026-12-05"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "以头戴事件相机和可穿戴 IMU 互补估计第一视角的三维全身姿态。",
+      "steps": [
+        {
+          "title": "编码事件",
+          "description": "为头戴向下看的事件相机提取视觉 token。"
+        },
+        {
+          "title": "编码 IMU",
+          "description": "对不同佩戴位置的惯性序列编码。"
+        },
+        {
+          "title": "关节查询融合",
+          "description": "按关节和时间聚合视觉与惯性证据。"
+        },
+        {
+          "title": "回归姿态",
+          "description": "预测三维关键点，在两套采集上做跨受试者评测。"
+        }
+      ],
+      "training": "先训练全六传感器配置，子集配置在所选传感器数下微调。",
+      "inference": "按配置使用事件输入和对应身体 IMU，主结果用六个。",
+      "figure_reading": "以事件与惯性专用编码器构造时空 token，再用关节查询的时间交叉注意力聚合。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与图",
+          "url": "https://arxiv.org/html/2612.06320v1#S3.F2"
+        },
+        {
+          "label": "原文评测",
+          "url": "https://arxiv.org/html/2612.06320v1#S6.SS1"
+        }
+      ],
+      "reviewed_at": "2026-12-05"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.06320v1#S3.F2",
+      "figure_number": "原文方法示意",
+      "version": "arXiv:2612.06320v1",
+      "caption": "以事件与惯性专用编码器构造时空 token，再用关节查询的时间交叉注意力聚合。",
+      "note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    "preprint_date": "2026-12-03"
   }
 ]
