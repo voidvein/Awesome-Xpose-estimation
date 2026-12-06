@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-05",
-  "total": 432,
+  "updated_at": "2026-12-07",
+  "total": 437,
   "counts": {
     "complete": 67,
-    "figure_pending": 365,
+    "figure_pending": 370,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
@@ -4759,6 +4759,61 @@
       "figure_status": "original_link_only",
       "reviewed_at": "2026-12-05",
       "figure_note": "仅保留原文链接，未转载图像或第三方素材。"
+    },
+    {
+      "id": "awc",
+      "category": "Human",
+      "title": "Towards Balanced Multi-Modal Learning in 3D Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Towards_Balanced_Multi-Modal_Learning_in_3D_Human_Pose_Estimation_CVPR_2026_paper.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-07",
+      "figure_note": "仅链接原文，未转载。"
+    },
+    {
+      "id": "emdul",
+      "category": "Human",
+      "title": "Expanding mmWave Datasets for Human Pose Estimation with Unlabeled Data and LiDAR Datasets",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Peng_Expanding_mmWave_Datasets_for_Human_Pose_Estimation_with_Unlabeled_Data_CVPR_2026_paper.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-07",
+      "figure_note": "仅保留作者原文链接，未转载图像。"
+    },
+    {
+      "id": "ace-ego-hand",
+      "category": "Hand",
+      "title": "ACE-Ego-Hand: Repurposing Video Diffusion Models for Occlusion-Robust Egocentric 3D Hand Motion Recovery",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2608.20308v3",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-07",
+      "figure_note": "仅保留作者原文链接，未转载图像。"
+    },
+    {
+      "id": "tachinpose-vet",
+      "category": "Hand",
+      "title": "TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.04906v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-07",
+      "figure_note": "仅保留作者原文链接，未转载图像。"
+    },
+    {
+      "id": "hpe-math-conventions",
+      "category": "Head",
+      "title": "Mathematical Foundation and Corrections for Full-Range Head Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2403.18104v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-07",
+      "figure_note": "仅链接原文，未转载。"
     }
   ]
 }

@@ -4,6 +4,15 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-07（UTC+8）
+
+- 新增 5 篇，共 437 篇；补充 ProbPose 和 CISyn-HMR 的评测与关联数据集。
+- **[Towards Balanced Multi-Modal Learning in 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=awc)**
+- **[Expanding mmWave Datasets for Human Pose Estimation with Unlabeled Data and LiDAR Datasets](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=emdul)**
+- [code](https://github.com/ggxxii/ACE-Ego-Hand) **[ACE-Ego-Hand: Repurposing Video Diffusion Models for Occlusion-Robust Egocentric 3D Hand Motion Recovery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ace-ego-hand)**
+- **[TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tachinpose-vet)**
+- **[Mathematical Foundation and Corrections for Full-Range Head Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hpe-math-conventions)**
+
 ## 最近更新 · 2026-12-05（UTC+8）
 
 - 新增 [EHLE](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehle)、[FreqFLD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=freqfld)、[EvEgoIMU](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evegoimu)，共 432 篇。更正 [PGVL](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pgvl) 的评测协议，补齐 REACH 数据集入口。

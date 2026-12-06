@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-05。共 432 篇，已展开 432 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-07。共 437 篇，已展开 437 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -443,3 +443,8 @@
 - [Ego Hands’ Last Exam](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehle)
 - [FreqFLD: Towards All-in-One Facial Landmark Detection via Frequency Modulation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=freqfld)
 - [EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evegoimu)
+- [Towards Balanced Multi-Modal Learning in 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=awc)
+- [Expanding mmWave Datasets for Human Pose Estimation with Unlabeled Data and LiDAR Datasets](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=emdul)
+- [ACE-Ego-Hand: Repurposing Video Diffusion Models for Occlusion-Robust Egocentric 3D Hand Motion Recovery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ace-ego-hand)
+- [TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tachinpose-vet)
+- [Mathematical Foundation and Corrections for Full-Range Head Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hpe-math-conventions)

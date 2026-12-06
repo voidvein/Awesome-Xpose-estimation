@@ -325,7 +325,11 @@
         "https://arxiv.org/abs/2401.05807",
         "https://arxiv.org/html/2401.05807v1#S3",
         "https://arxiv.org/html/2401.05807v1#S4",
-        "https://arxiv.org/html/2401.05807v1#S1.F2"
+        "https://arxiv.org/html/2401.05807v1#S1.F2",
+        {
+          "label": "评测参考 · 全范围旋转约定",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hpe-math-conventions"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据作者摘要或官方论文页面整理；未进行全文实验复核，不将未核实的局限写成论文结论。",
@@ -3273,7 +3277,11 @@
         "https://arxiv.org/abs/2202.12555",
         "https://arxiv.org/html/2202.12555v2#S2",
         "https://arxiv.org/html/2202.12555v2#S3",
-        "https://arxiv.org/html/2202.12555v2#S2.F1"
+        "https://arxiv.org/html/2202.12555v2#S2.F1",
+        {
+          "label": "评测参考 · 全范围旋转约定",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hpe-math-conventions"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据作者摘要或官方论文页面整理；未进行全文实验复核，不将未核实的局限写成论文结论。",
@@ -9035,12 +9043,24 @@
       "problem": "常见二维姿态热图未必具有校准后的概率含义，也容易忽略裁剪窗口之外的关节。",
       "method": "分别建模窗口内位置概率、关节位于窗口外的概率及可见性，配合 CropCOCO 和扩展 OKS 评价窗口外关键点。",
       "inputs_outputs": "输入人体图像区域，输出二维关键点位置分布、存在概率与可见性预测。",
-      "contribution": "将“是否在窗口内”“是否可见”和“位置在哪里”分开处理，使截断人体和图像边缘位置能被明确评价。",
+      "contribution": "将“是否在窗口内”“是否可见”和“位置在哪里”分开处理，使截断人体和图像边缘位置能被明确评价。 CropCOCO 用真值人框及各模型分别调阈值，ProbPose-s 与 ViTPose-s 的 Ex-mAP 分别为 73.9、66.5。表 2 未用概率图时单加裁剪增强，普通 mAP 从 73.7 升到 81.7；使用概率图后该指标仍为 81.7。",
       "limitations": "扩展到窗口外关键点的评价需采用相应存在概率和 OKS 协议；概率输出需验证校准，不能仅比较坐标误差。",
       "sources": [
         "https://arxiv.org/abs/2412.02254",
         "https://arxiv.org/html/2412.02254v1",
-        "https://arxiv.org/html/2412.02254v1#S3.F4"
+        "https://arxiv.org/html/2412.02254v1#S3.F4",
+        {
+          "label": "CropCOCO",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=cropcoco"
+        },
+        {
+          "label": "扩展 OKS 评估器",
+          "url": "https://github.com/MiraPurkrabek/exococotools"
+        },
+        {
+          "label": "作者 ProbPose-s 权重",
+          "url": "https://huggingface.co/vrg-prague/ProbPose-s"
+        }
       ],
       "evidence_scope": "已核对摘要及 2412.02254v1 的方法相关正文（S3）、图号与流程；未完成全文逐节精读或独立复现。",
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -40690,7 +40710,7 @@
       "problem": "拥抱、对抗等近身互动中，遮挡和深度歧义使多人姿态与形状难以分离；普通合成多人数据的独立摆放难以产生真实接触。",
       "method": "先以 Genesis 刚体仿真让两位 SMPL-X 角色相互碰撞，再用 Blender 渲染并记录参数与相机。模型沿用 MA-HMR，引入遮挡权重和逐关节 Laplace 负对数似然。",
       "inputs_outputs": "模型接收单张 RGB，输出多人 SMPL 姿态和形状、检测框、分数及相机视场估计；合成数据包含 SMPL-X 和 SMPL，而模型输出并非 SMPL-X。模型不以视频序列为输入。",
-      "contribution": "表 2 从同一 MA-HMR 检查点、相同续训日程出发，Base 为 AGORA、BEDLAM 和 DTO-Humans；只加 CISyn 时，同一 MA-HMR 在 Hi4D 指定对子集上的根相对 MPJPE 从 61.2 降到 54.8 mm。数据和训练目标同时改变时为 52.3 mm，不能把后一数字全归于数据。",
+      "contribution": "表 2 从同一 MA-HMR 检查点、相同续训日程出发，Base 为 AGORA、BEDLAM 和 DTO-Humans；只加 CISyn 时，同一 MA-HMR 在 Hi4D 指定对子集上的根相对 MPJPE 从 61.2 降到 54.8 mm。数据和训练目标同时改变时为 52.3 mm，不能把后一数字全归于数据。 同架构在 Hi4D 共同检测帧上的图平面骨盆向量误差 29.7→24.9 mm，但平均互穿深度 11.0→11.6 mm，高于拟合参考的 4.9 mm；附录 A9 单独报告漏检。",
       "limitations": "Hi4D 只用指定的 12、15、32 三对；CHI3D 官方测试标注未公开，作者改用其公开训练划分的 16 倍时间降采样子集进行评测。根相对 MPJPE 按匹配到的人计算，不反映漏检或两人全局间距。碰撞角色无目标动作控制，模型预测网格仍可互穿；合成归档没有接触法向或冲量标签。",
       "sources": [
         "https://arxiv.org/abs/2611.18894v1",
@@ -40698,7 +40718,19 @@
         "https://arxiv.org/html/2611.18894v1#S4.SS1",
         "https://arxiv.org/html/2611.18894v1#A6",
         "https://github.com/yfde/CISyn/blob/main/CISyn-HMR/README.md",
-        "https://huggingface.co/cisyn/hmr/tree/main"
+        "https://huggingface.co/cisyn/hmr/tree/main",
+        {
+          "label": "Hi4D",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hi4d"
+        },
+        {
+          "label": "CHI3D",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=chi3d"
+        },
+        {
+          "label": "附录表 A10 · 共同检测帧",
+          "url": "https://arxiv.org/html/2611.18894v1#A5.T10"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对 arXiv v1 摘要、图 2 与 4、§3–4、表 2、附录 E–F，以及作者代码文档和权重文件列表；未训练、运行或下载。",
@@ -45043,5 +45075,478 @@
       "note": "仅保留原文链接，未转载图像或第三方素材。"
     },
     "preprint_date": "2026-12-03"
+  },
+  {
+    "id": "awc",
+    "title": "Towards Balanced Multi-Modal Learning in 3D Human Pose Estimation",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "CVPR",
+    "status": "Published",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Towards_Balanced_Multi-Modal_Learning_in_3D_Human_Pose_Estimation_CVPR_2026_paper.html",
+    "arxiv": "2501.05264",
+    "version": "2501.05264v5",
+    "summary": "用模态贡献评估和训练早期的权重约束，平衡 RGB、LiDAR、毫米波与 WiFi。",
+    "tags": [
+      "sensor fusion",
+      "LiDAR",
+      "mmWave"
+    ],
+    "verified_at": "2026-12-07",
+    "sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Towards_Balanced_Multi-Modal_Learning_in_3D_Human_Pose_Estimation_CVPR_2026_paper.html",
+      "https://arxiv.org/abs/2501.05264v5",
+      "https://arxiv.org/html/2501.05264v5"
+    ],
+    "analysis": {
+      "problem": "增加传感器并不保证精度提升；弱模态噪声与强模态主导都可能影响融合。",
+      "method": "通过 Shapley 值估计各模态对组合预测的贡献，并在训练早期用自适应权重约束调节学习。",
+      "inputs_outputs": "输入 RGB、LiDAR、毫米波点云及 WiFi；输出人体三维关节。",
+      "contribution": "MM-Fi S1 协议 1：RGB+LiDAR 为 52.93 mm MPJPE，四模态直接拼接为 53.87 mm，四模态拼接加 AWC 后为 51.16 mm。应同时保留强双模态基线。",
+      "limitations": "S1 随机分视频，不能代替 S2 跨参与者或 S3 跨环境验收。作者仓库指定提交仅见说明和图片，未找到可运行实现或权重。",
+      "sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Towards_Balanced_Multi-Modal_Learning_in_3D_Human_Pose_Estimation_CVPR_2026_paper.html",
+        "https://arxiv.org/abs/2501.05264v5",
+        "https://arxiv.org/html/2501.05264v5",
+        {
+          "label": "作者仓库核验快照",
+          "url": "https://github.com/MICLAB-BUPT/AWC/commit/75ecd7084fa7eb6adab8de3e20456e818cc7c10f"
+        },
+        {
+          "label": "MM-Fi",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mm-fi"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文及指定结果；未运行推理或独立复现。",
+      "verified_at": "2026-12-07"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "通过 Shapley 值估计各模态对组合预测的贡献，并在训练早期用自适应权重约束调节学习。",
+      "steps": [
+        {
+          "title": "建立对照",
+          "description": "固定数据划分，比较单传感器、RGB+LiDAR 与四模态。"
+        },
+        {
+          "title": "估计贡献",
+          "description": "根据各传感器组合的预测度量判断相对贡献。"
+        },
+        {
+          "title": "平衡训练",
+          "description": "在早期训练窗口约束权重更新，并在同一协议比较结果。"
+        },
+        {
+          "title": "确定评价输入",
+          "description": "用同一指标比较四传感器输入与强双传感器输入。"
+        }
+      ],
+      "figure_reading": "原文图示区分融合主干与训练阶段的贡献评估。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文对应章节",
+          "url": "https://arxiv.org/html/2501.05264v5#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-07",
+      "training": "沿用同一传感器组合，早期施加自适应权重约束。",
+      "inference": "按训练所用模态输入传感观测，预测人体三维点；S1 分视频评分。"
+    },
+    "authors": [
+      "Mengshi Qi",
+      "Jiaxuan Peng",
+      "Xianlin Zhang",
+      "Huadong Ma"
+    ],
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVPR"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2501.05264v5#S3",
+      "figure_number": "原文方法与推导",
+      "version": "2501.05264v5",
+      "caption": "原文图示区分融合主干与训练阶段的贡献评估。",
+      "note": "仅链接原文，未转载。"
+    }
+  },
+  {
+    "id": "emdul",
+    "title": "Expanding mmWave Datasets for Human Pose Estimation with Unlabeled Data and LiDAR Datasets",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "CVPR",
+    "status": "Published",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Peng_Expanding_mmWave_Datasets_for_Human_Pose_Estimation_with_Unlabeled_Data_CVPR_2026_paper.html",
+    "arxiv": "2603.14507",
+    "version": "2603.14507v2",
+    "summary": "借助源域雷达伪标注与标注 LiDAR 转换，训练推理时仅使用毫米波点云的姿态模型。",
+    "tags": [
+      "mmWave",
+      "LiDAR",
+      "domain transfer"
+    ],
+    "verified_at": "2026-12-07",
+    "sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Peng_Expanding_mmWave_Datasets_for_Human_Pose_Estimation_with_Unlabeled_Data_CVPR_2026_paper.html",
+      "https://arxiv.org/abs/2603.14507v2",
+      "https://arxiv.org/html/2603.14507v2"
+    ],
+    "analysis": {
+      "problem": "有标注雷达数据稀缺；不同设备和场景之间直接迁移容易失效。",
+      "method": "为源域未标注雷达生成时序约束伪标签；将有标注的 LiDAR 点云转换成雷达风格的训练样本。",
+      "inputs_outputs": "训练使用雷达与外部有标注 LiDAR；推理仅用毫米波点云，按共享 15 点拓扑评测。",
+      "contribution": "表 1 固定 P4T 和 10% 标注源雷达：仅标注／仅加伪标注／仅加 HmPEAR 转换／两者都加的 MPJPE，MM-Fi→MM-Fi 为 12.23／11.36／10.21／10.06 cm；mmBody→MM-Fi 为 33.62／41.47／24.24／24.01 cm。",
+      "limitations": "两组对照里转换更有效；仅加伪标注反而使跨库结果变差。不是 MM-Fi 原生 17 点协议；公开实现、拆分清单和权重未核实。",
+      "sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Peng_Expanding_mmWave_Datasets_for_Human_Pose_Estimation_with_Unlabeled_Data_CVPR_2026_paper.html",
+        "https://arxiv.org/abs/2603.14507v2",
+        "https://arxiv.org/html/2603.14507v2",
+        {
+          "label": "MM-Fi",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mm-fi"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文及指定结果；未运行推理或独立复现。",
+      "verified_at": "2026-12-07"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "为源域未标注雷达生成时序约束伪标签；将有标注的 LiDAR 点云转换成雷达风格的训练样本。",
+      "steps": [
+        {
+          "title": "固定标注比例",
+          "description": "随机标注源雷达训练序列中的 10%。"
+        },
+        {
+          "title": "扩充训练数据",
+          "description": "分别处理余下雷达和有标注 LiDAR，进行四组消融。"
+        },
+        {
+          "title": "按方向测试",
+          "description": "保留源域→测试域方向和厘米单位，区分库内与跨库。"
+        },
+        {
+          "title": "量化各来源",
+          "description": "固定 P4T 骨干，分别评价雷达和 LiDAR 两种扩充。"
+        }
+      ],
+      "figure_reading": "图 5 给出不同设备的点云及共享关键点定义。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文对应章节",
+          "url": "https://arxiv.org/html/2603.14507v2#S6"
+        }
+      ],
+      "reviewed_at": "2026-12-07",
+      "training": "用部分标注雷达、可选的雷达伪标注和外部 LiDAR 转换样本训练。",
+      "inference": "仅输入连续毫米波点云；保留每个源域及测试域的方向。"
+    },
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVPR"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2603.14507v2",
+      "figure_number": "Figure 2",
+      "version": "2603.14507v2",
+      "caption": "有标注 LiDAR 转换和未标注雷达伪标注是训练用的两条路径。",
+      "note": "仅保留作者原文链接，未转载图像。"
+    }
+  },
+  {
+    "id": "ace-ego-hand",
+    "title": "ACE-Ego-Hand: Repurposing Video Diffusion Models for Occlusion-Robust Egocentric 3D Hand Motion Recovery",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2608.20308v3",
+    "arxiv": "2608.20308",
+    "version": "2608.20308v3",
+    "summary": "旧名 DreamHand；利用整段第一视角视频估计可见及出画手部的三维姿态。",
+    "tags": [
+      "egocentric",
+      "out-of-sight",
+      "DreamHand"
+    ],
+    "verified_at": "2026-12-07",
+    "sources": [
+      "https://arxiv.org/abs/2608.20308v3",
+      "https://arxiv.org/html/2608.20308v3"
+    ],
+    "analysis": {
+      "problem": "手出画后缺少直接像素线索，腕部绝对定位与相对手形应单独衡量。",
+      "method": "把 Wan 视频扩散骨干用作特征提取器，在干净潜变量上单次前向，用双向时空解码器回归手部与腕部放置，不逐步采样生成视频。",
+      "inputs_outputs": "输入第一视角视频；模型按变体可接收针孔内参，输出双手姿态与相机空间估计。",
+      "contribution": "表 S4 严格出画子集：ARCTIC／HOT3D 腕对齐 MPJPE 35.2／38.6 mm，WildHands 为 135.4／126.4 mm。45.9%／61.1% 是与 ViDiHand 比较且混合可见及出画帧的结果。",
+      "limitations": "腕对齐去掉平移，不能据此推断出画腕绝对位置；整段上下文下 63.1 FPS 是离线吞吐。EgoHandBench 重训权重和漏检处罚与原文协议不可互换。",
+      "sources": [
+        "https://arxiv.org/abs/2608.20308v3",
+        "https://arxiv.org/html/2608.20308v3",
+        {
+          "label": "三种权重配置",
+          "url": "https://huggingface.co/ACERobotics/ACE-Ego-Hand"
+        },
+        {
+          "label": "共享基准漏检协议",
+          "url": "https://egohandbench.github.io/eval.html"
+        },
+        {
+          "label": "对照 · EHLE（二维检测协议）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehle"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文及指定结果；未运行推理或独立复现。",
+      "verified_at": "2026-12-07"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "把 Wan 视频扩散骨干用作特征提取器，在干净潜变量上单次前向，用双向时空解码器回归手部与腕部放置，不逐步采样生成视频。",
+      "steps": [
+        {
+          "title": "区分输入变体",
+          "description": "固定视频、内参与权重；共享基准重训模型使用独立配置。"
+        },
+        {
+          "title": "恢复两手",
+          "description": "利用整段上下文预测有效手部和关节。"
+        },
+        {
+          "title": "分层评测",
+          "description": "分别汇报可见性、漏检、腕对齐姿态和绝对位置。"
+        },
+        {
+          "title": "估计绝对位置",
+          "description": "相机射线与深度分支用于腕部放置，须另用绝对指标验证。"
+        }
+      ],
+      "figure_reading": "图 2：Wan VAE 和 DiT 特征分成相机射线分支与双向时空手姿解码器；后者依赖输入片段上下文。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文对应章节",
+          "url": "https://arxiv.org/html/2608.20308v3#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-07",
+      "training": "用监督回归微调 Wan 主干的部分参数与新解码器。",
+      "inference": "输入整段第一视角视频；有或无已知内参依权重而定。"
+    },
+    "code": "https://github.com/ggxxii/ACE-Ego-Hand",
+    "figure": {
+      "source": "https://arxiv.org/html/2608.20308v3",
+      "figure_number": "Figure 2",
+      "version": "2608.20308v3",
+      "caption": "图 2：Wan VAE 和 DiT 特征分成相机射线分支与双向时空手姿解码器；后者依赖输入片段上下文。",
+      "note": "仅保留作者原文链接，未转载图像。"
+    }
+  },
+  {
+    "id": "tachinpose-vet",
+    "title": "TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.04906v1",
+    "arxiv": "2612.04906",
+    "version": "2612.04906v1",
+    "summary": "融合双目视觉、腕局部电磁和触觉，利用光学动捕监督手套场景中的三维手姿态。",
+    "tags": [
+      "egocentric",
+      "EMF",
+      "tactile",
+      "stereo"
+    ],
+    "verified_at": "2026-12-07",
+    "sources": [
+      "https://arxiv.org/abs/2612.04906v1",
+      "https://arxiv.org/html/2612.04906v1"
+    ],
+    "analysis": {
+      "problem": "手套改变图像外观；单用视觉时，末端关节的恢复易受遮挡影响。",
+      "method": "将双目、腕局部电磁与触觉融合，用独立光学动捕的 21 点和拟合 SOMA-Hand 参数监督；动捕不参与推理。",
+      "inputs_outputs": "输入连续 8 帧及相应传感数据，评末帧；输出相机系和腕相对三维关节。",
+      "contribution": "表 I 双目→三模态：PA-MPJPE 3.3679→2.4427 mm、腕相对 5.3151→4.5688 mm、相机空间 10.2497→9.7748 mm；腕位置误差 9.3139→9.3366 mm，并未改善。",
+      "limitations": "3 名采集者、132／29 个不重叠会话，不等于跨受试者验证；20,483 个逐手目标只有 15,472 个不同时间戳。触觉编码使用离线窗口；不能把配套设备数据集当光学评测集。",
+      "sources": [
+        "https://arxiv.org/abs/2612.04906v1",
+        "https://arxiv.org/html/2612.04906v1"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文及指定结果；未运行推理或独立复现。",
+      "verified_at": "2026-12-07"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将双目、腕局部电磁与触觉融合，用独立光学动捕的 21 点和拟合 SOMA-Hand 参数监督；动捕不参与推理。",
+      "steps": [
+        {
+          "title": "对齐传感时间戳",
+          "description": "按图像时间因果查找有效电磁观测，并独立插值光学监督。"
+        },
+        {
+          "title": "融合双目与手套",
+          "description": "把腕局部电磁和触觉信息映射到时序表征。"
+        },
+        {
+          "title": "按相同逐手目标评分",
+          "description": "对固定验证目标区分对齐关节、绝对关节和腕位置误差。"
+        },
+        {
+          "title": "固定窗口目标",
+          "description": "每个 T8 窗口独立初始化，使用最后一帧评分。"
+        }
+      ],
+      "figure_reading": "表 I 在匹配受试数据与验证目标下对照四种输入配置；图源只链接。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文对应章节",
+          "url": "https://arxiv.org/html/2612.04906v1#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-07",
+      "training": "用独立光学动捕监督原始关节并辅助拟合 SOMA-Hand 参数。",
+      "inference": "输入双目、有效手套读数和时序上下文，输出手势及腕部。"
+    },
+    "authors": [
+      "Baojun Guo",
+      "Yingtian Xu",
+      "Yi Liu",
+      "Liangsong Lu",
+      "Qing Zhu",
+      "Ziqi Zhang",
+      "Siyuan Wang",
+      "Yuan Yin",
+      "Jiancheng Lai"
+    ],
+    "figure": {
+      "source": "https://arxiv.org/html/2612.04906v1",
+      "figure_number": "Figure 2",
+      "version": "2612.04906v1",
+      "caption": "双目特征经电磁和触觉条件化，与历史记忆融合，再预测参考相机系中的手部。",
+      "note": "仅保留作者原文链接，未转载图像。"
+    }
+  },
+  {
+    "id": "hpe-math-conventions",
+    "title": "Mathematical Foundation and Corrections for Full-Range Head Pose Estimation",
+    "year": 2024,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2403.18104v2",
+    "arxiv": "2403.18104",
+    "version": "2403.18104v2",
+    "summary": "评测与坐标变换参考：梳理全范围头姿的旋转约定与欧拉角分支。",
+    "tags": [
+      "rotation conventions",
+      "evaluation",
+      "head pose"
+    ],
+    "verified_at": "2026-12-07",
+    "sources": [
+      "https://arxiv.org/abs/2403.18104v2",
+      "https://arxiv.org/html/2403.18104v2"
+    ],
+    "analysis": {
+      "problem": "相同欧拉角显示和看似正确的叠加不能保证底层旋转矩阵同向。",
+      "method": "对比 300W-LP、原版 6DRepNet 等旋转约定，推导训练旋转与数据原生矩阵的关系。",
+      "inputs_outputs": "输入原始旋转或欧拉角，输出统一方向、坐标系下的旋转，可计算测地角。",
+      "contribution": "§9 式 35：同一组角度下，原版 6DRepNet 的训练矩阵与 300W-LP 原生旋转互逆。纯 25° yaw 直接混比得到 50° 假误差，统一方向后为 0°；同一约定下 ±179° 相差 2°。",
+      "limitations": "这是原版读取路径的结论，不推及所有 6DRepNet360 或第三方封装；配套仓库未见可运行稿，先参考正文代码清单。",
+      "sources": [
+        "https://arxiv.org/abs/2403.18104v2",
+        "https://arxiv.org/html/2403.18104v2",
+        {
+          "label": "原版 6DRepNet 旋转实现",
+          "url": "https://github.com/thohemp/6DRepNet/blob/master/sixdrepnet/utils.py"
+        },
+        {
+          "label": "原版 6DRepNet",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=6drepnet"
+        },
+        {
+          "label": "宽／窄范围评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=wide-short-hpe"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文及指定结果；未运行推理或独立复现。",
+      "verified_at": "2026-12-07"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "对比 300W-LP、原版 6DRepNet 等旋转约定，推导训练旋转与数据原生矩阵的关系。",
+      "steps": [
+        {
+          "title": "识别约定",
+          "description": "记录坐标系、作用方向、轴顺序和角度单位。"
+        },
+        {
+          "title": "统一方向",
+          "description": "如两端方向相反，仅将需转换的一端求逆。"
+        },
+        {
+          "title": "测试与评分",
+          "description": "先跑纯轴、混轴及跨 ±180° 测试，再报告测地角。"
+        },
+        {
+          "title": "复核可视化",
+          "description": "欧拉角显示相同不意味着内部矩阵同向。"
+        }
+      ],
+      "figure_reading": "§9 的矩阵推导及内联清单用于检查适配器，不是网络结构。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文对应章节",
+          "url": "https://arxiv.org/html/2403.18104v2#S9"
+        }
+      ],
+      "reviewed_at": "2026-12-07",
+      "training": "不训练模型；在训练或读取标签前先固定矩阵作用方向。",
+      "inference": "将预测和参考映射到统一约定后再算测地角。"
+    },
+    "authors": [
+      "Huei-Chung Hu",
+      "Xuyang Wu",
+      "Yuan Wang",
+      "Yi Fang",
+      "Hsin-Tai Wu"
+    ],
+    "figure": {
+      "source": "https://arxiv.org/html/2403.18104v2#S9",
+      "figure_number": "原文方法与推导",
+      "version": "2403.18104v2",
+      "caption": "§9 的矩阵推导及内联清单用于检查适配器，不是网络结构。",
+      "note": "仅链接原文，未转载。"
+    }
   }
 ]
