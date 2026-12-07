@@ -1,5 +1,427 @@
 [
   {
+    "id": "stier",
+    "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+    "authors": [
+      "Yuanfan Xu",
+      "Zhehao Xu",
+      "Shurui Zheng",
+      "Chendianer Feng",
+      "Jiesen Zhao",
+      "Kunyang Lin",
+      "Feng Gao",
+      "Chao Yu"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.07222v1",
+    "arxiv": "2612.07222",
+    "version": "2612.07222v1",
+    "summary": "在头戴双目视频中区分佩戴者与他人的手，再估计相机坐标系中的手部时序网格。",
+    "tags": [
+      "stereo",
+      "HOT3D",
+      "MANO",
+      "egocentric"
+    ],
+    "verified_at": "2026-12-08",
+    "sources": [
+      "https://arxiv.org/abs/2612.07222v1",
+      "https://arxiv.org/html/2612.07222v1"
+    ],
+    "analysis": {
+      "problem": "近距离协作时，其他人的手可能混入第一视角跟踪；单视角还难以恢复可靠的绝对深度。",
+      "method": "用佩戴者身份判断约束轨迹，利用已标定的双目定位，并用 MANO 与时序优化补全和稳定轨迹。",
+      "inputs_outputs": "输入已标定第一视角双目视频，输出佩戴者的米制三维关节和手部网格轨迹。",
+      "contribution": "§8.2 在相同 62,681 个 HOT3D 手部实例上、等权汇总 48 次录制：单目、直接三角化、双目加 MANO 的绝对 MPJPE 分别为 48.84、22.95、16.22 mm。",
+      "limitations": "表 4 各配置的可评分范围不同，不宜与 §8.2 共样本结果混用。覆盖要求参考的 20 个关节均有预测。时序补全含离线处理，不能把结果当作实时性能。",
+      "sources": [
+        "https://arxiv.org/abs/2612.07222v1",
+        "https://arxiv.org/html/2612.07222v1",
+        {
+          "label": "HOT3D · 双目评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者原文及所列评测；未运行实现或下载权重。",
+      "verified_at": "2026-12-08"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用佩戴者身份判断约束轨迹，利用已标定的双目定位，并用 MANO 与时序优化补全和稳定轨迹。",
+      "steps": [
+        {
+          "title": "佩戴者筛选",
+          "description": "从候选掩码识别佩戴者双手"
+        },
+        {
+          "title": "轨迹传播",
+          "description": "在视频中跟踪选定实例"
+        },
+        {
+          "title": "双目定位",
+          "description": "用标定约束三维关节"
+        },
+        {
+          "title": "网格细化",
+          "description": "拟合 MANO 并稳定时序"
+        }
+      ],
+      "figure_reading": "按佩戴者身份选择掩码、双目约束 MANO，再细化整段轨迹。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2612.07222v1#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-08",
+      "training": "作者分开报告身份模块和三维后端，在评测对照中固定另一模块。",
+      "inference": "双目定位后还进行时序细化和缺失段补全，不等同因果流式。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.07222v1#S3.F2",
+      "figure_number": "Figure 2",
+      "version": "2612.07222v1",
+      "caption": "按佩戴者身份选择掩码、双目约束 MANO，再细化整段轨迹。",
+      "note": "仅链接原文结构图；未转载图像。"
+    }
+  },
+  {
+    "id": "motionttt",
+    "title": "Test-Time Self-Supervised Learning for Motion Diffusion from Occluded Videos",
+    "authors": [
+      "Zihao Wu",
+      "Bohan Zeng",
+      "Kuo Wang",
+      "Yifan Dai",
+      "Yuran Wang",
+      "Daili Hua",
+      "Chengzhuo Tong",
+      "Yuanxing Zhang",
+      "Wentao Zhang"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.03722v1",
+    "arxiv": "2612.03722",
+    "version": "2612.03722v1",
+    "summary": "MotionTTT 在推理时用当前视频仍可见的身体区域，适配冻结运动模型的低秩修正，以恢复遮挡动作。",
+    "tags": [
+      "occlusion",
+      "test-time adaptation",
+      "diffusion",
+      "BEDLAM",
+      "EMDB"
+    ],
+    "verified_at": "2026-12-08",
+    "sources": [
+      "https://arxiv.org/abs/2612.03722v1",
+      "https://arxiv.org/html/2612.03722v1"
+    ],
+    "analysis": {
+      "problem": "遮挡区域没有测试时真值；全模型适配则可能把局部可见区域的噪声带给整段动作。",
+      "method": "构造同一窗口的观测支持，自监督地拟合有限维度的局部关节修正；保留基线根轨迹，不可靠时回退。",
+      "inputs_outputs": "输入遮挡视频及基线三维动作，输出局部关节和网格的窗口级修正。",
+      "contribution": "BEDLAM 七个留出组的 GENMO 遮挡区域 PVE：冻结 98.135 mm、固定基 96.846 mm、元学习基 97.264 mm；固定基整身 PVE 64.079→64.140 mm，未同时改善。",
+      "limitations": "80 个有效条件中 18 个回退。EMDB-1 使用已知相机和 204/210 个共同可评估窗口，不是官方全数据结果；窗口内可用后来帧，不能当作在线推理。公开实现不等于训练基已可下载。",
+      "sources": [
+        "https://arxiv.org/abs/2612.03722v1",
+        "https://arxiv.org/html/2612.03722v1",
+        {
+          "label": "BEDLAM · 留出组",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=bedlam"
+        },
+        {
+          "label": "EMDB · 已知相机子集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=emdb"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者原文及所列评测；未运行实现或下载权重。",
+      "verified_at": "2026-12-08"
+    },
+    "code": "https://github.com/zihaowu25/MotionTTT",
+    "code_provenance": {
+      "url": "https://github.com/zihaowu25/MotionTTT",
+      "verified_at": "2026-12-08",
+      "basis": "作者原文或正式项目页链接的实现；未运行。"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "构造同一窗口的观测支持，自监督地拟合有限维度的局部关节修正；保留基线根轨迹，不可靠时回退。",
+      "steps": [
+        {
+          "title": "提取支持",
+          "description": "保存可见二维观测"
+        },
+        {
+          "title": "构造额外遮挡",
+          "description": "重新提取条件而非访问不可见真值"
+        },
+        {
+          "title": "拟合快速参数",
+          "description": "仅更新局部低秩修正"
+        },
+        {
+          "title": "恢复动作",
+          "description": "冻结主干与根轨迹，必要时回退"
+        }
+      ],
+      "figure_reading": "先保存可靠观测，再额外遮挡输入；用可见观测监督快速参数。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2612.03722v1#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-08",
+      "training": "离线可在训练窗口中元学习共享基；固定基是独立对照。",
+      "inference": "在当前窗口适配快速参数后修正局部姿态。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.03722v1#S3.F2",
+      "figure_number": "Figure 2",
+      "version": "2612.03722v1",
+      "caption": "先保存可靠观测，再额外遮挡输入；用可见观测监督快速参数。",
+      "note": "仅链接原文结构图；未转载图像。"
+    }
+  },
+  {
+    "id": "multi-hmr-2",
+    "title": "Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking",
+    "authors": [
+      "Guénolé Fiche",
+      "Philippe Weinzaepfel",
+      "Romain Brégier",
+      "Fabien Baradel"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "url": "https://doi.org/10.1007/978-3-032-37013-6_16",
+    "arxiv": "2606.14841",
+    "version": "2606.14841v1",
+    "summary": "Multi-HMR 2（MuCHeR）用单阶段网络完成多人检测、相机系三维网格估计和跨帧关联。",
+    "tags": [
+      "multi-person",
+      "mesh recovery",
+      "camera intrinsics",
+      "tracking"
+    ],
+    "verified_at": "2026-12-08",
+    "sources": [
+      "https://arxiv.org/abs/2606.14841v1",
+      "https://arxiv.org/html/2606.14841v1",
+      "https://doi.org/10.1007/978-3-032-37013-6_16"
+    ],
+    "analysis": {
+      "problem": "多人网格恢复既需要相对人体姿态，也需要量纲正确的相机空间定位和稳定身份。",
+      "method": "用二维位置做匈牙利匹配，预测垂直视场角以恢复绝对位置，并蒸馏 SAM2 的记忆特征做跨帧关联。",
+      "inputs_outputs": "输入单张 RGB 或视频帧，输出逐人的相机系 SMPL-X 网格；视频另输出轨迹身份。",
+      "contribution": "Hi4D 表 7 固定测试用预测相机：改用预测相机训练后，双人共同对齐 MPJPE 91.0→72.7 mm，但绝对 PVE 213.7→220.0 mm。相对构型和绝对定位应分开报告。",
+      "limitations": "官方 README 主要列出的 .b 权重不是表 2 里 Hi4D 预测内参行最强的 .a 设置；用公开权重复现时应先核对训练配置和内参来源。",
+      "sources": [
+        "https://arxiv.org/abs/2606.14841v1",
+        "https://arxiv.org/html/2606.14841v1",
+        "https://doi.org/10.1007/978-3-032-37013-6_16",
+        {
+          "label": "Hi4D · 双人距离与绝对定位",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hi4d"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者原文及所列评测；未运行实现或下载权重。",
+      "verified_at": "2026-12-08"
+    },
+    "code": "https://github.com/naver/multi-hmr2",
+    "code_provenance": {
+      "url": "https://github.com/naver/multi-hmr2",
+      "verified_at": "2026-12-08",
+      "basis": "作者原文或正式项目页链接的实现；未运行。"
+    },
+    "ccf": {
+      "tier": "B",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=58",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ECCV"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用二维位置做匈牙利匹配，预测垂直视场角以恢复绝对位置，并蒸馏 SAM2 的记忆特征做跨帧关联。",
+      "steps": [
+        {
+          "title": "编码",
+          "description": "提取图像标记并预测视场角"
+        },
+        {
+          "title": "人员查询",
+          "description": "交叉注意力生成逐人表征"
+        },
+        {
+          "title": "相机系网格",
+          "description": "结合视场角恢复姿态、体型和绝对位置"
+        },
+        {
+          "title": "关联",
+          "description": "利用蒸馏特征匹配跨帧身份"
+        }
+      ],
+      "figure_reading": "图像编码器预测相机，查询解码器输出多人网格与关联特征。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2606.14841v1#S1.F1"
+        }
+      ],
+      "reviewed_at": "2026-12-08",
+      "training": "二维位置做匹配，人体参数用相应标注监督；SAM2 掩膜记忆提供身份特征的训练目标。",
+      "inference": "可用估计或已知相机参数；视频逐帧预测并做关联，不把同组对齐误差当绝对定位。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2606.14841v1#S1.F1",
+      "figure_number": "Figure 1",
+      "version": "2606.14841v1",
+      "caption": "图像编码器预测相机，查询解码器输出多人网格与关联特征。",
+      "note": "仅链接原文结构图；未转载图像。"
+    }
+  },
+  {
+    "id": "egoforce-forearm-hand",
+    "title": "EgoForce: Forearm-Guided Camera-Space 3D Hand Pose from a Monocular Egocentric Camera",
+    "authors": [
+      "Christen Millerdurai",
+      "Shaoxiang Wang",
+      "Yaxu Xie",
+      "Vladislav Golyanik",
+      "Didier Stricker",
+      "Alain Pagani"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "SIGGRAPH",
+    "status": "Published",
+    "url": "https://doi.org/10.1145/3799902.3811047",
+    "arxiv": "2605.12498",
+    "version": "2605.12498v1",
+    "summary": "用前臂几何与相机内参约束第一视角单目手姿，侧重恢复手在相机空间中的位置。",
+    "tags": [
+      "monocular",
+      "forearm",
+      "HOT3D",
+      "camera space"
+    ],
+    "verified_at": "2026-12-08",
+    "sources": [
+      "https://arxiv.org/abs/2605.12498v1",
+      "https://arxiv.org/html/2605.12498v1",
+      "https://doi.org/10.1145/3799902.3811047"
+    ],
+    "analysis": {
+      "problem": "第一视角手经常被图像边界截断，单手裁剪本身难以判定深度和尺度。",
+      "method": "用前臂和手的联合表征提供几何上下文，再将预测对齐到原相机坐标。",
+      "inputs_outputs": "输入第一视角单目 RGB 与相机参数，输出手部和前臂三维几何。",
+      "contribution": "HOT3D 自定义验证划分中，重训 HandDGP 对照的相机系关节误差为 61.3→43.9 mm，PA 误差为 8.6→6.6 mm。ARCTIC 前臂不可见子集的 28.7→12.8 mm 是臂部误差，不是手关节误差。",
+      "limitations": "HOT3D 用作者自定义 60% 训练、20% 验证；未用官方末 20% 测试。不要与同名全身 EgoForce 混同；与 STIER 的双目输入、划分和覆盖定义不同。",
+      "sources": [
+        "https://arxiv.org/abs/2605.12498v1",
+        "https://arxiv.org/html/2605.12498v1",
+        "https://doi.org/10.1145/3799902.3811047",
+        {
+          "label": "作者项目",
+          "url": "https://dfki-av.github.io/EgoForce"
+        },
+        {
+          "label": "HOT3D · 自定义划分",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "H2O · 单目跨基准对照",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "ARCTIC · 前臂可见性对照",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者原文及所列评测；未运行实现或下载权重。",
+      "verified_at": "2026-12-08"
+    },
+    "code": "https://github.com/dfki-av/EgoForce",
+    "code_provenance": {
+      "url": "https://github.com/dfki-av/EgoForce",
+      "verified_at": "2026-12-08",
+      "basis": "作者原文或正式项目页链接的实现；未运行。"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用前臂和手的联合表征提供几何上下文，再将预测对齐到原相机坐标。",
+      "steps": [
+        {
+          "title": "裁剪",
+          "description": "分别取手部、前臂区域"
+        },
+        {
+          "title": "内参条件化",
+          "description": "用裁剪对应的内参编码"
+        },
+        {
+          "title": "联合回归",
+          "description": "用 Transformer 推断手臂特征"
+        },
+        {
+          "title": "射线求解",
+          "description": "用二维与三维对应恢复相机系平移"
+        }
+      ],
+      "figure_reading": "把两种裁剪及其内参编码进特征，使用跨相机求解器定位。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2605.12498v1#S1.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-08",
+      "training": "各基准使用相应训练数据；作者的 HOT3D 对照另设训练与验证切分。",
+      "inference": "模型要有与图像匹配的相机校准，输出手臂几何以及相机空间位置。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2605.12498v1#S1.F2",
+      "figure_number": "Figure 2",
+      "version": "2605.12498v1",
+      "caption": "把两种裁剪及其内参编码进特征，使用跨相机求解器定位。",
+      "note": "仅链接原文结构图；未转载图像。"
+    },
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=47",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "SIGGRAPH"
+    }
+  },
+  {
     "id": "facelift",
     "title": "FaceLift: Semi-supervised 3D Facial Landmark Localization",
     "year": 2024,
@@ -24301,7 +24723,11 @@
         "https://arxiv.org/html/2304.12301v1#S3.F4",
         "https://github.com/facebookresearch/assemblyhands-toolkit",
         "https://arxiv.org/html/2304.12301v1#S3.F3",
-        "https://arxiv.org/html/2304.12301v1#S5"
+        "https://arxiv.org/html/2304.12301v1#S5",
+        {
+          "label": "AssemblyHands · 本文发布的数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=assemblyhands"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "problem": "复杂第一人称操作缺少高质量三维手标注。",
@@ -39783,7 +40209,11 @@
         "https://arxiv.org/html/2602.15989v1#S4",
         "https://arxiv.org/html/2602.15989v1#S8",
         "https://github.com/facebookresearch/sam-3d-body",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13413046/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13413046/",
+        {
+          "label": "Harmony4D · 留出评测与训练覆盖对照",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=harmony4d"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "定向核对论文记录、方法、图示及指定实验；未独立运行模型。 外部评测：Fieraru（2026）在统一的 Fit3D 公共单目测试采样帧复跑 19 种方法。SAM 3D Body 使用数据集提供的相机内参，在 Human3.6M 17 关节配置上为 70.65 mm MPJPE、37.89 mm PA-MPJPE；表 3 标为未使用 Fit3D 训练。此为独立测量而非 Meta 自报，研究未评估 Fast 变体，也不同于以 2D 关键点为输入的 Fit3D lifting 协议。",
@@ -41249,7 +41679,15 @@
         "https://arxiv.org/abs/2611.31812v1",
         "https://arxiv.org/html/2611.31812v1#S2.F2",
         "https://arxiv.org/html/2611.31812v1#S4",
-        "https://shpark97.github.io/horcrux/"
+        "https://shpark97.github.io/horcrux/",
+        {
+          "label": "OakInk2 · 按序列划分的双手评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        },
+        {
+          "label": "H2O · 官方划分的双手评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "预印本 §3–4、表 1/3–5；未复现。",
@@ -42487,7 +42925,15 @@
         "https://arxiv.org/html/2407.14136v2#S3",
         "https://arxiv.org/html/2407.14136v2#S4",
         "https://research.birmingham.ac.uk/en/publications/bidirectional-regression-for-monocular-6dof-head-pose-estimation--2/",
-        "https://arxiv.org/abs/2407.14136v1"
+        "https://arxiv.org/abs/2407.14136v1",
+        {
+          "label": "ARKitFace · 训练与同域测试",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arkitface"
+        },
+        {
+          "label": "BIWI · 统一头部参考坐标的跨数据集评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=biwi-kinect-head-pose"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "正式发表记录或官方接收名单（如适用）、版本化稿件的方法与目标表格；未复现。",

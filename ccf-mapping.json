@@ -39,7 +39,7 @@
     },
     "ECCV": {
       "rank": "B",
-      "count": 24,
+      "count": 25,
       "status": "verified",
       "label": "CCF B",
       "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
@@ -269,6 +269,16 @@
       "canonicalVenue": "ICML",
       "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
       "sourcePage": 57
+    },
+    "SIGGRAPH": {
+      "rank": "A",
+      "count": 1,
+      "status": "verified",
+      "label": "CCF A",
+      "reason": "2026 第七版计算机图形学与多媒体 A 类；匹配 SIGGRAPH Conference Papers 正式论文集。",
+      "canonicalVenue": "SIGGRAPH",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=47",
+      "sourcePage": 47
     }
   }
 }

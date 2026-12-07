@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-07",
-  "total": 437,
+  "updated_at": "2026-12-08",
+  "total": 441,
   "counts": {
     "complete": 67,
-    "figure_pending": 370,
+    "figure_pending": 374,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "stier",
+      "category": "Hand",
+      "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.07222v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-08",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "motionttt",
+      "category": "Human",
+      "title": "Test-Time Self-Supervised Learning for Motion Diffusion from Occluded Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.03722v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-08",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "multi-hmr-2",
+      "category": "Human",
+      "title": "Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-032-37013-6_16",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-08",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "egoforce-forearm-hand",
+      "category": "Hand",
+      "title": "EgoForce: Forearm-Guided Camera-Space 3D Hand Pose from a Monocular Egocentric Camera",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1145/3799902.3811047",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-08",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
     {
       "id": "facelift",
       "category": "Head",

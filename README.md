@@ -4,6 +4,14 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-08（UTC+8）
+
+- 新增 4 篇，共 441 篇；为 4 个已有方法补充关联数据集链接。
+- **[STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=stier)**
+- [code](https://github.com/zihaowu25/MotionTTT) **[Test-Time Self-Supervised Learning for Motion Diffusion from Occluded Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=motionttt)**
+- [code](https://github.com/naver/multi-hmr2) **[Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2)**
+- [code](https://github.com/dfki-av/EgoForce) **[EgoForce: Forearm-Guided Camera-Space 3D Hand Pose from a Monocular Egocentric Camera](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egoforce-forearm-hand)**
+
 ## 最近更新 · 2026-12-07（UTC+8）
 
 - 新增 5 篇，共 437 篇；补充 ProbPose 和 CISyn-HMR 的评测与关联数据集。
