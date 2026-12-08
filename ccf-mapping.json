@@ -29,7 +29,7 @@
   "venues": {
     "CVPR": {
       "rank": "A",
-      "count": 198,
+      "count": 203,
       "status": "verified",
       "label": "CCF A",
       "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
@@ -279,6 +279,36 @@
       "canonicalVenue": "SIGGRAPH",
       "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=47",
       "sourcePage": 47
+    },
+    "ICLR": {
+      "rank": "A",
+      "count": 1,
+      "status": "verified",
+      "label": "CCF A",
+      "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
+      "canonicalVenue": "ICLR",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "sourcePage": 57
+    },
+    "CVIU": {
+      "rank": "B",
+      "count": 1,
+      "status": "verified",
+      "label": "CCF B",
+      "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
+      "canonicalVenue": "CVIU",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=52",
+      "sourcePage": 52
+    },
+    "CHI": {
+      "rank": "A",
+      "count": 1,
+      "status": "verified",
+      "label": "CCF A",
+      "reason": "按 2026 第七版载体等级标注，非论文质量评价；不是发表年份的历史评级。",
+      "canonicalVenue": "CHI",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=64",
+      "sourcePage": 64
     }
   }
 }

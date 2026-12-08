@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-08",
-  "total": 441,
+  "updated_at": "2026-12-09",
+  "total": 445,
   "counts": {
     "complete": 67,
-    "figure_pending": 374,
+    "figure_pending": 378,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "qlot",
+      "category": "Head",
+      "title": "QLOT: Queried Learned Optimization for Face Landmark Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.04692v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-09",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "nvidia-egohand",
+      "category": "Hand",
+      "title": "EgoHand: Monocular 3D Hand Reconstruction from Egocentric Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2610.30293v3",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-09",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "human-inertial-transformer",
+      "category": "Human",
+      "title": "HiT: Human Inertial Transformer",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2611.36562v3",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-09",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
+    {
+      "id": "imuposer",
+      "category": "Human",
+      "title": "IMUPoser: Full-Body Pose Estimation using IMUs in Phones, Watches, and Earbuds",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1145/3544548.3581392",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-09",
+      "figure_note": "仅链接原文结构图；未转载图像。"
+    },
     {
       "id": "stier",
       "category": "Hand",

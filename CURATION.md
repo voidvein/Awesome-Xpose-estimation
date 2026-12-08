@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-08。共 441 篇，已展开 441 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-09。共 445 篇，已展开 445 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,10 @@
 
 ## 已展开并提供原文链接
 
+- [QLOT: Queried Learned Optimization for Face Landmark Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=qlot)
+- [EgoHand: Monocular 3D Hand Reconstruction from Egocentric Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nvidia-egohand)
+- [HiT: Human Inertial Transformer](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=human-inertial-transformer)
+- [IMUPoser: Full-Body Pose Estimation using IMUs in Phones, Watches, and Earbuds](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=imuposer)
 - [STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=stier)
 - [Test-Time Self-Supervised Learning for Motion Diffusion from Occluded Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=motionttt)
 - [Multi-HMR 2: Multi-Person Camera-Centric Human Detection, Mesh Recovery and Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=multi-hmr-2)

@@ -1,5 +1,414 @@
 [
   {
+    "id": "qlot",
+    "title": "QLOT: Queried Learned Optimization for Face Landmark Tracking",
+    "authors": [
+      "Dominik Gschwind",
+      "Martin Weisenhorn",
+      "Hannes Badertscher"
+    ],
+    "year": 2026,
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.04692v1",
+    "summary": "用共享三维脸模上的坐标指定要追踪的点，输出图像中的二维坐标和不确定性；不重建三维人脸，也不使用语言提示。",
+    "tags": [
+      "face landmarks",
+      "video tracking",
+      "uncertainty"
+    ],
+    "verified_at": "2026-12-09",
+    "sources": [
+      "https://arxiv.org/abs/2612.04692v1",
+      "https://arxiv.org/pdf/2612.04692v1#page=3",
+      "https://github.com/N3xed/qlot-face-landmark-tracking/releases/tag/v1.0.0"
+    ],
+    "analysis": {
+      "problem": "逐帧检测易抖动，简单平滑又可能引入滞后。",
+      "method": "用规范脸模的点作为查询，以轻量图像编码、局部相关特征和跨点循环状态逐步细化二维位置。",
+      "inputs_outputs": "输入 RGB 视频与规范脸模的点，输出图像二维位置和协方差。",
+      "contribution": "表 1：WFLW 全集 NME 与 TUFA 同为 3.93%，300-W Challenging 为 5.37% 对 4.45%。WFLW-V 难例 NMF 138.5 对 RwR 的 172.95，但前者使用单独训练视频并测 150 条分层留出视频，后者只用静态图训练并测 1,000 条，不能视为同协议比较。匹配消融中，QLOT-full NMF 从 109.5 升至 211.4，当隐藏状态每帧清空、上一帧坐标与协方差仍传递。",
+      "limitations": "官方 v1.0.0 提供 A4 seed 2 的 ONNX 和 PyTorch 权重；主文指标汇总三次训练。README 的 src/eval.py 是静态图评测，不等于复现 WFLW-V。",
+      "sources": [
+        "https://arxiv.org/abs/2612.04692v1",
+        "https://arxiv.org/pdf/2612.04692v1#page=3",
+        "https://github.com/N3xed/qlot-face-landmark-tracking/releases/tag/v1.0.0",
+        {
+          "label": "WFLW · 静态或合成关键点评测 · 非 WFLW-V",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw"
+        },
+        {
+          "label": "300-W · 静态或合成关键点评测 · 非 WFLW-V",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=300w"
+        },
+        {
+          "label": "FaceSynthetics · 静态或合成关键点评测 · 非 WFLW-V",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=face-synthetics"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对论文及所列评测与公开资料；未运行模型。",
+      "verified_at": "2026-12-09"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用规范脸模的点作为查询，以轻量图像编码、局部相关特征和跨点循环状态逐步细化二维位置。",
+      "steps": [
+        {
+          "title": "提取图像特征",
+          "description": "将 224×224 RGB 图像送入 HGNetV2 和特征金字塔，提取多尺度局部特征与全局上下文。"
+        },
+        {
+          "title": "规范查询与匹配",
+          "description": "编码规范脸模上的三维点，用上一次二维位置附近的多尺度相关特征定位候选。"
+        },
+        {
+          "title": "跨点交换和更新",
+          "description": "Write–Mix–Read 把各点特征写入少量共享槽位，经混合后按各点身份和历史状态读回，供 GRU 更新。"
+        },
+        {
+          "title": "预测与递推",
+          "description": "输出二维位移和协方差，将新位置与隐藏状态传到下一帧；论文视频评测首帧迭代 4 次，此后每帧 1 次。"
+        }
+      ],
+      "figure_reading": "用规范脸模的点作为查询，以轻量图像编码、局部相关特征和跨点循环状态逐步细化二维位置。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/pdf/2612.04692v1#page=3"
+        }
+      ],
+      "reviewed_at": "2026-12-09",
+      "training": "联合使用静态图像与训练视频；空间和时序高斯负对数似然监督位置、方向性不确定性与误差变化。",
+      "inference": "视频首帧迭代四次，之后每帧一次；保留上一帧位置与隐藏状态。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/pdf/2612.04692v1#page=3",
+      "figure_number": "Figure 1",
+      "caption": "用规范脸模的点作为查询，以轻量图像编码、局部相关特征和跨点循环状态逐步细化二维位置。",
+      "note": "仅链接原文结构图；未转载图像。",
+      "version": "2612.04692v1"
+    },
+    "code": "https://github.com/N3xed/qlot-face-landmark-tracking",
+    "arxiv": "2612.04692",
+    "version": "2612.04692v1"
+  },
+  {
+    "id": "nvidia-egohand",
+    "title": "EgoHand: Monocular 3D Hand Reconstruction from Egocentric Video",
+    "authors": [
+      "Chao-Yeh Chen",
+      "Tiffany Chen",
+      "Lin Duan",
+      "Tianyi Hu",
+      "Yu-Hsiang Huang",
+      "Umar Iqbal",
+      "Jiefeng Li",
+      "Edy Lim",
+      "Yanchen Liu",
+      "Yihan Pang",
+      "Hang Qiu",
+      "Jun Saito",
+      "Shao Su",
+      "Qingsi Wang",
+      "Xiufeng Xie"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2610.30293v3",
+    "summary": "从第一视角单目视频恢复相机坐标系中的三维手网格和腕部平移。",
+    "tags": [
+      "egocentric",
+      "SOMA-Hand",
+      "camera space"
+    ],
+    "verified_at": "2026-12-09",
+    "sources": [
+      "https://arxiv.org/abs/2610.30293v3",
+      "https://arxiv.org/html/2610.30293v3#S3.F2",
+      "https://nvidia.github.io/IsaacCapture/main/ego_post_processing/egohand.html",
+      "https://arxiv.org/html/2612.05796v1#S6.SS3.SSS3"
+    ],
+    "analysis": {
+      "problem": "裁剪手部之后会丢失全图几何信息，难以确定手腕绝对位置。",
+      "method": "DINOv3 共享编码后，分别回归 SOMA-Hand 网格和平面关键点，再用重投影细化横向平移。",
+      "inputs_outputs": "输入标定单目视频及手框，输出三维关节、网格及相机空间腕部平移。",
+      "contribution": "HOT3D 表 2 的真值框、未平滑结果为腕相对 MPJPE 18.93 mm、PA-MPJPE 9.10 mm、腕根平移误差 36.20 mm；原文使用 SOMA→MANO 拟合后抽取 21 个关节。EHLE 表 17 在 72 个 SHOW3D 留出场景上使用 RT-DETR 检测，匹配手的相机空间 MPJPE 为 48.1 mm，召回率 85.8%，PA-MPJPE 9.1 mm。两组数据、坐标口径和手框不同，不能作为前后变化。",
+      "limitations": "官方 Isaac Capture 可保存后复用同一批手框。原生 SOMA 输出通常为 25 关节、米单位。论文 9.01 ms 仅是模型阶段，不含检测、裁剪或渲染。对照时固定内参、关节映射、帧与评分器，分报匹配手误差和全体参考手召回。",
+      "sources": [
+        "https://arxiv.org/abs/2610.30293v3",
+        "https://arxiv.org/html/2610.30293v3#S3.F2",
+        "https://nvidia.github.io/IsaacCapture/main/ego_post_processing/egohand.html",
+        "https://arxiv.org/html/2612.05796v1#S6.SS3.SSS3",
+        {
+          "label": "H2O · 原文三维手部评测 · 真值手框",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "HOT3D · 原文三维手部评测 · 真值手框",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "ARCTIC · 原文三维手部评测 · 真值手框",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "SHOW3D · 独立 EHLE 评测 · 全图 RT-DETR",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=show3d"
+        },
+        {
+          "label": "EHLE · Ego Hands’ Last Exam · 独立 EHLE 评测 · 全图 RT-DETR",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ehle"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对论文及所列评测与公开资料；未运行模型。",
+      "verified_at": "2026-12-09"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "DINOv3 共享编码后，分别回归 SOMA-Hand 网格和平面关键点，再用重投影细化横向平移。",
+      "steps": [
+        {
+          "title": "透视裁剪",
+          "description": "根据手框和标定内参做透视裁剪，以 DINOv3 ViT-H/16+ 编码图像。"
+        },
+        {
+          "title": "三维查询",
+          "description": "用裁剪位置与大小调节三维手查询，结合视线方向编码对图像特征做交叉注意力。"
+        },
+        {
+          "title": "二维查询",
+          "description": "三维分支回归 SOMA-Hand 姿态、形状及手腕平移；独立二维查询分支预测各关节像素位置。"
+        },
+        {
+          "title": "固定深度的重投影",
+          "description": "固定预测深度，使用二维至三维对应点最小化重投影误差，细化手腕横向平移；求解无效时保留直接回归值。"
+        },
+        {
+          "title": "可选离线平滑",
+          "description": "可对旋转、平移及形状离线平滑后重建关节与网格；不把平滑后的批处理称为流式。"
+        }
+      ],
+      "figure_reading": "DINOv3 共享编码后，分别回归 SOMA-Hand 网格和平面关键点，再用重投影细化横向平移。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2610.30293v3#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-09",
+      "training": "混用约 1,400 万张合成、野外视频及多相机动捕图像；合成样本保留 SOMA-Hand 参数，真实三维监督由 SOMA 拟合标注关节得到。",
+      "inference": "可复用已保存的手框；整段平滑是可选后处理，不属于流式。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2610.30293v3#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "DINOv3 共享编码后，分别回归 SOMA-Hand 网格和平面关键点，再用重投影细化横向平移。",
+      "note": "仅链接原文结构图；未转载图像。",
+      "version": "2610.30293v3"
+    },
+    "code": "https://github.com/NVIDIA/IsaacCapture",
+    "arxiv": "2610.30293",
+    "version": "2610.30293v3"
+  },
+  {
+    "id": "human-inertial-transformer",
+    "title": "HiT: Human Inertial Transformer",
+    "authors": [
+      "Yiquan Li",
+      "Jiawei Zhang",
+      "Chenfeng Gao",
+      "Karan Ahuja"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2611.36562v3",
+    "summary": "从一到六枚穿戴式 IMU 推断全身姿态、传感器位置和相对根部轨迹。",
+    "tags": [
+      "wearable IMU",
+      "full body",
+      "sensor placement"
+    ],
+    "verified_at": "2026-12-09",
+    "sources": [
+      "https://arxiv.org/abs/2611.36562v3",
+      "https://arxiv.org/html/2611.36562v3#S1.F2"
+    ],
+    "analysis": {
+      "problem": "消费设备数目和佩戴位置变化使固定传感器布局和校准难以保证。",
+      "method": "将比力与角速度编码为传感器时间块，交替执行跨传感器和全窗注意力，分别解码姿态与佩戴位置。",
+      "inputs_outputs": "输入一至六枚 IMU 的比力和角速度，输出 60 Hz 姿态、佩戴部位及相对根轨迹。",
+      "contribution": "附录 A 在 IMUPoser P9–P10 的 12 种含口袋手机组合上模拟重装：HiT 零样本 MPJPE 11.24→11.29 cm，公开 MobilePoser 基线 8.15→23.14 cm。",
+      "limitations": "各数据集的设备信号由已校准记录重建，皮肤法向按设备位置预选；作者未验证有同步动捕真值的实物重装。全窗预测不是流式。代码与权重仅有发布预告。",
+      "sources": [
+        "https://arxiv.org/abs/2611.36562v3",
+        "https://arxiv.org/html/2611.36562v3#S1.F2",
+        {
+          "label": "IMUPoser · P9–P10 模拟重装对照",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=imuposer"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对论文及所列评测与公开资料；未运行模型。",
+      "verified_at": "2026-12-09"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将比力与角速度编码为传感器时间块，交替执行跨传感器和全窗注意力，分别解码姿态与佩戴位置。",
+      "steps": [
+        {
+          "title": "传感器编码",
+          "description": "按时间对设备坐标系的比力和角速度分块。"
+        },
+        {
+          "title": "交替注意力",
+          "description": "在同一时刻交换设备信息，再沿全部时间窗聚合。"
+        },
+        {
+          "title": "双头解码",
+          "description": "分别用姿态查询和设备查询预测关节姿态和传感器所在部位。"
+        },
+        {
+          "title": "相对根轨迹",
+          "description": "积分朝向角速度和局部根速度；不是直接预测绝对世界位置。"
+        }
+      ],
+      "figure_reading": "将比力与角速度编码为传感器时间块，交替执行跨传感器和全窗注意力，分别解码姿态与佩戴位置。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://arxiv.org/html/2611.36562v3#S1.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-09",
+      "training": "先用 Nymeria 训练姿态与佩戴预测，随后冻结相关模块，再训练语言分支。",
+      "inference": "最长使用 30 秒整窗；60 Hz 是输出采样率，不是在线延迟。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2611.36562v3#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "将比力与角速度编码为传感器时间块，交替执行跨传感器和全窗注意力，分别解码姿态与佩戴位置。",
+      "note": "仅链接原文结构图；未转载图像。",
+      "version": "2611.36562v3"
+    },
+    "arxiv": "2611.36562",
+    "version": "2611.36562v3"
+  },
+  {
+    "id": "imuposer",
+    "title": "IMUPoser: Full-Body Pose Estimation using IMUs in Phones, Watches, and Earbuds",
+    "authors": [
+      "Vimal Mollyn",
+      "Riku Arakawa",
+      "Mayank Goel",
+      "Chris Harrison",
+      "Karan Ahuja"
+    ],
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "CHI",
+    "status": "Published",
+    "url": "https://doi.org/10.1145/3544548.3581392",
+    "summary": "从手机、手表和耳机等消费设备的稀疏惯性数据估计三维全身姿态。",
+    "tags": [
+      "wearable IMU",
+      "SMPL",
+      "consumer devices"
+    ],
+    "verified_at": "2026-12-09",
+    "sources": [
+      "https://doi.org/10.1145/3544548.3581392",
+      "https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4",
+      "https://www.figlab.com/research/2023/imuposer"
+    ],
+    "analysis": {
+      "problem": "可用设备数量会随用户活动变化，腕表或手机通常无法单独观察双腿。",
+      "method": "对齐各设备坐标系，填零表示缺失设备，再以双向 LSTM 预测 SMPL 关节旋转。",
+      "inputs_outputs": "输入可用 IMU 的加速度与方向，输出 24 个 SMPL 关节的六维旋转表示与人体网格。",
+      "contribution": "原论文图 6 在其设备组合上报告 IMUPoser 数据 14.1 cm MPJVE，未用本数据微调。",
+      "limitations": "MPJVE 不能当作 HiT 的 MPJPE；作者原始管线使用设备位置和 T-pose 校准。代码入口已核实，未复跑。",
+      "sources": [
+        "https://doi.org/10.1145/3544548.3581392",
+        "https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4",
+        "https://www.figlab.com/research/2023/imuposer",
+        {
+          "label": "IMUPoser · 论文原始数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=imuposer"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对论文及所列评测与公开资料；未运行模型。",
+      "verified_at": "2026-12-09"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "对齐各设备坐标系，填零表示缺失设备，再以双向 LSTM 预测 SMPL 关节旋转。",
+      "steps": [
+        {
+          "title": "设备对齐",
+          "description": "使用 T-pose 估计设备与骨段之间的初始偏移。"
+        },
+        {
+          "title": "输入拼接",
+          "description": "把可用设备的三轴加速度和 3×3 方向拼接；缺失位置置零。"
+        },
+        {
+          "title": "时序编码",
+          "description": "输入先投影成 256 维，再交由双向 LSTM 建模。"
+        },
+        {
+          "title": "关节旋转",
+          "description": "线性层输出 24 个关节的六维旋转，由 SMPL 得到网格。"
+        }
+      ],
+      "figure_reading": "对齐各设备坐标系，填零表示缺失设备，再以双向 LSTM 预测 SMPL 关节旋转。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法与结构图",
+          "url": "https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4"
+        }
+      ],
+      "reviewed_at": "2026-12-09",
+      "training": "用 AMASS 合成惯性信号及设备缺失条件，正向运动学提供关节位置监督。",
+      "inference": "汇合当前设备组合的信号，估计 SMPL 姿态；不把设备缺失视为零运动。"
+    },
+    "figure": {
+      "source": "https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4",
+      "figure_number": "Figure 4",
+      "caption": "对齐各设备坐标系，填零表示缺失设备，再以双向 LSTM 预测 SMPL 关节旋转。",
+      "note": "仅链接原文结构图；未转载图像。"
+    },
+    "code": "https://github.com/FIGLAB/IMUPoser",
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=64",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CHI"
+    }
+  },
+  {
     "id": "stier",
     "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
     "authors": [
@@ -244,6 +653,22 @@
         {
           "label": "Hi4D · 双人距离与绝对定位",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hi4d"
+        },
+        {
+          "label": "3DPW · 表 1 人体网格恢复 · 区分预测与真值内参",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        },
+        {
+          "label": "EMDB · 表 1 人体网格恢复 · 区分预测与真值内参",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=emdb"
+        },
+        {
+          "label": "Harmony4D · 表 2 双人共用一次对齐 · 2.a 预测内参，99.8 mm、97% 召回率",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=harmony4d"
+        },
+        {
+          "label": "CMU Panoptic Studio · 表 3 多人评测 · N-MPJPE 和 N-MRPE 计入检测 F1",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=panoptic"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -9359,7 +9784,11 @@
       "sources": [
         "https://zju3dv.github.io/gvhmr/",
         "https://arxiv.org/html/2409.06662v1#S3",
-        "https://arxiv.org/html/2409.06662v1#S3.F6"
+        "https://arxiv.org/html/2409.06662v1#S3.F6",
+        {
+          "label": "期刊版 · TPAMI 2026（CCF A）",
+          "url": "https://doi.org/10.1109/TPAMI.2026.3699758"
+        }
       ],
       "evidence_scope": "当前内容依据所列项目主页或作者摘要；不代表已完成全文实验核验。 本轮定向核对 2409.06662v1 的方法结构、训练/推理路径和图示；不是全文实验复核或独立复现。",
       "limitations_kind": "editorial_scope",
@@ -40576,6 +41005,12 @@
       "version": "arXiv:2603.14726v1",
       "caption": "全身模型给出腕位姿，手部模型提供手指与形状；两条路径在末端对齐成全身网格。",
       "note": "仅链接至 arXiv v1 原文图 2；预印本标注 CC BY-NC-SA 4.0，不将其中的实拍输入示例与出版商版本视作同一授权。"
+    },
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVPR"
     }
   },
   {
@@ -41382,7 +41817,15 @@
         "https://arxiv.org/html/2605.18553v2#A8",
         "https://huajian-zeng.github.io/projects/stablehand/",
         "https://github.com/huajian-zeng/stablehand/blob/main/docs/enhanced_version.md",
-        "https://huggingface.co/huajian-zeng/stablehand"
+        "https://huggingface.co/huajian-zeng/stablehand",
+        {
+          "label": "HOT3D · 第一视角双手评测 · 244 段、16 个 MANO 关节",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "ARCTIC · P2 验证集 · s05，不是私有测试集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对官方 NeurIPS 目录的 poster 155198、作者接收公告、arXiv v2 图 2、实验表 1–2 与补充附录、作者增强版说明和演示入口。未独立复现，也未确认正式论文集版本。",
@@ -41490,7 +41933,19 @@
         "https://arxiv.org/html/2611.08578v1#S4.F3",
         "https://arxiv.org/html/2611.08578v1#S5.T2",
         "https://arxiv.org/html/2611.08578v1#S5.T3",
-        "https://github.com/circle-group/HaNDF#quick-start"
+        "https://github.com/circle-group/HaNDF#quick-start",
+        {
+          "label": "HOI4D · 表 2 手部恢复 · 推理时给定真值物体几何",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hoi4d"
+        },
+        {
+          "label": "OakInk · 表 2 手部恢复 · 推理时给定真值物体几何",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink"
+        },
+        {
+          "label": "DexYCB · 表 2 手部恢复 · 推理时给定真值物体几何",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对官方程序目录、arXiv v1 §4、§5 表 2–3 及作者仓库；未独立复现。",
@@ -41687,6 +42142,14 @@
         {
           "label": "H2O · 官方划分的双手评测",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "DexYCB · 表 1 域内手物评测 · DexYCB S0",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        },
+        {
+          "label": "HO-3D · 表 1 域内评测；表 5 另测 DexYCB → HO-3D 迁移",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -43312,7 +43775,13 @@
       "caption": "先看检索，再看示例与目标标记如何一起输入。",
       "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
     },
-    "arxiv": "2601.19850"
+    "arxiv": "2601.19850",
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ICLR"
+    }
   },
   {
     "id": "cs-vit",
@@ -44243,6 +44712,12 @@
       "version": "2025",
       "caption": "读图时区分输入、表征、中间估计与输出。",
       "note": "保留原文图源链接；未将原图、示例影像或第三方素材重新发布。"
+    },
+    "ccf": {
+      "tier": "B",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=52",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVIU"
     }
   },
   {

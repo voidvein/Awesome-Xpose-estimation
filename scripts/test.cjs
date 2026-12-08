@@ -184,6 +184,8 @@ for(const p of pipelinePapers){
  assert.ok(pipeline.steps.length>=4,`${p.id}: module-level steps`);
  assert.ok(paperFigures(p).some(f=>f.src)||(p.pipeline.figure_status==='original_link_only'||p.pipeline.figure_status==='architecture_not_located')&&paperFigures(p).some(f=>f.source),`${p.id}: pipeline needs a verified figure or an explicitly pending original-source link`);
  assert.ok(pipeline.sources.every(s=>
+  (p.id==='qlot'&&s.url==='https://arxiv.org/pdf/2612.04692v1#page=3')||
+  (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||
   /^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+#\S+$/.test(s.url)||
   /^https:\/\/openaccess\.thecvf\.com\/content[^#]+\/papers\/[^#]+\.pdf#page=\d+$/.test(s.url)||
   (p.id==='handy'&&s.url==='https://openaccess.thecvf.com/content/CVPR2023/supplemental/Potamias_Handy_Towards_a_CVPR_2023_supplemental.pdf#page=1')||
@@ -241,7 +243,7 @@ for (const id of ['horcrux','cadence-whole-body','bboxmaskpose-v2','abdhpe','wor
 assert.doesNotMatch(fs.readFileSync(path.join(__dirname,root,'index.html'),'utf8'), /aria-label=["']最近更新["']/u, 'Catalog must not show a daily update banner');
 
 assert.equal(ccfTier(fresh.hopformer),'B');
-assert.equal(ccfTier(fresh.egohandicl),'');
+for(const [id,tier] of [['egohandicl','A'],['hand4whole-plus-plus','A'],['2s-sgcn','B'],['imuposer','A']]) assert.equal(ccfTier(fresh[id]),tier);
 for(const id of ['hopformer','egohandicl']) assert.ok(markdown.includes('#paper='+id));
 
 assert.equal(ccfTier(fresh['cs-vit']),'A');

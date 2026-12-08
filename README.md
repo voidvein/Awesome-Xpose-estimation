@@ -4,6 +4,14 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-09（UTC+8）
+
+- 新增 4 篇，共 445 篇；修正 3 篇已有论文的 CCF 标签，并补充 GVHMR 期刊版引用。
+- [code](https://github.com/N3xed/qlot-face-landmark-tracking) **[QLOT: Queried Learned Optimization for Face Landmark Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=qlot)**
+- [code](https://github.com/NVIDIA/IsaacCapture) **[EgoHand: Monocular 3D Hand Reconstruction from Egocentric Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nvidia-egohand)**
+- **[HiT: Human Inertial Transformer](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=human-inertial-transformer)**
+- [code](https://github.com/FIGLAB/IMUPoser) **[IMUPoser: Full-Body Pose Estimation using IMUs in Phones, Watches, and Earbuds](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=imuposer)**
+
 ## 最近更新 · 2026-12-08（UTC+8）
 
 - 新增 4 篇，共 441 篇；为 4 个已有方法补充关联数据集链接。
