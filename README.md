@@ -4,6 +4,15 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-10（UTC+8）
+
+- 新增 5 篇，共 450 篇；并补充已有 QLOT、CDVT 与 FMPose3D 的评测数据集入口。
+- [code](https://github.com/polo5/LDEQ_RwR) **[Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ldeq-rwr)**
+- **[Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mask-pose-cascaded-cnn)**
+- [code](https://github.com/HowieMa/NSRMhand) **[Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nsrm-hand)**
+- [code](https://github.com/BradleyWang0416/Superman-CVPR2026) **[Superman: Unifying Skeleton and Vision for Human Motion Perception and Generation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=superman-human-motion)**
+- [code](https://github.com/wangzy01/UniMotion) **[UniMotion: A Unified Framework for Motion-Text-Vision Understanding and Generation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unimotion-eccv2026)**
+
 ## 最近更新 · 2026-12-09（UTC+8）
 
 - 新增 4 篇，共 445 篇；修正 3 篇已有论文的 CCF 标签，并补充 GVHMR 期刊版引用。

@@ -1,13 +1,68 @@
 {
-  "updated_at": "2026-12-09",
-  "total": 445,
+  "updated_at": "2026-12-10",
+  "total": 450,
   "counts": {
     "complete": 67,
-    "figure_pending": 378,
+    "figure_pending": 383,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "ldeq-rwr",
+      "category": "Head",
+      "title": "Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR52729.2023.02185",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-10",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "mask-pose-cascaded-cnn",
+      "category": "Hand",
+      "title": "Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/TCSVT.2018.2879980",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-10",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "nsrm-hand",
+      "category": "Hand",
+      "title": "Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/WACV45572.2020.9093271",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-10",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "superman-human-motion",
+      "category": "Human",
+      "title": "Superman: Unifying Skeleton and Vision for Human Motion Perception and Generation",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Superman_Unifying_Skeleton_and_Vision_for_Human_Motion_Perception_and_Generation_CVPR_2026_paper.pdf",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-10",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "unimotion-eccv2026",
+      "category": "Human",
+      "title": "UniMotion: A Unified Framework for Motion-Text-Vision Understanding and Generation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-032-37092-1_37",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-10",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "qlot",
       "category": "Head",

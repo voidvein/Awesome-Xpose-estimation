@@ -184,6 +184,7 @@ for(const p of pipelinePapers){
  assert.ok(pipeline.steps.length>=4,`${p.id}: module-level steps`);
  assert.ok(paperFigures(p).some(f=>f.src)||(p.pipeline.figure_status==='original_link_only'||p.pipeline.figure_status==='architecture_not_located')&&paperFigures(p).some(f=>f.source),`${p.id}: pipeline needs a verified figure or an explicitly pending original-source link`);
  assert.ok(pipeline.sources.every(s=>
+  (p.id==='mask-pose-cascaded-cnn'&&s.url==='https://www.yangangwang.com/papers/WANG-MCC-2018-10.html')||
   (p.id==='qlot'&&s.url==='https://arxiv.org/pdf/2612.04692v1#page=3')||
   (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||
   /^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+#\S+$/.test(s.url)||

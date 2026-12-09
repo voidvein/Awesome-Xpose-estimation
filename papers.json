@@ -1,5 +1,509 @@
 [
   {
+    "id": "ldeq-rwr",
+    "title": "Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models",
+    "authors": [
+      "Paul Micaelli",
+      "Arash Vahdat",
+      "Hongxu Yin",
+      "Jan Kautz",
+      "Pavlo Molchanov"
+    ],
+    "year": 2023,
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "CVPR",
+    "status": "Published",
+    "url": "https://doi.org/10.1109/CVPR52729.2023.02185",
+    "summary": "在静态图像上训练隐式平衡模型，视频推理时将上一帧解作为下一帧求解起点，减少二维关键点抖动。",
+    "tags": [
+      "face landmarks",
+      "video tracking",
+      "deep equilibrium"
+    ],
+    "verified_at": "2026-12-10",
+    "sources": [
+      "https://doi.org/10.1109/CVPR52729.2023.02185",
+      "https://openaccess.thecvf.com/content/CVPR2023/papers/Micaelli_Recurrence_Without_Recurrence_Stable_Video_Landmark_Detection_With_Deep_Equilibrium_CVPR_2023_paper.pdf#page=5",
+      "https://openaccess.thecvf.com/content/CVPR2023/supplemental/Micaelli_Recurrence_Without_Recurrence_CVPR_2023_supplemental.pdf#page=2",
+      "https://github.com/polo5/LDEQ_RwR",
+      "https://arxiv.org/abs/2304.00600"
+    ],
+    "analysis": {
+      "problem": "独立逐帧估计会抖动；插入显式时间分支往往需要额外视频监督。",
+      "method": "在静态图像上训练隐式平衡模型，视频推理时将上一帧解作为下一帧求解起点，减少二维关键点抖动。",
+      "inputs_outputs": "输入裁剪后的人脸视频与首帧初始化，输出二维关键点。",
+      "contribution": "补充材料表 1：WFLW-V 全集 LDEQ→RwR 的 NME 1.77→1.77、NMF 140.59→127.85；难集 NME 2.31→2.30、NMF 197.16→172.95。点位误差与时间稳定性需分开判断。",
+      "limitations": "公开脚本默认 easy，使用已提供人脸框；训练用静态图像。WFLW-V 的参考点来自模型集成与人工质检，不是逐点手标，且与 QLOT 的 150 段切分和训练方式不同。",
+      "sources": [
+        "https://doi.org/10.1109/CVPR52729.2023.02185",
+        "https://openaccess.thecvf.com/content/CVPR2023/papers/Micaelli_Recurrence_Without_Recurrence_Stable_Video_Landmark_Detection_With_Deep_Equilibrium_CVPR_2023_paper.pdf#page=5",
+        "https://openaccess.thecvf.com/content/CVPR2023/supplemental/Micaelli_Recurrence_Without_Recurrence_CVPR_2023_supplemental.pdf#page=2",
+        "https://github.com/polo5/LDEQ_RwR",
+        "https://arxiv.org/abs/2304.00600",
+        {
+          "label": "WFLW-V · 创始论文与 1,000 段协议",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw-v"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对所列原文、评测或公开实现；未运行模型。",
+      "verified_at": "2026-12-10"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "在静态图像上训练隐式平衡模型，视频推理时将上一帧解作为下一帧求解起点，减少二维关键点抖动。",
+      "steps": [
+        {
+          "title": "按框裁剪",
+          "description": "在每帧按给定人脸框提取并编码图像。"
+        },
+        {
+          "title": "建立平衡更新",
+          "description": "同一个隐式模块反复提取与更新特征。"
+        },
+        {
+          "title": "跨帧热启动",
+          "description": "将上一帧的平衡状态提供给下一帧求解，首帧用默认状态。"
+        },
+        {
+          "title": "解码二维地标",
+          "description": "把平衡状态变为点位，逆变换到原图坐标。"
+        }
+      ],
+      "figure_reading": "在静态图像上训练隐式平衡模型，视频推理时将上一帧解作为下一帧求解起点，减少二维关键点抖动。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原始方法图",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Micaelli_Recurrence_Without_Recurrence_Stable_Video_Landmark_Detection_With_Deep_Equilibrium_CVPR_2023_paper.pdf#page=5"
+        }
+      ],
+      "reviewed_at": "2026-12-10",
+      "training": "用静态图像学习地标与平衡更新，不需要有标签的视频来训练该递推。",
+      "inference": "第一帧单独初始化，后续复用上一帧平衡解；分别核对 NME 与 NMF。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content/CVPR2023/papers/Micaelli_Recurrence_Without_Recurrence_Stable_Video_Landmark_Detection_With_Deep_Equilibrium_CVPR_2023_paper.pdf#page=5",
+      "figure_number": "原文方法图",
+      "caption": "在静态图像上训练隐式平衡模型，视频推理时将上一帧解作为下一帧求解起点，减少二维关键点抖动。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "code": "https://github.com/polo5/LDEQ_RwR",
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVPR"
+    }
+  },
+  {
+    "id": "mask-pose-cascaded-cnn",
+    "title": "Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images",
+    "authors": [
+      "Yangang Wang",
+      "Cong Peng",
+      "Yebin Liu"
+    ],
+    "year": 2019,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "TCSVT",
+    "status": "Published",
+    "url": "https://doi.org/10.1109/TCSVT.2018.2879980",
+    "summary": "单张彩色手部图像先经掩码分支提取轮廓，再用轮廓辅助二维手部关节定位。",
+    "tags": [
+      "hand keypoints",
+      "segmentation",
+      "single RGB"
+    ],
+    "verified_at": "2026-12-10",
+    "sources": [
+      "https://doi.org/10.1109/TCSVT.2018.2879980",
+      "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+      "https://arxiv.org/pdf/2001.08869#page=6"
+    ],
+    "analysis": {
+      "problem": "背景杂乱时，手轮廓能为外观不明显的关节提供结构线索。",
+      "method": "单张彩色手部图像先经掩码分支提取轮廓，再用轮廓辅助二维手部关节定位。",
+      "inputs_outputs": "输入单张 RGB 手部图像，输出二维关节及手分割掩码。",
+      "contribution": "作者发布 OneHand10K。NSRM 表 2 中重训的真值掩码对照是 88.05% 多阈值平均 PCK，另加衰减日程为 88.46%；这两个数是后续重训，非本论文的原始成绩。",
+      "limitations": "作者页提供历史网络定义和数据申请说明；未核验可运行权重。掩码监督不同于 NSRM 从关键点生成的结构目标，不宜直接外推到无框多手场景。",
+      "sources": [
+        "https://doi.org/10.1109/TCSVT.2018.2879980",
+        "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+        "https://arxiv.org/pdf/2001.08869#page=6",
+        {
+          "label": "OneHand10K · 创始论文与掩码监督",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者项目说明、正式出版信息与后续重训表；未独立核对原论文全部数值。",
+      "verified_at": "2026-12-10"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "单张彩色手部图像先经掩码分支提取轮廓，再用轮廓辅助二维手部关节定位。",
+      "steps": [
+        {
+          "title": "编码 RGB",
+          "description": "卷积网络提取手部外观特征。"
+        },
+        {
+          "title": "预测手掩码",
+          "description": "第一阶段学习手和背景的轮廓划分。"
+        },
+        {
+          "title": "掩码辅助姿态",
+          "description": "第二阶段结合轮廓提示与外观定位关节。"
+        },
+        {
+          "title": "输出联合结果",
+          "description": "保留二维点和掩码两个输出以便分别评估。"
+        }
+      ],
+      "figure_reading": "单张彩色手部图像先经掩码分支提取轮廓，再用轮廓辅助二维手部关节定位。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原始方法图",
+          "url": "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html"
+        }
+      ],
+      "reviewed_at": "2026-12-10",
+      "training": "掩码与关节标签共同监督两个级联阶段，作者页描述端到端训练。",
+      "inference": "用网络预测掩码而不是要求推理时提供真值，再推断二维关节。"
+    },
+    "figure": {
+      "source": "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+      "figure_number": "作者页网络结构图",
+      "caption": "单张彩色手部图像先经掩码分支提取轮廓，再用轮廓辅助二维手部关节定位。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "ccf": {
+      "tier": "B",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/CGAndMT/",
+      "version": "CCF 第七版",
+      "canonicalVenue": "TCSVT"
+    }
+  },
+  {
+    "id": "nsrm-hand",
+    "title": "Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation",
+    "authors": [
+      "Yifei Chen",
+      "Haoyu Ma",
+      "Deying Kong",
+      "Xiangyi Yan",
+      "Jianbao Wu",
+      "Wei Fan",
+      "Xiaohui Xie"
+    ],
+    "year": 2020,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "WACV",
+    "status": "Published",
+    "url": "https://doi.org/10.1109/WACV45572.2020.9093271",
+    "summary": "从二维关节标注构造手部结构掩码，将预测结构作为 CPM 关键点阶段的额外输入，不依赖人工分割标签来训练合成掩码版本。",
+    "tags": [
+      "hand keypoints",
+      "structure supervision",
+      "CPM"
+    ],
+    "verified_at": "2026-12-10",
+    "sources": [
+      "https://doi.org/10.1109/WACV45572.2020.9093271",
+      "https://openaccess.thecvf.com/content_WACV_2020/papers/Chen_Nonparametric_Structure_Regularization_Machine_for_2D_Hand_Pose_Estimation_WACV_2020_paper.pdf#page=6",
+      "https://arxiv.org/pdf/2001.08869#page=6",
+      "https://github.com/HowieMa/NSRMhand/blob/f4640d1a7b0e2b9483caa6ec4e95b5340d6e6d88/src/utils.py#L55-L97"
+    ],
+    "analysis": {
+      "problem": "手部自遮挡或纹理变化时，逐关节热图容易忽略整体与局部结构。",
+      "method": "从二维关节标注构造手部结构掩码，将预测结构作为 CPM 关键点阶段的额外输入，不依赖人工分割标签来训练合成掩码版本。",
+      "inputs_outputs": "输入单手 RGB 图像，输出二维关节热图及坐标。",
+      "contribution": "OneHand10K 表 2 的五阈值平均 PCK：CPM 87.06%，LPM-G1 88.07%，重训真值掩码 88.05%，加衰减日程的真值掩码 88.46%。Panoptic 表 3 使用作者右手裁剪协议，CPM 76.94%，LPM-G1&6 80.03%。",
+      "limitations": "公开示例权重只针对 Panoptic，不是 OneHand10K 权重。发布的 PCK 工具固定 21 点分母，按保存裁剪宽度÷2.2 归一；不能不核对原图紧框和缺失关节就套到 OneHand10K。",
+      "sources": [
+        "https://doi.org/10.1109/WACV45572.2020.9093271",
+        "https://openaccess.thecvf.com/content_WACV_2020/papers/Chen_Nonparametric_Structure_Regularization_Machine_for_2D_Hand_Pose_Estimation_WACV_2020_paper.pdf#page=6",
+        "https://arxiv.org/pdf/2001.08869#page=6",
+        "https://github.com/HowieMa/NSRMhand/blob/f4640d1a7b0e2b9483caa6ec4e95b5340d6e6d88/src/utils.py#L55-L97",
+        {
+          "label": "OneHand10K · 作者划分；多阈值 PCK",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对所列原文、评测或公开实现；未运行模型。",
+      "verified_at": "2026-12-10"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从二维关节标注构造手部结构掩码，将预测结构作为 CPM 关键点阶段的额外输入，不依赖人工分割标签来训练合成掩码版本。",
+      "steps": [
+        {
+          "title": "构造肢段掩码",
+          "description": "由关节标注建立确定或概率肢段区域。"
+        },
+        {
+          "title": "组织局部与全局",
+          "description": "组成整体 G1；标注支持时额外使用分布式 G6 表征。"
+        },
+        {
+          "title": "级联结构预测",
+          "description": "将第三个结构阶段输出送到各关键点阶段。"
+        },
+        {
+          "title": "解码关节热图",
+          "description": "恢复二维点；按各数据集自己的框和阈值评估。"
+        }
+      ],
+      "figure_reading": "从二维关节标注构造手部结构掩码，将预测结构作为 CPM 关键点阶段的额外输入，不依赖人工分割标签来训练合成掩码版本。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原始方法图",
+          "url": "https://openaccess.thecvf.com/content_WACV_2020/papers/Chen_Nonparametric_Structure_Regularization_Machine_for_2D_Hand_Pose_Estimation_WACV_2020_paper.pdf#page=6"
+        }
+      ],
+      "reviewed_at": "2026-12-10",
+      "training": "结构损失与关键点损失联合训练；后期按论文的衰减日程减小结构辅助权重。",
+      "inference": "从单手图像预测结构和关键点，不使用人工分割掩码作为推理输入。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content_WACV_2020/papers/Chen_Nonparametric_Structure_Regularization_Machine_for_2D_Hand_Pose_Estimation_WACV_2020_paper.pdf#page=6",
+      "figure_number": "Figure 5",
+      "caption": "从二维关节标注构造手部结构掩码，将预测结构作为 CPM 关键点阶段的额外输入，不依赖人工分割标签来训练合成掩码版本。",
+      "note": "仅链接原始来源，未转载图像。",
+      "version": "2001.08869v1"
+    },
+    "code": "https://github.com/HowieMa/NSRMhand",
+    "arxiv": "2001.08869",
+    "version": "2001.08869v1"
+  },
+  {
+    "id": "superman-human-motion",
+    "title": "Superman: Unifying Skeleton and Vision for Human Motion Perception and Generation",
+    "authors": [
+      "Xinshun Wang",
+      "Peiming Li",
+      "Ziyi Wang",
+      "Zhongbin Fang",
+      "Zhichao Deng",
+      "Songtao Wu",
+      "Jason Li",
+      "Mengyuan Liu"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "CVPR",
+    "status": "Published",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Superman_Unifying_Skeleton_and_Vision_for_Human_Motion_Perception_and_Generation_CVPR_2026_paper.pdf",
+    "summary": "用视觉引导的 VQ-VAE 学习离散骨架词元，再以多模态自回归模型输出关节序列，区分视频姿态估计和骨架预测。",
+    "tags": [
+      "motion tokens",
+      "3D pose",
+      "multimodal",
+      "LocLLM"
+    ],
+    "verified_at": "2026-12-10",
+    "sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Superman_Unifying_Skeleton_and_Vision_for_Human_Motion_Perception_and_Generation_CVPR_2026_paper.pdf",
+      "https://arxiv.org/html/2602.02401v2#S3",
+      "https://arxiv.org/html/2602.02401v2#S4",
+      "https://github.com/BradleyWang0416/Superman-CVPR2026/tree/d9b473ecf93d61fc2375f60394c2e64a43f3eed6"
+    ],
+    "analysis": {
+      "problem": "单帧定位只给当前姿态；多任务模型还需表示多帧动作并生成连续的关节序列。",
+      "method": "用视觉引导的 VQ-VAE 学习离散骨架词元，再以多模态自回归模型输出关节序列，区分视频姿态估计和骨架预测。",
+      "inputs_outputs": "姿态任务输入视频，另有视频加二维点的设置；预测及补间输入三维骨架，输出关节序列。",
+      "contribution": "v2 表 2：纯视频 16 帧为 61.39 mm MPJPE，LocLLM 单帧为 62.19 mm，不是相同帧预算。固定 CPN 二维点加 MAFT 是另一组，51.61 mm。3DPW 在附录中用于预测及补间迁移，不是姿态估计评测。",
+      "limitations": "公开词元器 README 的 5.85 mm 是重建指标。Stage 2 公开配置使用 Qwen3-VL-8B，不附微调 LoRA；原稿主实验用 Qwen2.5-VL-7B。未核验整链复现，也不能解读为绝对世界坐标根轨迹。",
+      "sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Superman_Unifying_Skeleton_and_Vision_for_Human_Motion_Perception_and_Generation_CVPR_2026_paper.pdf",
+        "https://arxiv.org/html/2602.02401v2#S3",
+        "https://arxiv.org/html/2602.02401v2#S4",
+        "https://github.com/BradleyWang0416/Superman-CVPR2026/tree/d9b473ecf93d61fc2375f60394c2e64a43f3eed6",
+        {
+          "label": "Human3.6M · 视频姿态与独立骨架运动评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        },
+        {
+          "label": "3DPW · 仅骨架预测与补间迁移",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对所列原文、评测或公开实现；未运行模型。",
+      "verified_at": "2026-12-10"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用视觉引导的 VQ-VAE 学习离散骨架词元，再以多模态自回归模型输出关节序列，区分视频姿态估计和骨架预测。",
+      "steps": [
+        {
+          "title": "学习词元",
+          "description": "用配对图像与骨架训练视觉引导的运动词元器。"
+        },
+        {
+          "title": "构建任务输入",
+          "description": "将视频或骨架词元按不同任务组织；MAFT 版本另接收二维检测点。"
+        },
+        {
+          "title": "生成序列",
+          "description": "多模态自回归模型预测离散运动词元。"
+        },
+        {
+          "title": "恢复骨架",
+          "description": "词元解码回关节序列，再按姿态、预测或补间的各自协议评分。"
+        }
+      ],
+      "figure_reading": "用视觉引导的 VQ-VAE 学习离散骨架词元，再以多模态自回归模型输出关节序列，区分视频姿态估计和骨架预测。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原始方法图",
+          "url": "https://arxiv.org/html/2602.02401v2#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-10",
+      "training": "先训练视觉引导运动词元器，再按任务微调多模态骨干。",
+      "inference": "按任务提供视频或骨架；预测、补间结果不得写为视频姿态结果。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2602.02401v2#S3",
+      "figure_number": "Figure 3",
+      "caption": "用视觉引导的 VQ-VAE 学习离散骨架词元，再以多模态自回归模型输出关节序列，区分视频姿态估计和骨架预测。",
+      "note": "仅链接原始来源，未转载图像。",
+      "version": "2602.02401v2"
+    },
+    "code": "https://github.com/BradleyWang0416/Superman-CVPR2026",
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=57",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "CVPR"
+    },
+    "arxiv": "2602.02401",
+    "version": "2602.02401v2"
+  },
+  {
+    "id": "unimotion-eccv2026",
+    "title": "UniMotion: A Unified Framework for Motion-Text-Vision Understanding and Generation",
+    "authors": [
+      "Ziyi Wang",
+      "Xinshun Wang",
+      "Shuang Chen",
+      "Yang Cong",
+      "Mengyuan Liu"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "url": "https://doi.org/10.1007/978-3-032-37092-1_37",
+    "summary": "以连续运动潜变量连接图像、文本与骨架，使用视觉和运动后验对齐保留几何信息；图像到姿态只是其中一项任务。",
+    "tags": [
+      "vision-to-motion",
+      "continuous VAE",
+      "multimodal"
+    ],
+    "verified_at": "2026-12-10",
+    "sources": [
+      "https://doi.org/10.1007/978-3-032-37092-1_37",
+      "https://arxiv.org/html/2603.22282v1#S3",
+      "https://arxiv.org/html/2603.22282v1",
+      "https://github.com/wangzy01/UniMotion/blob/5124e679b9977e110a1982f10554d76b850afe46/test_stage4.py#L2240-L2251"
+    ],
+    "analysis": {
+      "problem": "同一模型处理骨架、图像和语言时，离散化可能损失局部几何。",
+      "method": "以连续运动潜变量连接图像、文本与骨架，使用视觉和运动后验对齐保留几何信息；图像到姿态只是其中一项任务。",
+      "inputs_outputs": "视觉姿态分支输入单帧 RGB，输出三维关节；另有独立的运动生成与图像编辑任务。",
+      "contribution": "原稿表 7：Human3.6M 的 MPJPE/PA-MPJPE 为 75.0/46.1 mm，UniPose 为 81.8/50.9，专用 TokenHMR 为 52.4/36.8。表 14 的 3DPW 无目标微调视觉迁移为 93.6/58.3 mm，与编辑代理指标分开。",
+      "limitations": "公开代码包含图像任务标识和 H36M 加载器，但该版本评测脚本明确排除图像到姿态任务；未核验匹配的视觉权重或评测脚本。单帧结果不代表连续视频跟踪。",
+      "sources": [
+        "https://doi.org/10.1007/978-3-032-37092-1_37",
+        "https://arxiv.org/html/2603.22282v1#S3",
+        "https://arxiv.org/html/2603.22282v1",
+        "https://github.com/wangzy01/UniMotion/blob/5124e679b9977e110a1982f10554d76b850afe46/test_stage4.py#L2240-L2251",
+        {
+          "label": "Human3.6M · 单帧视觉到三维姿态",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        },
+        {
+          "label": "3DPW · 无目标库微调的视觉迁移",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对所列原文、评测或公开实现；未运行模型。",
+      "verified_at": "2026-12-10"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "以连续运动潜变量连接图像、文本与骨架，使用视觉和运动后验对齐保留几何信息；图像到姿态只是其中一项任务。",
+      "steps": [
+        {
+          "title": "编码输入",
+          "description": "从图像与三维运动得到不同模态的连续表示。"
+        },
+        {
+          "title": "对齐分布",
+          "description": "让视觉和运动后验对齐，校准运动路径的几何结构。"
+        },
+        {
+          "title": "共享推理",
+          "description": "双路径嵌入接入共享多模态主干，按任务产生运动表示。"
+        },
+        {
+          "title": "解码并评分",
+          "description": "从运动潜变量解码骨架，区分视觉估计、文本生成和编辑。"
+        }
+      ],
+      "figure_reading": "以连续运动潜变量连接图像、文本与骨架，使用视觉和运动后验对齐保留几何信息；图像到姿态只是其中一项任务。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原始方法图",
+          "url": "https://arxiv.org/html/2603.22282v1#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-10",
+      "training": "用运动重建预训练运动路径，再对齐成对视觉与姿态并训练任务分支。",
+      "inference": "视觉估计使用单帧；公开 runner 暂不能执行这一任务。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2603.22282v1#S3",
+      "figure_number": "Figure 2",
+      "caption": "以连续运动潜变量连接图像、文本与骨架，使用视觉和运动后验对齐保留几何信息；图像到姿态只是其中一项任务。",
+      "note": "仅链接原始来源，未转载图像。",
+      "version": "2603.22282v1"
+    },
+    "code": "https://github.com/wangzy01/UniMotion",
+    "ccf": {
+      "tier": "B",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=58",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ECCV"
+    },
+    "arxiv": "2603.22282",
+    "version": "2603.22282v1"
+  },
+  {
     "id": "qlot",
     "title": "QLOT: Queried Learned Optimization for Face Landmark Tracking",
     "authors": [
@@ -48,6 +552,10 @@
         {
           "label": "FaceSynthetics · 静态或合成关键点评测 · 非 WFLW-V",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=face-synthetics"
+        },
+        {
+          "label": "WFLW-V · 150 段留出；另用视频训练",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw-v"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -17976,7 +18484,11 @@
         "https://arxiv.org/html/2411.07167v1#S4.SS1",
         "https://arxiv.org/html/2411.07167v1#S2.F1",
         "https://arxiv.org/html/2411.07167v1#S3.F2",
-        "https://github.com/Human3DAIGC/AccurateFacialLandmarkDetection"
+        "https://github.com/Human3DAIGC/AccurateFacialLandmarkDetection",
+        {
+          "label": "WFLW-V · 静态训练；跨库逐帧 NME",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw-v"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对正式记录或预印本摘要，并定向阅读作者预印本 arXiv:2411.07167v1 的 S3.SS1, S3.SS2, S3.SS3, S4.SS1 章节，核对方法、训练、推理和图示。",
@@ -42992,7 +43504,19 @@
       "sources": [
         "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FMPose3D_monocular_3D_pose_estimation_via_flow_matching_CVPR_2026_paper.html",
         "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_FMPose3D_monocular_3D_pose_estimation_via_flow_matching_CVPR_2026_paper.pdf#page=4",
-        "https://arxiv.org/html/2602.05755v1#S3"
+        "https://arxiv.org/html/2602.05755v1#S3",
+        {
+          "label": "Human3.6M · CPN 检测点的同域评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        },
+        {
+          "label": "MPI-INF-3DHP · 真值二维点的跨库评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mpi-inf-3dhp"
+        },
+        {
+          "label": "3DPW · 附录 G 无目标库训练；图 11 使用 HRNet 检测点",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "正式论文或版本化作者稿的方法、目标评测表和项目说明；未复现。",
