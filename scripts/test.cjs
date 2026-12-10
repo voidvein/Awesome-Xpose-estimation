@@ -184,6 +184,8 @@ for(const p of pipelinePapers){
  assert.ok(pipeline.steps.length>=4,`${p.id}: module-level steps`);
  assert.ok(paperFigures(p).some(f=>f.src)||(p.pipeline.figure_status==='original_link_only'||p.pipeline.figure_status==='architecture_not_located')&&paperFigures(p).some(f=>f.source),`${p.id}: pipeline needs a verified figure or an explicitly pending original-source link`);
  assert.ok(pipeline.sources.every(s=>
+  (p.id==='facescape-dual-expert'&&s.url==='https://www.mdpi.com/1424-8220/26/15/4989')||
+  (p.id==='manipose'&&s.url==='https://proceedings.neurips.cc/paper_files/paper/2024/file/c223aaf2c89379cbde179858d3af1b0d-Paper-Conference.pdf#page=3')||
   (p.id==='mask-pose-cascaded-cnn'&&s.url==='https://www.yangangwang.com/papers/WANG-MCC-2018-10.html')||
   (p.id==='qlot'&&s.url==='https://arxiv.org/pdf/2612.04692v1#page=3')||
   (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||

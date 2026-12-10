@@ -1,13 +1,68 @@
 {
-  "updated_at": "2026-12-10",
-  "total": 450,
+  "updated_at": "2026-12-11",
+  "total": 455,
   "counts": {
     "complete": 67,
-    "figure_pending": 383,
+    "figure_pending": 388,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "small-lifters-suffice",
+      "category": "Human",
+      "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.08494v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-11",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "facescape-dual-expert",
+      "category": "Head",
+      "title": "Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.3390/s26154989",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-11",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "ev2hands",
+      "category": "Hand",
+      "title": "3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera",
+      "status": "figure_pending",
+      "paper_url": "https://4dqv.mpi-inf.mpg.de/Ev2Hands/",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-11",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "manipose",
+      "category": "Human",
+      "title": "ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c223aaf2c89379cbde179858d3af1b0d-Abstract-Conference.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-11",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "cgnf-pose-calibration",
+      "category": "Human",
+      "title": "Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2210.11179v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-11",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "ldeq-rwr",
       "category": "Head",

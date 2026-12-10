@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-10。共 450 篇，已展开 450 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-11。共 455 篇，已展开 455 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,11 @@
 
 ## 已展开并提供原文链接
 
+- [Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice)
+- [Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=facescape-dual-expert)
+- [3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ev2hands)
+- [ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=manipose)
+- [Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cgnf-pose-calibration)
 - [Recurrence Without Recurrence: Stable Video Landmark Detection with Deep Equilibrium Models](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ldeq-rwr)
 - [Mask-Pose Cascaded CNN for 2D Hand Pose Estimation From Single Color Images](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mask-pose-cascaded-cnn)
 - [Nonparametric Structure Regularization Machine for 2D Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=nsrm-hand)

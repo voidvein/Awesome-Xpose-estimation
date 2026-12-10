@@ -4,6 +4,15 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-11（UTC+8）
+
+- 新增 5 篇，共 455 篇；补充 EvHandPose、EvRGBHand 和 2S-SGCN 的相关研究入口。
+- **[Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice)**
+- **[Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=facescape-dual-expert)**
+- [code](https://github.com/Chris10M/Ev2Hands) **[3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ev2hands)**
+- [code](https://github.com/cedricrommel/manipose) **[ManiPose: Manifold-Constrained Multi-Hypothesis 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=manipose)**
+- [code](https://github.com/sinzlab/cGNF) **[Multi-hypothesis 3D human pose estimation metrics favor miscalibrated distributions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cgnf-pose-calibration)**
+
 ## 最近更新 · 2026-12-10（UTC+8）
 
 - 新增 5 篇，共 450 篇；并补充已有 QLOT、CDVT 与 FMPose3D 的评测数据集入口。
