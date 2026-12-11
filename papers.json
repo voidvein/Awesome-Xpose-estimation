@@ -1,5 +1,520 @@
 [
   {
+    "id": "rf-keypoint",
+    "title": "RF-Keypoint: Continuous Density for Efficient Pose Estimation",
+    "authors": [
+      "Isaac Robinson",
+      "Sergii Bondariev",
+      "Jiří Borovec"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.15952v1",
+    "summary": "将每个关键点建模为连续二维高斯混合分布，使用保留长宽比的人体裁剪和模态搜索解码。",
+    "tags": [
+      "COCO",
+      "COCO-WholeBody",
+      "probabilistic keypoints"
+    ],
+    "verified_at": "2026-12-12",
+    "sources": [
+      "https://arxiv.org/abs/2612.15952v1",
+      "https://arxiv.org/html/2612.15952v1#S3.F2",
+      "https://arxiv.org/html/2612.15952v1#S4.T5"
+    ],
+    "analysis": {
+      "problem": "固定热图分辨率、带宽和变形裁剪可能限制精度和跨骨架迁移。",
+      "method": "将每个关键点建模为连续二维高斯混合分布，使用保留长宽比的人体裁剪和模态搜索解码。",
+      "inputs_outputs": "输入人体检测框裁剪，输出二维关键点、存在与遮挡得分；整体任务涵盖人体和全身关键点。",
+      "contribution": "表 5 同用 det70 框：翻转测试 COCO 82.4 对 Sapiens-2B 82.2 AP，WholeBody 75.9 对 74.5 AP；不翻转分别为 82.2 对 81.6、75.6 对 73.8。WholeBody 大模型 208.9 对 8,518.4 GFLOPs。",
+      "limitations": "训练数据、骨干和分辨率并不等同；WholeBody 从 COCO 初始化。约 1 ms 是 T4 小模型单裁剪的姿态阶段，不含检测，非端到端；混合密度不能直接当作已校准的置信度。未核对对应论文版本的权重。",
+      "sources": [
+        "https://arxiv.org/abs/2612.15952v1",
+        "https://arxiv.org/html/2612.15952v1#S3.F2",
+        "https://arxiv.org/html/2612.15952v1#S4.T5",
+        {
+          "label": "COCO Keypoints · COCO body 2D 测试",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "COCO-WholeBody · 全身二维关键点评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-wholebody"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对固定版本正文、原图与评测表；未运行模型或下载数据。",
+      "verified_at": "2026-12-12"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将每个关键点建模为连续二维高斯混合分布，使用保留长宽比的人体裁剪和模态搜索解码。",
+      "steps": [
+        {
+          "title": "保持长宽比",
+          "description": "按检测框比例选择 patch 网格，减少拉伸和无效填充。"
+        },
+        {
+          "title": "编码视觉特征",
+          "description": "骨干 ViT 加额外 Transformer 层，产生 patch 与 CLS 表征。"
+        },
+        {
+          "title": "预测混合密度",
+          "description": "每个 patch 为每个关节预测一个二维高斯分量，跨 patch 归一权重。"
+        },
+        {
+          "title": "分离存在与遮挡",
+          "description": "用 CLS 表征估计两项得分，不将遮挡直接等同关键点缺失。"
+        },
+        {
+          "title": "连续模态寻优",
+          "description": "从混合分布提取预测峰，再映射回原图。"
+        }
+      ],
+      "figure_reading": "图 2 区分 CLS 的存在/遮挡分支和各 patch 的高斯参数分支；右侧为单个关节的分布，而非骨架图。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2612.15952v1#S3.F2"
+        },
+        {
+          "label": "原文结果与协议",
+          "url": "https://arxiv.org/html/2612.15952v1#S4.T5"
+        }
+      ],
+      "reviewed_at": "2026-12-12",
+      "training": "以通用视觉骨干初始化，用各任务二维标注学习密度及存在、遮挡；WholeBody 从 COCO 迁移。",
+      "inference": "检测框进入匹配长宽比的 patch 网格；从混合密度寻找峰值并还原坐标。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.15952v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 区分 CLS 的存在/遮挡分支和各 patch 的高斯参数分支；右侧为单个关节的分布，而非骨架图。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2612.15952",
+    "version": "v1"
+  },
+  {
+    "id": "ast-cov",
+    "title": "Motion-Dependent Uncertainty for Asynchronous Stereo Human Pose Reconstruction: A Controlled Reliability Study",
+    "authors": [
+      "Jigyashman Hazarika",
+      "Prince Kumar",
+      "Karthik Vasu"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.17057v1",
+    "summary": "把残余同步误差沿像面速度方向传播，并分开验证不确定性排序、三角化加权与拒判。",
+    "tags": [
+      "asynchronous stereo",
+      "triangulation",
+      "uncertainty"
+    ],
+    "verified_at": "2026-12-12",
+    "sources": [
+      "https://arxiv.org/abs/2612.17057v1",
+      "https://arxiv.org/html/2612.17057v1#S3.F1",
+      "https://arxiv.org/html/2612.17057v1#S5.T3"
+    ],
+    "analysis": {
+      "problem": "错时双目在快速动作或多人交叉下不满足同时观测，静态各向同性权重无法描述沿运动方向的误差。",
+      "method": "把残余同步误差沿像面速度方向传播，并分开验证不确定性排序、三角化加权与拒判。",
+      "inputs_outputs": "输入标定双目二维关节、时间戳、像面速度及观测误差；输出三维骨架和质量排序，也可拒判或填补受限间隙。",
+      "contribution": "表 3：主异步合成组在完全相同的三维坐标上 AURC 37.972→31.578 mm（约 16.84%）；匹配协方差迹的各向同性对照 32.859→31.578。三角化全覆盖 MPJPE 40.695→40.513 mm；Holm 校正后 p=0.07031。",
+      "limitations": "95% 椭球覆盖率实测 53.06%–100.00%，并未校准；同坐标 AURC 改善不是精度改善。四段真实网球无三维真值，交叉场景按骨长、身份与覆盖率评估，不可替代 MPJPE。",
+      "sources": [
+        "https://arxiv.org/abs/2612.17057v1",
+        "https://arxiv.org/html/2612.17057v1#S3.F1",
+        "https://arxiv.org/html/2612.17057v1#S5.T3"
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对固定版本正文、原图与评测表；未运行模型或下载数据。",
+      "verified_at": "2026-12-12"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "把残余同步误差沿像面速度方向传播，并分开验证不确定性排序、三角化加权与拒判。",
+      "steps": [
+        {
+          "title": "对齐时间与关联",
+          "description": "据记录时间组织双目二维观测，保持身份关联可独立检查。"
+        },
+        {
+          "title": "传播时序误差",
+          "description": "以局部像面速度将残余时差传播为方向性协方差，再结合空间项。"
+        },
+        {
+          "title": "分离排序与重建",
+          "description": "A0 固定坐标只改排序；A1 以协方差白化的 Huber 残差重新求解。"
+        },
+        {
+          "title": "按可靠性拒判",
+          "description": "A2 根据可观测性与残差排除不可靠点，同时记录覆盖率。"
+        },
+        {
+          "title": "有条件插值",
+          "description": "A3 仅在身份一致且缺口不超过 85 ms 时桥接。"
+        }
+      ],
+      "figure_reading": "图 1 把固定坐标排序 A0 与重新加权求解 A1 分开，再加入拒判 A2 与有条件插值 A3。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2612.17057v1#S3.F1"
+        },
+        {
+          "label": "原文结果与协议",
+          "url": "https://arxiv.org/html/2612.17057v1#S5.T3"
+        }
+      ],
+      "reviewed_at": "2026-12-12",
+      "training": "无任务训练；给定标定、观测与时间误差，通过解析协方差和预设规则求解。",
+      "inference": "先建立异步关联，其后传播观测不确定度；按任务选择仅排序、稳健三角化或拒判和受限插值。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.17057v1#S3.F1",
+      "figure_number": "Figure 1",
+      "caption": "图 1 把固定坐标排序 A0 与重新加权求解 A1 分开，再加入拒判 A2 与有条件插值 A3。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2612.17057",
+    "version": "v1",
+    "code": "https://github.com/jiggsnoway/Motion-Dependent-Uncertainty-for-Asynchronous-Stereo-Human-Pose-Reconstruction"
+  },
+  {
+    "id": "rpep",
+    "title": "Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation",
+    "authors": [
+      "Ruicong Liu",
+      "Takehiko Ohkawa",
+      "Tze Ho Elden Tse",
+      "Mingfang Zhang",
+      "Angela Yao",
+      "Yoichi Sato"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ICPR",
+    "status": "Published",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-032-31404-8_26",
+    "summary": "用有标注的 RGB 和未配对的真实事件帧预训练单手三维估计器，再用少量目标域标注微调。",
+    "tags": [
+      "event camera",
+      "pretraining",
+      "hand pose"
+    ],
+    "verified_at": "2026-12-12",
+    "sources": [
+      "https://link.springer.com/chapter/10.1007/978-3-032-31404-8_26",
+      "https://arxiv.org/abs/2509.16949v1",
+      "https://arxiv.org/html/2509.16949v1#S1.F3",
+      "https://arxiv.org/html/2509.16949v1#S3",
+      "https://ut-vision.org/publication/2025-liu-leveraging/"
+    ],
+    "analysis": {
+      "problem": "事件帧难标注，单步从 RGB 合成事件又难以覆盖手指的非刚性运动。",
+      "method": "用有标注的 RGB 和未配对的真实事件帧预训练单手三维估计器，再用少量目标域标注微调。",
+      "inputs_outputs": "预训练接收 InterHand2.6M RGB 与 EvRealHands 事件直方图；微调后的推理只需事件，输出三维手部姿态。",
+      "contribution": "预印本表 1 正常光／预设动作：无预训练、CycleGAN、RPEP 的 3D-MPJPE 分别为 27.98、24.32、21.26 mm；较两者分别降低 24.0% 和 12.6%。闪光／非预设动作最强对照 ADDA 49.17→48.55 mm。",
+      "limitations": "不是零样本或 RGB 与事件联合推理；少量标注的具体预算、无标注与测试序列划分未核实。结果来自预印本表，不外推到仅有二维标注的快速子集；未确认公开权重。",
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-31404-8_26",
+        "https://arxiv.org/abs/2509.16949v1",
+        "https://arxiv.org/html/2509.16949v1#S1.F3",
+        "https://arxiv.org/html/2509.16949v1#S3",
+        "https://ut-vision.org/publication/2025-liu-leveraging/",
+        {
+          "label": "EvRealHands · 无标注预训练、标注微调与评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=evrealhands"
+        },
+        {
+          "label": "InterHand2.6M · 带标注 RGB 预训练",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=interhand26m"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对固定版本正文、原图与评测表；未运行模型或下载数据。",
+      "verified_at": "2026-12-12"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用有标注的 RGB 和未配对的真实事件帧预训练单手三维估计器，再用少量目标域标注微调。",
+      "steps": [
+        {
+          "title": "分开提取特征",
+          "description": "从 RGB 获取外观，从双极性事件直方图提取外观和运动先验。"
+        },
+        {
+          "title": "逐步构造伪事件",
+          "description": "解码器预测光流，逐步变形单张 RGB 并生成子事件；预印本设六步。"
+        },
+        {
+          "title": "对齐并共享回归头",
+          "description": "分别对齐外观与运动表征，使 RGB 监督可以训练事件模型。"
+        },
+        {
+          "title": "反向运动约束",
+          "description": "倒转步序和光流方向，降低正反事件运动向量的余弦相似度。"
+        },
+        {
+          "title": "用事件微调与预测",
+          "description": "用少量带标签的真实事件微调，推理仅输入事件帧。"
+        }
+      ],
+      "figure_reading": "图 3 左侧为两种输入，中间用光流生成伪事件，回到事件编码器后对齐特征；图 4 展示各步变形及累积。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2509.16949v1#S1.F3"
+        },
+        {
+          "label": "原文结果与协议",
+          "url": "https://arxiv.org/html/2509.16949v1#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-12",
+      "training": "无配对的 RGB 与真实事件共同用于预训练，再用有标注 EvRealHands 微调。",
+      "inference": "保留事件编码器和 MLP；不需要 RGB 或伪事件合成器。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2509.16949v1#S1.F3",
+      "figure_number": "Figure 3",
+      "caption": "图 3 左侧为两种输入，中间用光流生成伪事件，回到事件编码器后对齐特征；图 4 展示各步变形及累积。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2509.16949",
+    "version": "v1",
+    "ccf": {
+      "tier": "C",
+      "source": "https://www.ccf.org.cn/c/2017-04-25/592083.shtml",
+      "version": "CCF 官方会议目录",
+      "venue": "ICPR"
+    }
+  },
+  {
+    "id": "compose-hypergraph",
+    "title": "COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation",
+    "authors": [
+      "Tony Danjun Wang",
+      "Tolga Birdal",
+      "Nassir Navab",
+      "Lennart Bastian"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "NeurIPS",
+    "status": "Accepted",
+    "url": "https://arxiv.org/abs/2601.09698v2",
+    "summary": "把多人跨视角匹配改写为加权超图精确覆盖，通过几何剪枝及两种求解器生成三维姿态。",
+    "tags": [
+      "multi-view",
+      "hypergraph",
+      "multi-person"
+    ],
+    "verified_at": "2026-12-12",
+    "sources": [
+      "https://arxiv.org/abs/2601.09698v2",
+      "https://arxiv.org/html/2601.09698v2#S1.F2",
+      "https://arxiv.org/html/2601.09698v2#S2.T1",
+      "https://neurips.cc/virtual/2026/poster/150956",
+      "https://wngtn.github.io/COMPOSE/"
+    ],
+    "analysis": {
+      "problem": "逐对匹配可能局部合理却在多视角全局冲突，遮挡时还会漏掉人。",
+      "method": "把多人跨视角匹配改写为加权超图精确覆盖，通过几何剪枝及两种求解器生成三维姿态。",
+      "inputs_outputs": "输入已标定的多视角图像和二维检测，输出每人的三维关节。核心求解不用三维训练标签。",
+      "contribution": "预印本表 1 五视角 Panoptic 同用 ViTPose++：MvPose 与 COMPOSE-BP 的 AP@25 mm 为 37.63→68.88，MPJPE 26.46→22.78 mm，Recall@500 mm 99.60%→99.81%。",
+      "limitations": "约 5 ms 不含二维前端；依赖相机标定、同步和候选检测。部分全监督方法误差仍更低。NeurIPS 2026 官方主会名单可核对，正式论文集版本未核实。",
+      "sources": [
+        "https://arxiv.org/abs/2601.09698v2",
+        "https://arxiv.org/html/2601.09698v2#S1.F2",
+        "https://arxiv.org/html/2601.09698v2#S2.T1",
+        "https://neurips.cc/virtual/2026/poster/150956",
+        "https://wngtn.github.io/COMPOSE/",
+        {
+          "label": "CMU Panoptic Studio · 五视角多人体三维评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=panoptic"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对固定版本正文、原图与评测表；未运行模型或下载数据。",
+      "verified_at": "2026-12-12"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "把多人跨视角匹配改写为加权超图精确覆盖，通过几何剪枝及两种求解器生成三维姿态。",
+      "steps": [
+        {
+          "title": "检测二维关节",
+          "description": "在各相机中独立检测人体关键点及置信度。"
+        },
+        {
+          "title": "构造候选超边",
+          "description": "将多相机检测组合为候选人物，用几何约束剪枝。"
+        },
+        {
+          "title": "解全局覆盖",
+          "description": "用整数线性规划，或以置信传播近似求解一致匹配。"
+        },
+        {
+          "title": "三角化与评测",
+          "description": "将分配后的二维点恢复到标定空间并按阈值评分。"
+        }
+      ],
+      "figure_reading": "图 2 从多视角图像、二维点、加权超图到匹配和三角化；人物关联与关键点检测是两步。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2601.09698v2#S1.F2"
+        },
+        {
+          "label": "原文结果与协议",
+          "url": "https://arxiv.org/html/2601.09698v2#S2.T1"
+        }
+      ],
+      "reviewed_at": "2026-12-12",
+      "training": "跨视角组合器不训练；二维检测使用已有预训练模型。",
+      "inference": "筛掉几何不一致的跨视角组合，做精确覆盖或置信传播，再三角化。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2601.09698v2#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 从多视角图像、二维点、加权超图到匹配和三角化；人物关联与关键点检测是两步。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2601.09698",
+    "version": "v2",
+    "code": "https://github.com/wngTn/COMPOSE"
+  },
+  {
+    "id": "hi5-synthetic-hand",
+    "title": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation",
+    "authors": [
+      "Masum Hasan",
+      "Cengiz Ozel",
+      "Nina Long",
+      "Alexander Martin",
+      "Samuel Potter",
+      "Tariq Adnan",
+      "Sangwu Lee",
+      "Ehsan Hoque"
+    ],
+    "year": 2025,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "ACII",
+    "status": "Published",
+    "url": "https://doi.org/10.1109/ACII67994.2025.11772166",
+    "summary": "在 Unity 中按姿态、肤色和场景渲染单手图像，将绑定关节投影为 2D 标注，验证合成训练对遮挡的影响。",
+    "tags": [
+      "synthetic data",
+      "2D hand keypoints",
+      "occlusion"
+    ],
+    "verified_at": "2026-12-12",
+    "sources": [
+      "https://doi.org/10.1109/ACII67994.2025.11772166",
+      "https://arxiv.org/abs/2406.03599v2",
+      "https://arxiv.org/html/2406.03599v2#S1.F1",
+      "https://arxiv.org/html/2406.03599v2#S5.T2",
+      "https://github.com/ROC-HCI/Hi5"
+    ],
+    "analysis": {
+      "problem": "真实单手标注在遮挡、肤色与自然手势上难以均衡；合成扩容是否改善真实测试需要分条件对比。",
+      "method": "在 Unity 中按姿态、肤色和场景渲染单手图像，将绑定关节投影为 2D 标注，验证合成训练对遮挡的影响。",
+      "inputs_outputs": "输入带手部框的 RGB，输出二维手部关键点；手部 3D 模型是生成工具，不将数据集视为三维评测集。",
+      "contribution": "预印本表 II（OneHand10K，PCK@0.2）：干净分支真实训练 98.56%，Hi5-Large 95.52%；合成遮挡干扰下分别为 64.20% 和 69.40%，但等量级 Hi5-Small 仅 58.59%。",
+      "limitations": "Hi5-Large 有 538,643 张训练图，不能将与 10K 的差别单独归因于合成数据。干扰来自人工擦除，不是现场遮挡；肤色分析以 MediaPipe 预测为参考，不等同人工真值。未下载档案与权重。",
+      "sources": [
+        "https://doi.org/10.1109/ACII67994.2025.11772166",
+        "https://arxiv.org/abs/2406.03599v2",
+        "https://arxiv.org/html/2406.03599v2#S1.F1",
+        "https://arxiv.org/html/2406.03599v2#S5.T2",
+        "https://github.com/ROC-HCI/Hi5",
+        {
+          "label": "Hi5 · 合成二维训练数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hi5"
+        },
+        {
+          "label": "OneHand10K · 真实训练对照、正常与扰动测试",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对固定版本正文、原图与评测表；未运行模型或下载数据。",
+      "verified_at": "2026-12-12"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "在 Unity 中按姿态、肤色和场景渲染单手图像，将绑定关节投影为 2D 标注，验证合成训练对遮挡的影响。",
+      "steps": [
+        {
+          "title": "构造手部动画",
+          "description": "在绑定模型上加入手势和自然运动。"
+        },
+        {
+          "title": "随机化环境",
+          "description": "在不同视角、光照、背景和外观设定下渲染 RGB。"
+        },
+        {
+          "title": "投影生成标注",
+          "description": "用合成相机将绑定关节投影到图像平面。"
+        },
+        {
+          "title": "训练并分层比较",
+          "description": "分别用真实和合成训练集训练，再分开测试干净、擦除遮挡与肤色切片。"
+        }
+      ],
+      "figure_reading": "图 1 左侧为绑定关节标记，右侧为向相机平面的投影；不是 ViTPose 编码器网络图。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2406.03599v2#S1.F1"
+        },
+        {
+          "label": "原文结果与协议",
+          "url": "https://arxiv.org/html/2406.03599v2#S5.T2"
+        }
+      ],
+      "reviewed_at": "2026-12-12",
+      "training": "渲染并投影关节，分别使用不同规模的 Hi5 或真实 OneHand10K 训练 ViTPose。",
+      "inference": "在真实测试框预测二维位置；干净和人工遮挡结果分别报告。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2406.03599v2#S1.F1",
+      "figure_number": "Figure 1",
+      "caption": "图 1 左侧为绑定关节标记，右侧为向相机平面的投影；不是 ViTPose 编码器网络图。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2406.03599",
+    "version": "v2",
+    "code": "https://github.com/ROC-HCI/Hi5"
+  },
+  {
     "id": "small-lifters-suffice",
     "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
     "authors": [
@@ -5229,16 +5744,20 @@
       "problem": "高开销图像模型难以轻量部署，头姿预测还需要可用的可靠性信息。",
       "method": "使用二维姿态估计器产生的少量头部关键点进行多任务回归，通过专门损失同时估计各角度的异方差不确定性。",
       "inputs_outputs": "少量二维头部关键点到 yaw、pitch、roll 及各角度不确定性。",
-      "contribution": "用低维几何输入替代重型图像处理，并分析误差与不确定性的关联，展示多人互动分析应用。",
+      "contribution": "用低维几何输入替代重型图像处理，并分析误差与不确定性的关联，展示多人互动分析应用。 期刊扩展（CVIU 2024）表 7 在 UCO-LAEO 中引入头姿态不确定度后 AP 0.86→0.88、precision 0.77→0.80，但 recall 0.80→0.72，F 分数 0.78→0.76；这是双人对视识别，不是头角误差。",
       "limitations": "输入为上游估计的少量二维关键点，因此需计入检测器误差与开销；不确定性输出还需独立校准。",
       "sources": [
         "https://arxiv.org/abs/2111.01440",
         "https://arxiv.org/html/2111.01440v2#S3",
-        "https://arxiv.org/html/2111.01440v2#S3.F2"
+        "https://arxiv.org/html/2111.01440v2#S3.F2",
+        {
+          "label": "CVIU 2024 期刊扩展 · 双人对视检测",
+          "url": "https://doi.org/10.1016/j.cviu.2024.103999"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据作者摘要或官方论文页面整理；未进行全文实验复核，不将未核实的局限写成论文结论。",
-      "verified_at": "2026-11-17",
+      "verified_at": "2026-12-12",
       "limitations_kind": "editorial_scope",
       "scope_reviewed_at": "2026-11-18",
       "pipeline_reviewed_at": "2026-11-18",

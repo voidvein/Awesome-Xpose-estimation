@@ -1,13 +1,68 @@
 {
-  "updated_at": "2026-12-11",
-  "total": 455,
+  "updated_at": "2026-12-12",
+  "total": 460,
   "counts": {
     "complete": 67,
-    "figure_pending": 388,
+    "figure_pending": 393,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "rf-keypoint",
+      "category": "Human",
+      "title": "RF-Keypoint: Continuous Density for Efficient Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.15952v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-12",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "ast-cov",
+      "category": "Human",
+      "title": "Motion-Dependent Uncertainty for Asynchronous Stereo Human Pose Reconstruction: A Controlled Reliability Study",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.17057v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-12",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "rpep",
+      "category": "Hand",
+      "title": "Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://link.springer.com/chapter/10.1007/978-3-032-31404-8_26",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-12",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "compose-hypergraph",
+      "category": "Human",
+      "title": "COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2601.09698v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-12",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "hi5-synthetic-hand",
+      "category": "Hand",
+      "title": "Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/ACII67994.2025.11772166",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-12",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "small-lifters-suffice",
       "category": "Human",

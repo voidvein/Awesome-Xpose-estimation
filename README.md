@@ -4,6 +4,15 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-12（UTC+8）
+
+- 新增 5 篇，共 460 篇；补充 [HHP-Net](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hhpnet) 的 CVIU 期刊扩展。
+- **[RF-Keypoint: Continuous Density for Efficient Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint)**
+- [code](https://github.com/jiggsnoway/Motion-Dependent-Uncertainty-for-Asynchronous-Stereo-Human-Pose-Reconstruction) **[Motion-Dependent Uncertainty for Asynchronous Stereo Human Pose Reconstruction: A Controlled Reliability Study](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ast-cov)**
+- **[Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rpep)**
+- [code](https://github.com/wngTn/COMPOSE) **[COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=compose-hypergraph)**
+- [code](https://github.com/ROC-HCI/Hi5) **[Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hi5-synthetic-hand)**
+
 ## 最近更新 · 2026-12-11（UTC+8）
 
 - 新增 5 篇，共 455 篇；补充 EvHandPose、EvRGBHand 和 2S-SGCN 的相关研究入口。

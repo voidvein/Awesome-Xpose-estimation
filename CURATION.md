@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-11。共 455 篇，已展开 455 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-12。共 460 篇，已展开 460 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,11 @@
 
 ## 已展开并提供原文链接
 
+- [RF-Keypoint: Continuous Density for Efficient Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rf-keypoint)
+- [Motion-Dependent Uncertainty for Asynchronous Stereo Human Pose Reconstruction: A Controlled Reliability Study](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ast-cov)
+- [Leveraging RGB Images for Pre-Training of Event-Based Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rpep)
+- [COMPOSE: Hypergraph Cover Optimization for Multi-view 3D Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=compose-hypergraph)
+- [Hi5 ✋: Synthetic Data for Inclusive, Robust, Hand Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hi5-synthetic-hand)
 - [Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=small-lifters-suffice)
 - [Dual-Expert Landmark Localization in 3D Facial Point Clouds Under Controlled Synthetic Local Surface Loss for Rigid Initialization](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=facescape-dual-expert)
 - [3D Pose Estimation of Two Interacting Hands from a Monocular Event Camera](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ev2hands)
