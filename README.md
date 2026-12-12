@@ -4,6 +4,13 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-13（UTC+8）
+
+- 新增 3 篇，共 463 篇；补充 BlurHandNet、LocLLM、KptLLM 的相关方法入口。
+- **[3D Hand Sequence Recovery from Real Blurry Images and Event Stream](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ebhnet)**
+- **[Generalizable large language model based human keypoint localization for emotion recognition](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m)**
+- **[OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=omnihmr)**
+
 ## 最近更新 · 2026-12-12（UTC+8）
 
 - 新增 5 篇，共 460 篇；补充 [HHP-Net](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hhpnet) 的 CVIU 期刊扩展。

@@ -1,13 +1,46 @@
 {
-  "updated_at": "2026-12-12",
-  "total": 460,
+  "updated_at": "2026-12-13",
+  "total": 463,
   "counts": {
     "complete": 67,
-    "figure_pending": 393,
+    "figure_pending": 396,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "ebhnet",
+      "category": "Hand",
+      "title": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-031-73202-7_20",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-13",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "l3m",
+      "category": "Human",
+      "title": "Generalizable large language model based human keypoint localization for emotion recognition",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1016/j.patcog.2025.112978",
+      "reading_level": "primary_abstract",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-13",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "omnihmr",
+      "category": "Human",
+      "title": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.13981v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-13",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "rf-keypoint",
       "category": "Human",

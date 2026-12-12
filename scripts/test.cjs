@@ -176,6 +176,8 @@ const publisherPreviews=new Map([
  ["worldpose",new Set(["https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/02927.pdf#page=6", "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/02927.pdf#page=13", "https://eth-ait.github.io/WorldPoseDataset/#download", "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=worldpose"])],
  ['hland-pose',new Set(['https://www.sciencedirect.com/science/article/abs/pii/S0925231225010082','https://doi.org/10.1016/j.neucom.2025.130336'])],
  ['hand-survey-cameras-2019',new Set(['https://www.sciencedirect.com/science/article/abs/pii/S0031320319301724','https://doi.org/10.1016/j.patcog.2019.04.026'])],
+ ['ebhnet',new Set(["https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf#page=7"])],
+ ['l3m',new Set(["https://www.sciencedirect.com/science/article/pii/S0031320325016413"])],
  ['rrl-head-pose',new Set(['https://www.sciencedirect.com/science/article/pii/S0020025526009643','https://doi.org/10.1016/j.ins.2026.124033'])],
 ]);
 for(const p of pipelinePapers){

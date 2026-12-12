@@ -1,5 +1,360 @@
 [
   {
+    "id": "ebhnet",
+    "title": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream",
+    "authors": [
+      "Joonkyu Park",
+      "Gyeongsik Moon",
+      "Weipeng Xu",
+      "Evan Kaseman",
+      "Takaaki Shiratori",
+      "Kyoung Mu Lee"
+    ],
+    "year": 2024,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "ccf": {
+      "tier": "B",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/bl/2017-04-25/592064.shtml",
+      "version": "CCF 官方目录",
+      "venue": "ECCV"
+    },
+    "url": "https://doi.org/10.1007/978-3-031-73202-7_20",
+    "summary": "EBHNet 用曝光内时间查询，从真实运动模糊的手部 RGB、同步事件或两者恢复 3D 手部关节与网格序列。",
+    "tags": [
+      "EBHNet",
+      "事件相机",
+      "运动模糊",
+      "MANO"
+    ],
+    "verified_at": "2026-12-13",
+    "sources": [
+      "https://doi.org/10.1007/978-3-031-73202-7_20",
+      {
+        "label": "作者项目",
+        "url": "https://jkpark08.github.io/EBH/"
+      },
+      {
+        "label": "ECCV 正文",
+        "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf"
+      },
+      {
+        "label": "补充材料",
+        "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674-supp.pdf"
+      }
+    ],
+    "analysis": {
+      "problem": "真实运动模糊将多个位置叠进同一帧，单帧难区分各时刻和运动方向。",
+      "method": "EBHNet 用曝光内时间查询，从真实运动模糊的手部 RGB、同步事件或两者恢复 3D 手部关节与网格序列。",
+      "inputs_outputs": "给定手部观测和曝光内时刻 t，复用回归头预测该时刻关节与网格；t=1 是曝光末端，不是预测曝光后的未来。",
+      "contribution": "EBH 表 4 的腕根平移对齐 MPJPE：t=0.6 的仅 RGB、仅事件、融合分别为 15.23、28.59、14.24 mm；t=0.8 的融合 16.35 mm 略差于仅 RGB 16.18 mm。表 5 的未监督时刻 0.4/1.0，融合 14.03/16.76 mm，纯图 14.38/17.15 mm。",
+      "limitations": "不同模态变体的训练监督也不同，不是同一权重在推理时关闭事件的对照。腕根平移对齐不测绝对位置，未验证可运行实现、权重及数据归档。 表 6 在合成 BlurHand 的仅 RGB 协议下，BlurHandNet 三时刻 18.08/16.80/18.21 mm，EBHNet 17.23/16.45/17.17 mm；不与实拍 EBH 融合结果横比。",
+      "sources": [
+        "https://doi.org/10.1007/978-3-031-73202-7_20",
+        {
+          "label": "作者项目",
+          "url": "https://jkpark08.github.io/EBH/"
+        },
+        {
+          "label": "ECCV 正文",
+          "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf"
+        },
+        {
+          "label": "补充材料",
+          "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674-supp.pdf"
+        },
+        {
+          "label": "EBH · 真实运动模糊数据与主评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ebh"
+        },
+        {
+          "label": "InterHand2.6M · 补充材料表 S1 · 清晰 RGB 独立实验",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=interhand26m"
+        },
+        {
+          "label": "BlurHandNet · 合成 BlurHand 对比基线",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hand-recovering-3d-hand-mesh-sequence-from-a-single-blurry-image-a-new-dataset-and-temporal-unfolding"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文结构图与评测表；未运行模型。",
+      "verified_at": "2026-12-13"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "EBHNet 用曝光内时间查询，从真实运动模糊的手部 RGB、同步事件或两者恢复 3D 手部关节与网格序列。",
+      "steps": [
+        {
+          "title": "输入编码",
+          "description": "FPN 提取模糊图像特征，浅层卷积编码对应的事件观测。"
+        },
+        {
+          "title": "特征处理",
+          "description": "双输入拼接后经五个残差块；单输入分支省略拼接。"
+        },
+        {
+          "title": "条件预测",
+          "description": "将归一化时刻拼入特征，经 1×1 卷积与自注意力提取当时的手部特征。"
+        },
+        {
+          "title": "还原输出",
+          "description": "从三维热图读取 21 关节，再回归 MANO 姿态和形状，生成网格。"
+        }
+      ],
+      "figure_reading": "图 5 从两输入分支经过时间条件模块到共享回归器，不需要为每个时刻训练独立网络。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-13",
+      "training": "对带标注的四个曝光时刻施加加权 L1 损失。仅图像输入时取正反时序中较小损失，带事件时使用正序。",
+      "inference": "给定手部观测和曝光内时刻 t，复用回归头预测该时刻关节与网格；t=1 是曝光末端，不是预测曝光后的未来。"
+    },
+    "figure": {
+      "source": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07674.pdf#page=7",
+      "figure_number": "Figure 5",
+      "caption": "图 5 从两输入分支经过时间条件模块到共享回归器，不需要为每个时刻训练独立网络。",
+      "note": "仅链接原始来源，未转载图像。"
+    }
+  },
+  {
+    "id": "l3m",
+    "title": "Generalizable large language model based human keypoint localization for emotion recognition",
+    "authors": [
+      "Jianing Li",
+      "Xiaobin Liu",
+      "Chanho Eom",
+      "Shuang Yang",
+      "Jianzhong He",
+      "Hantao Yao",
+      "Jing Yuan"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "Pattern Recognition",
+    "status": "Published",
+    "ccf": {
+      "tier": "B",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/",
+      "version": "CCF 官方目录",
+      "venue": "Pattern Recognition"
+    },
+    "url": "https://doi.org/10.1016/j.patcog.2025.112978",
+    "summary": "L³M（L3M）以文字描述指定人体关键点，每个坐标轴输出一个离散空间词元，而非逐字符生成坐标。",
+    "tags": [
+      "L³M",
+      "L3M",
+      "多模态语言模型",
+      "坐标词元"
+    ],
+    "verified_at": "2026-12-13",
+    "sources": [
+      "https://doi.org/10.1016/j.patcog.2025.112978",
+      {
+        "label": "出版社摘要",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320325016413"
+      }
+    ],
+    "analysis": {
+      "problem": "传统关键点检测器的输出拓扑固定；文本指令可指定不同关键点，但文本数字和连续回归方案各有局限。",
+      "method": "L³M（L3M）以文字描述指定人体关键点，每个坐标轴输出一个离散空间词元，而非逐字符生成坐标。",
+      "inputs_outputs": "给定 RGB 和目标关键点描述，将每轴预测的空间词元解码为二维位置。检测框协议和官方权重尚未核实。",
+      "contribution": "出版社摘要报告 COCO 79.5 AP；情感识别任务的分数不是定位精度。",
+      "limitations": "检测框、拆分、训练数据与可运行代码未核实，不用该摘要数值做跨论文排名。均匀量化使边缘词元使用较少，文字指令基于模板，不等于任意同义词鲁棒。 与 LocLLM、KptLLM 都适合放入文本指定关键点的阅读路线，但应固定图像、人框、目标关节、坐标变换与评测器，才能比较标准描述和同义改写。",
+      "sources": [
+        "https://doi.org/10.1016/j.patcog.2025.112978",
+        {
+          "label": "出版社摘要",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320325016413"
+        },
+        {
+          "label": "COCO Keypoints · COCO 二维关键点评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "LocLLM: Exploiting Generalizable Human Keypoint Localization via Large Language Model · 相关方法",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=locllm"
+        },
+        {
+          "label": "KptLLM: Unveiling the Power of Large Language Model for Keypoint Comprehension · 相关方法",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm"
+        }
+      ],
+      "evidence_level": "primary_abstract",
+      "evidence_scope": "核对出版社摘要与公开的方法预览，未取得完整实验协议。",
+      "verified_at": "2026-12-13"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "L³M（L3M）以文字描述指定人体关键点，每个坐标轴输出一个离散空间词元，而非逐字符生成坐标。",
+      "steps": [
+        {
+          "title": "输入编码",
+          "description": "以视觉编码器取得图像词元。"
+        },
+        {
+          "title": "特征处理",
+          "description": "将细节信息注入粗粒度视觉词元，再投影至语言模型输入空间。"
+        },
+        {
+          "title": "条件预测",
+          "description": "与人体关键点文字描述一起输入模型。"
+        },
+        {
+          "title": "还原输出",
+          "description": "预测每轴一个空间坐标词元并解码为二维位置。"
+        }
+      ],
+      "figure_reading": "出版社图 2 是视觉编码、投影及语言模型坐标输出的入口；只链接出处，不转载图像。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "出版社结构图入口（图 2）",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0031320325016413"
+        }
+      ],
+      "reviewed_at": "2026-12-13",
+      "training": "使用不同关键点的文本指令训练；公开预览不足以核对量化格数、冻结策略和损失权重。",
+      "inference": "给定 RGB 和目标关键点描述，将每轴预测的空间词元解码为二维位置。检测框协议和官方权重尚未核实。"
+    },
+    "figure": {
+      "source": "https://www.sciencedirect.com/science/article/pii/S0031320325016413",
+      "figure_number": "Figure 2",
+      "caption": "出版社图 2 是视觉编码、投影及语言模型坐标输出的入口；只链接出处，不转载图像。",
+      "note": "仅链接原始来源，未转载图像。"
+    }
+  },
+  {
+    "id": "omnihmr",
+    "title": "OmniHMR: Non-parametric Human Mesh Recovery across Ages and Anatomies",
+    "authors": [
+      "Agelos Kratimenos",
+      "Georgios Chatzichristodoulou",
+      "Yufu Wang",
+      "Petros Maragos",
+      "Kostas Daniilidis"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.13981v1",
+    "summary": "OmniHMR 先在 RGB 人体裁剪上定位网格顶点，再提升到公制三维，覆盖婴幼儿、成人和肢体缺失情况。",
+    "tags": [
+      "OmniHMR",
+      "MHR",
+      "人体网格",
+      "儿童"
+    ],
+    "verified_at": "2026-12-13",
+    "sources": [
+      "https://arxiv.org/abs/2612.13981v1",
+      {
+        "label": "表 3",
+        "url": "https://arxiv.org/html/2612.13981v1#S4.T3"
+      },
+      {
+        "label": "表 4",
+        "url": "https://arxiv.org/html/2612.13981v1#S4.T4"
+      },
+      {
+        "label": "表 5",
+        "url": "https://arxiv.org/html/2612.13981v1#S5.T5"
+      }
+    ],
+    "analysis": {
+      "problem": "成人主导的参数化形状空间容易把幼儿恢复成成人比例，也容易补出实际缺失的肢体。",
+      "method": "OmniHMR 先在 RGB 人体裁剪上定位网格顶点，再提升到公制三维，覆盖婴幼儿、成人和肢体缺失情况。",
+      "inputs_outputs": "将顶点热图位置、置信度与图像特征抬升为三维顶点，并预测相机空间平移；移除被判缺失的肢体顶点，不在推理时优化体型系数。",
+      "contribution": "表 3 在渲染婴儿动作 MINI-RGBD 报告 16.0 mm MPJPE 与尺寸比 1.00；Panoptic 幼儿为 80.1 mm。表 5 取消儿童重拟合标签时幼儿变为 174.7 mm；只取消第二阶段婴儿渲染时，该婴儿基准变为 91.9 mm。",
+      "limitations": "Panoptic 上 NLF 的 34.3 mm 使用过测试序列，不能作为等条件基线；Anny-Fit 不共享相同人框和内参。表 4 的缺失腿召回 100% 同时伴有 16.2% 完整腿误切。未确认代码、权重或数据另行发布。 区分成人、儿童和婴儿的结果，不把渲染基准、真实幼儿序列和成人评测汇成一个结论；成人误差并未普遍改善。",
+      "sources": [
+        "https://arxiv.org/abs/2612.13981v1",
+        {
+          "label": "表 3",
+          "url": "https://arxiv.org/html/2612.13981v1#S4.T3"
+        },
+        {
+          "label": "表 4",
+          "url": "https://arxiv.org/html/2612.13981v1#S4.T4"
+        },
+        {
+          "label": "表 5",
+          "url": "https://arxiv.org/html/2612.13981v1#S5.T5"
+        },
+        {
+          "label": "CMU Panoptic Studio · 幼儿序列评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=panoptic"
+        },
+        {
+          "label": "3DPW · 成人网格评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        },
+        {
+          "label": "EMDB · 成人网格评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=emdb"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对原文结构图与评测表；未运行模型。",
+      "verified_at": "2026-12-13"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "OmniHMR 先在 RGB 人体裁剪上定位网格顶点，再提升到公制三维，覆盖婴幼儿、成人和肢体缺失情况。",
+      "steps": [
+        {
+          "title": "输入编码",
+          "description": "将不同参考体模映射到统一的 595 顶点拓扑。"
+        },
+        {
+          "title": "特征处理",
+          "description": "从人体图像裁剪预测 2D 顶点热图与肢体存在性。"
+        },
+        {
+          "title": "条件预测",
+          "description": "融合二维位置、置信度和图像特征，提升为公制三维。"
+        },
+        {
+          "title": "还原输出",
+          "description": "预测相机平移，并按肢体存在性更新最终网格。"
+        }
+      ],
+      "figure_reading": "图 2 分开显示二维顶点定位和三维提升；不要把训练标签统一过程误读为推理用真值体型。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者原文结构图",
+          "url": "https://arxiv.org/html/2612.13981v1#S2.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-13",
+      "training": "先以固定重心映射将不同体模标签统一到 MHR LOD6，再混合合成渲染和重拟合真实图像伪标注分阶段训练。",
+      "inference": "将顶点热图位置、置信度与图像特征抬升为三维顶点，并预测相机空间平移；移除被判缺失的肢体顶点，不在推理时优化体型系数。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.13981v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 分开显示二维顶点定位和三维提升；不要把训练标签统一过程误读为推理用真值体型。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "arxiv": "2612.13981",
+    "version": "v1"
+  },
+  {
     "id": "rf-keypoint",
     "title": "RF-Keypoint: Continuous Density for Efficient Pose Estimation",
     "authors": [
@@ -26847,7 +27202,11 @@
         "https://arxiv.org/html/2303.15417v1#S4.SS4",
         "https://arxiv.org/html/2303.15417v1#S3.F3",
         "https://arxiv.org/html/2303.15417v1#S4.F4",
-        "https://arxiv.org/html/2303.15417v1#S4.F5"
+        "https://arxiv.org/html/2303.15417v1#S4.F5",
+        {
+          "label": "EBHNet · 实拍运动模糊与同步事件的后续研究",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ebhnet"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "problem": "既有手重建多面向清晰图像，难利用运动模糊信息。",
@@ -36202,7 +36561,11 @@
         "https://arxiv.org/html/2406.04659v1#S5",
         "https://github.com/kennethwdk/LocLLM",
         "https://arxiv.org/html/2406.04659v1#S3.F2",
-        "https://www.mdpi.com/2313-7673/11/11/779"
+        "https://www.mdpi.com/2313-7673/11/11/779",
+        {
+          "label": "L³M · 相关方法（不同评测协议）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "定向核对原文方法与讨论/局限段落；未复现，也不是全文逐段复核。 本轮定向核对 2406.04659v1 的方法结构、训练/推理路径和图示；不是全文实验复核或独立复现。",
@@ -36295,7 +36658,11 @@
         "https://arxiv.org/html/2411.01846v1#S3",
         "https://arxiv.org/html/2411.01846v1#S6",
         "https://papers.nips.cc/paper_files/paper/2024/hash/fe692980c5d9732cf153ce27947653a7-Abstract-Conference.html",
-        "https://arxiv.org/html/2411.01846v1#S3.F2"
+        "https://arxiv.org/html/2411.01846v1#S3.F2",
+        {
+          "label": "L³M · 相关方法（不同评测协议）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "定向核对原文方法与讨论/局限段落；未复现，也不是全文逐段复核。 本轮定向核对 2411.01846v1 的方法结构、训练/推理路径和图示；不是全文实验复核或独立复现。",
