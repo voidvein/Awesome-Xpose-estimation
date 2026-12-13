@@ -1,5 +1,192 @@
 [
   {
+    "id": "keepsign",
+    "title": "KeepSign: Keeping Manual and Non-Manual Cues in 3D Sign Language Motion Through Occlusion and Blur",
+    "authors": [
+      "Gloria Isotton",
+      "Niccolò Biondi",
+      "Chang Liu",
+      "Davide Talon",
+      "Elisa Ricci"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.17011v1",
+    "summary": "KeepSign 从单目手语视频恢复全身、双手和面部的 SMPL-X 序列：模糊手形向附近清晰帧借用，遮挡下的嘴部运动则用时序残差估计。",
+    "tags": [
+      "KeepSign",
+      "手语",
+      "SMPL-X",
+      "手脸遮挡",
+      "运动模糊"
+    ],
+    "verified_at": "2026-12-14",
+    "sources": [
+      "https://arxiv.org/abs/2612.17011v1",
+      {
+        "label": "作者项目和交互演示",
+        "url": "https://keepsign-3d.pages.dev/"
+      }
+    ],
+    "analysis": {
+      "problem": "短时手脸遮挡与手部高速运动会破坏单帧全身网格中的语义线索，手形保持与嘴部连续运动不宜共用同一修补规则。",
+      "method": "KeepSign 从单目手语视频恢复全身、双手和面部的 SMPL-X 序列：模糊手形向附近清晰帧借用，遮挡下的嘴部运动则用时序残差估计。",
+      "inputs_outputs": "输入单目手语片段，输出逐帧的全身、双手和面部网格；手形可借用邻帧，不能把整套方法视作因果实时估计。",
+      "contribution": "SGNify 合成模糊表 1 的左/右手 TR-V2V 为 15.9/16.9 mm，SOKE 作者重实现为 20.6/21.3 mm。原始视频的左手 PA-MPVE 为 11.1 mm，高于 DexAvatar 的 9.9 mm。",
+      "limitations": "体部和手使用 SGNify 参考网格，合成模糊与真实拍摄模糊应分开；TriViS 嘴部使用多视角拟合伪真值，并按片段去除平均嘴形。作者项目展示演示，代码标为即将发布。",
+      "sources": [
+        "https://arxiv.org/html/2612.17011v1",
+        {
+          "label": "作者项目和交互演示",
+          "url": "https://keepsign-3d.pages.dev/"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对预印本正文、实验表及补充协议；未运行方法。",
+      "verified_at": "2026-12-14"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "KeepSign 从单目手语视频恢复全身、双手和面部的 SMPL-X 序列：模糊手形向附近清晰帧借用，遮挡下的嘴部运动则用时序残差估计。",
+      "steps": [
+        {
+          "title": "初始化",
+          "description": "冻结的专家模型估计身体、双手和面部，计算遮挡与清晰度。"
+        },
+        {
+          "title": "修补遮挡嘴部",
+          "description": "结合相邻帧信息，用学到的时序残差校正脸部参数。"
+        },
+        {
+          "title": "修补模糊手形",
+          "description": "用短时邻域的清晰候选，在手形一致时校正手部旋转。"
+        },
+        {
+          "title": "融合网格",
+          "description": "把各部位参数融合到 SMPL-X 坐标和运动序列中。"
+        }
+      ],
+      "training": "面部残差模型用合成手遮脸训练；手形邻帧补偿不另训；初始化专家保持冻结。",
+      "inference": "输入单目手语片段，输出逐帧的全身、双手和面部网格；手形可借用邻帧，不能把整套方法视作因果实时估计。",
+      "figure_reading": "图 2 区分嘴部残差校正与手形邻帧替换，最终输出是全身网格，而不是手语识别标签。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图",
+          "url": "https://arxiv.org/html/2612.17011v1#S1.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-14"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.17011v1#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 区分嘴部残差校正与手形邻帧替换，最终输出是全身网格，而不是手语识别标签。",
+      "note": "仅链接原始来源，未转载图像。"
+    }
+  },
+  {
+    "id": "temper",
+    "title": "Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds",
+    "authors": [
+      "Dohee Cho",
+      "Daniel Sungho Jung",
+      "Kyoung Mu Lee"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.10279v1",
+    "summary": "TEMPER 用运动对齐注意力融合多帧毫米波雷达点云，先估计局部骨架和全局骨盆，再联合修正全局关节。",
+    "tags": [
+      "TEMPER",
+      "毫米波雷达",
+      "绝对坐标",
+      "时序姿态"
+    ],
+    "verified_at": "2026-12-14",
+    "sources": [
+      "https://arxiv.org/abs/2612.10279v1",
+      {
+        "label": "M4Human · 主评测与划分",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=m4human"
+      },
+      {
+        "label": "mmBody · 独立雷达基准",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mmbody"
+      }
+    ],
+    "analysis": {
+      "problem": "单帧雷达稀疏且有杂波，即使四肢相对位置准确，骨盆定位偏差也会传递到整套骨架。",
+      "method": "TEMPER 用运动对齐注意力融合多帧毫米波雷达点云，先估计局部骨架和全局骨盆，再联合修正全局关节。",
+      "inputs_outputs": "输入四帧采样或补齐的雷达点云，不以真实骨盆裁剪；输出全局坐标中的三维关节。推理使用学到的距离表征，不输入真实人体网格。",
+      "contribution": "表 6 的 M4Human 跨人非原地动作绝对 MPJPE 为 105.54 mm，Wave2Body 为 127.62 mm；表 7 同切片根位置误差为 74.02 对 88.20 mm，根对齐 MPJPE 为 82.03 对 95.40 mm。两个对齐协议不是同一指标。",
+      "limitations": "预印本报告评测，不代表独立复现或未知雷达配置下的泛化。作者称将公开代码，未核验实现与权重；没有端到端在线时延结论。",
+      "sources": [
+        "https://arxiv.org/html/2612.10279v1",
+        {
+          "label": "M4Human · 主评测与划分",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=m4human"
+        },
+        {
+          "label": "mmBody · 独立雷达基准",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mmbody"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对预印本正文、实验表及补充协议；未运行方法。",
+      "verified_at": "2026-12-14"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "TEMPER 用运动对齐注意力融合多帧毫米波雷达点云，先估计局部骨架和全局骨盆，再联合修正全局关节。",
+      "steps": [
+        {
+          "title": "组织点云",
+          "description": "对四帧分别采样或补齐，按点云空间位置划分局部块。"
+        },
+        {
+          "title": "编码与对齐",
+          "description": "合并几何和人体距离特征，以运动向量引导跨帧邻域匹配。"
+        },
+        {
+          "title": "定位根关节",
+          "description": "先回归根相对骨架，再结合局部关节与块位置聚类投票得到全局骨盆。"
+        },
+        {
+          "title": "全局细化",
+          "description": "把局部骨架移入全局坐标，由精修模块进一步纠正各关节。"
+        }
+      ],
+      "training": "先用掩蔽重建预训练雷达编码器，距离目标来自训练网格；联合训练冻结雷达与人体 tokenizer，最后单独优化精修模块。",
+      "inference": "输入四帧采样或补齐的雷达点云，不以真实骨盆裁剪；输出全局坐标中的三维关节。推理使用学到的距离表征，不输入真实人体网格。",
+      "figure_reading": "图 2 在时序编码后分出局部姿态和全局骨盆定位，再合并并精修，而非直接预测根对齐骨架作为最终结果。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图",
+          "url": "https://arxiv.org/html/2612.10279v1#S2.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-14"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.10279v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 在时序编码后分出局部姿态和全局骨盆定位，再合并并精修，而非直接预测根对齐骨架作为最终结果。",
+      "note": "仅链接原始来源，未转载图像。"
+    }
+  },
+  {
     "id": "ebhnet",
     "title": "3D Hand Sequence Recovery from Real Blurry Images and Event Stream",
     "authors": [

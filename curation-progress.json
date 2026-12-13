@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-13",
-  "total": 463,
+  "updated_at": "2026-12-14",
+  "total": 465,
   "counts": {
     "complete": 67,
-    "figure_pending": 396,
+    "figure_pending": 398,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "keepsign",
+      "category": "Human",
+      "title": "KeepSign: Keeping Manual and Non-Manual Cues in 3D Sign Language Motion Through Occlusion and Blur",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.17011v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-14",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "temper",
+      "category": "Human",
+      "title": "Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.10279v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-14",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "ebhnet",
       "category": "Hand",
