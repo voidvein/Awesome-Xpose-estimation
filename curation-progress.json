@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-14",
-  "total": 465,
+  "updated_at": "2026-12-15",
+  "total": 467,
   "counts": {
     "complete": 67,
-    "figure_pending": 398,
+    "figure_pending": 400,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "form-hoi",
+      "category": "Human",
+      "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.15683v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-15",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
+    {
+      "id": "mirohand",
+      "category": "Hand",
+      "title": "MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.18207v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-15",
+      "figure_note": "仅链接原始来源，未转载图像。"
+    },
     {
       "id": "keepsign",
       "category": "Human",

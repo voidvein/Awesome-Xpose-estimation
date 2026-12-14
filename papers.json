@@ -1,5 +1,267 @@
 [
   {
+    "id": "form-hoi",
+    "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+    "authors": [
+      "Daniel Zou",
+      "Shalin Jain",
+      "Xianghui Xie",
+      "Ziqiang Huang",
+      "Hang Qiu",
+      "Umar Iqbal",
+      "Jiefeng Li",
+      "Jingrui Yu",
+      "Chirag Majithia",
+      "Aleksandr Efitorov",
+      "Xinghao Zhu",
+      "Huihua Zhao",
+      "Jan Kautz",
+      "Yan Chang",
+      "Soha Pouya",
+      "Stan Birchfield",
+      "Hesam Rabeti",
+      "Bowen Wen"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.15683v2",
+    "summary": "FORM-HOI 用四路同步立体视频恢复人体与物体轨迹，并用独立 Vicon 采集核验拟合误差。",
+    "tags": [
+      "FORM-HOI",
+      "人体物体交互",
+      "多视角",
+      "4D 注释"
+    ],
+    "verified_at": "2026-12-15",
+    "sources": [
+      "https://arxiv.org/html/2612.15683v2",
+      {
+        "label": "NVIDIA 项目页",
+        "url": "https://nvidia-isaac.github.io/FORM-HOI/"
+      },
+      {
+        "label": "作者数据卡",
+        "url": "https://huggingface.co/datasets/nvidia/form-hoi"
+      },
+      {
+        "label": "FORM-HOI · 数据访问与标注",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=form-hoi"
+      }
+    ],
+    "analysis": {
+      "problem": "标记与穿戴设备限制真实交互数据的规模；单视角模型又会受手物与身体遮挡影响。",
+      "method": "FORM-HOI 用四路同步立体视频恢复人体与物体轨迹，并用独立 Vicon 采集核验拟合误差。",
+      "inputs_outputs": "输入四路同步立体 RGB、物体公制网格和名称提示；输出公制世界坐标中的人体与物体运动，及质量标记。",
+      "contribution": "全文 5,325 段、43.6 小时、50 人、96 物体；门控预览另统计 4,135 段、约 29.144 小时、22 人、61 物体。独立 Vicon 验证的 16 条序列报告人体网格 Chamfer 0.96 cm、物体网格 0.25 cm。",
+      "limitations": "Chamfer 不是关节 MPJPE，也不代表整个数据集的标注误差。人工复核标记异常区间，不逐帧重标。预览以作者资料所列 SOMA/MHR 为准；未核验数据档。",
+      "sources": [
+        "https://arxiv.org/html/2612.15683v2",
+        {
+          "label": "NVIDIA 项目页",
+          "url": "https://nvidia-isaac.github.io/FORM-HOI/"
+        },
+        {
+          "label": "作者数据卡",
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi"
+        },
+        {
+          "label": "FORM-HOI · 数据访问与标注",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=form-hoi"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对预印本正文、实验口径与作者公开材料；未运行方法或下载数据档。",
+      "verified_at": "2026-12-15"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "FORM-HOI 用四路同步立体视频恢复人体与物体轨迹，并用独立 Vicon 采集核验拟合误差。",
+      "steps": [
+        {
+          "title": "同步与标定",
+          "description": "将四台立体相机的观测统一到公制世界坐标。"
+        },
+        {
+          "title": "人体逐视角估计",
+          "description": "检测及跟踪人体，得到掩码；SAM3D-Body 提供 MHR 与 2D 关键点。"
+        },
+        {
+          "title": "跨视角人体拟合",
+          "description": "在世界坐标下融合初始化，再拟合多视角观测。"
+        },
+        {
+          "title": "物体跟踪与质检",
+          "description": "以分割、立体深度与物体姿态跟踪初估，融合各视角并标记问题片段。"
+        }
+      ],
+      "training": "本条目聚焦使用预训练模型和多视角优化的标注管线；下游训练与验证不属于标注本身。",
+      "inference": "输入四路同步立体 RGB、物体公制网格和名称提示；输出公制世界坐标中的人体与物体运动，及质量标记。",
+      "figure_reading": "图 2 的人体和物体分别拟合；统一坐标系使多视角观测能用于姿态细化。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文图 2：逐片段标注管线",
+          "url": "https://arxiv.org/html/2612.15683v2#S4.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-15"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.15683v2#S4.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 的人体和物体分别拟合；统一坐标系使多视角观测能用于姿态细化。",
+      "note": "仅链接原始来源，未转载图像。"
+    }
+  },
+  {
+    "id": "mirohand",
+    "title": "MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction",
+    "authors": [
+      "Yifan Wu",
+      "Boran Wang",
+      "Zijing Yang",
+      "Yuyang Yang",
+      "Jianibieke Adalibieke",
+      "Jiaxi Jiang",
+      "Taku Komura",
+      "Zhouyingcheng Liao",
+      "Wenjia Wang"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.18207v1",
+    "summary": "MiroHand 以八帧全图估计穿戴者双手，利用相机射线解码 MANO 网格与公制位置。",
+    "tags": [
+      "MiroHand",
+      "第一视角",
+      "MANO",
+      "鱼眼"
+    ],
+    "verified_at": "2026-12-15",
+    "sources": [
+      "https://arxiv.org/html/2612.18207v1",
+      {
+        "label": "作者仓库",
+        "url": "https://github.com/miro-dynamics/mirohand"
+      },
+      {
+        "label": "模型与权重清单",
+        "url": "https://github.com/miro-dynamics/mirohand/blob/main/manifest.json"
+      },
+      {
+        "label": "表 1：重建评测",
+        "url": "https://arxiv.org/html/2612.18207v1#S3.SS1"
+      },
+      {
+        "label": "ARCTIC · 表 1 评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+      },
+      {
+        "label": "H2O · 表 1 评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+      },
+      {
+        "label": "HOT3D · 表 1 评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+      },
+      {
+        "label": "SHOW3D · 表 1 评测",
+        "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=show3d"
+      }
+    ],
+    "analysis": {
+      "problem": "穿戴设备的镜头类型和可用深度不同；裁剪检测会在双手互遮时丢失手形或混淆左右手。",
+      "method": "MiroHand 以八帧全图估计穿戴者双手，利用相机射线解码 MANO 网格与公制位置。",
+      "inputs_outputs": "以八帧全图 RGB、标定及可选传感器深度恢复双手的相机坐标关节、网格和可见状态；论文的世界坐标分支还依赖外部相机轨迹。",
+      "contribution": "表 1 对比 ViDiHand2：SHOW3D 相机绝对 MPJPE 50.12→27.23 mm；ARCTIC 绝对值 32.95→29.54 mm，但 PA-MPJPE 6.89→7.77 mm；H2O 绝对误差 11.02→14.63 mm。绝对放置与对齐后的关节误差不能互换。",
+      "limitations": "公开权重面向相机坐标；没有核实论文的世界坐标残差适配器和完整评测器。RGB 消融的几何解码仍使用标定，不能当成免标定的测试；整段后处理不证明在线因果性。",
+      "sources": [
+        "https://arxiv.org/html/2612.18207v1",
+        {
+          "label": "作者仓库",
+          "url": "https://github.com/miro-dynamics/mirohand"
+        },
+        {
+          "label": "模型与权重清单",
+          "url": "https://github.com/miro-dynamics/mirohand/blob/main/manifest.json"
+        },
+        {
+          "label": "表 1：重建评测",
+          "url": "https://arxiv.org/html/2612.18207v1#S3.SS1"
+        },
+        {
+          "label": "ARCTIC · 表 1 评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "H2O · 表 1 评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "HOT3D · 表 1 评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "SHOW3D · 表 1 评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=show3d"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对预印本正文、实验口径与作者公开材料；未运行方法或下载数据档。",
+      "verified_at": "2026-12-15"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "MiroHand 以八帧全图估计穿戴者双手，利用相机射线解码 MANO 网格与公制位置。",
+      "steps": [
+        {
+          "title": "全图编码",
+          "description": "为两只手构建共享图像特征，分别编码射线和可选深度。"
+        },
+        {
+          "title": "时序双手查询",
+          "description": "以区分左右手的词元跨八帧融合，不依赖单手裁剪。"
+        },
+        {
+          "title": "射线坐标解码",
+          "description": "用中指掌指关节反投影射线，结合预测距离和 MANO 参数定位网格。"
+        },
+        {
+          "title": "坐标输出",
+          "description": "公开路径输出相机坐标；论文的世界放置另校正外部轨迹。"
+        }
+      ],
+      "training": "将全图视频特征和左右手查询做时序融合，加入手部存在监督并使用模态丢弃适配深度/标定特征的可用性。",
+      "inference": "以八帧全图 RGB、标定及可选传感器深度恢复双手的相机坐标关节、网格和可见状态；论文的世界坐标分支还依赖外部相机轨迹。",
+      "figure_reading": "图 2 将多模态词元驱动的相机坐标重建与后续世界坐标放置分开；公开相机权重不等于两段齐备。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文图 2：MiroHand 架构",
+          "url": "https://arxiv.org/html/2612.18207v1#S2.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-15"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.18207v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 将多模态词元驱动的相机坐标重建与后续世界坐标放置分开；公开相机权重不等于两段齐备。",
+      "note": "仅链接原始来源，未转载图像。"
+    },
+    "code": "https://github.com/miro-dynamics/mirohand"
+  },
+  {
     "id": "keepsign",
     "title": "KeepSign: Keeping Manual and Non-Manual Cues in 3D Sign Language Motion Through Occlusion and Blur",
     "authors": [

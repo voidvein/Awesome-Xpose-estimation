@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-15（UTC+8）
+
+- 新增 2 篇，共 467 篇；补全 FORM-HOI 创始引用及 5 组论文与数据集双向链接。
+- **[FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=form-hoi)**
+- [code](https://github.com/miro-dynamics/mirohand) **[MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mirohand)**
+
 ## 最近更新 · 2026-12-13（UTC+8）
 
 - 新增 3 篇，共 463 篇；补充 BlurHandNet、LocLLM、KptLLM 的相关方法入口。
