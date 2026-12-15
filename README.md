@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-16（UTC+8）
+
+- 新增 1 篇，共 468 篇；补全 22 组论文与数据集双向链接。
+- [code](https://github.com/Sid2697/Q-HOP) **[Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=q-hop)** · 2026 arXiv · Hand / 3D.
+
 ## 最近更新 · 2026-12-15（UTC+8）
 
 - 新增 2 篇，共 467 篇；补全 FORM-HOI 创始引用及 5 组论文与数据集双向链接。

@@ -1,5 +1,97 @@
 [
   {
+    "id": "q-hop",
+    "title": "Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes",
+    "authors": [
+      "Siddhant Bansal",
+      "Jiahe Zhao",
+      "Dima Damen"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.21414v1",
+    "project": "https://sid2697.github.io/q-hop/",
+    "code": "https://github.com/Sid2697/Q-HOP",
+    "summary": "用目标查询选中第一视角图像里的物体，同时估计双手和该物体的三维姿态，涵盖被握持和未被握持的目标。",
+    "tags": [
+      "Q-HOP",
+      "手物交互",
+      "第一视角",
+      "多物体"
+    ],
+    "verified_at": "2026-12-16",
+    "sources": [
+      "https://arxiv.org/html/2612.21414v1"
+    ],
+    "analysis": {
+      "problem": "多物体第一视角中，已有手物方法通常只恢复手持的单一物体，难以估计附近未接触物体相对于双手的位置。",
+      "method": "Transformer 编码器与解码器通过交叉注意力交换图像、手与查询信息；训练损失对握持物鼓励接触，对未握持物惩罚错误接触。",
+      "inputs_outputs": "输入单张第一视角图像及目标物体查询（主对照使用物体框），输出双手 3D 姿态与所查询物体的 6D 姿态。",
+      "contribution": "HOT3D 表 1：相比 YOLO-6D-Pose + HOPformer，接触误差 20.4→9.9 mm。OakInk2 表 2 中相同组合为 23.9→7.7 mm。HOT3D 手部 MPJPE 为 10.3 mm，单独的 WiLoR 为 10.1 mm。",
+      "limitations": "不是无需提示的多物体发现。HOT3D 表 3 换用检测框作为物体查询并换用检测手框时，接触误差从 9.9 升到 23.6 mm，MPJPE 从 10.3 升到 12.7 mm。接触改善不等于手部关节误差领先。",
+      "sources": [
+        "https://arxiv.org/html/2612.21414v1",
+        "https://sid2697.github.io/q-hop/",
+        "https://github.com/Sid2697/Q-HOP",
+        {
+          "label": "HOT3D · 论文评测数据与访问",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "OakInk2 · 论文评测数据与访问",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对 v1 正文、表 1–3 和作者项目入口；未下载权重或运行模型。",
+      "verified_at": "2026-12-16"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用目标查询选中第一视角图像里的物体，同时估计双手和该物体的三维姿态，涵盖被握持和未被握持的目标。",
+      "steps": [
+        {
+          "title": "图像与手部分支",
+          "description": "将第一视角图像和左右手观测编码为特征。"
+        },
+        {
+          "title": "目标查询",
+          "description": "将查询映射到模型使用的条件 token。"
+        },
+        {
+          "title": "条件解码",
+          "description": "Transformer 解码器通过交叉注意力融合手、查询与图像 token。"
+        },
+        {
+          "title": "姿态输出头",
+          "description": "分别估计可见双手与查询目标的三维姿态。"
+        }
+      ],
+      "training": "按是否手持目标施加不同的接触损失。",
+      "inference": "输入单张第一视角图像及目标物体查询（主对照使用物体框），输出双手 3D 姿态与所查询物体的 6D 姿态。",
+      "figure_reading": "图 2 用图像分支、手部分支和目标查询形成条件信息，再联合回归手和查询目标。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文 Figure 2：Q-HOP 架构",
+          "url": "https://arxiv.org/html/2612.21414v1#S2.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-16"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.21414v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 用图像分支、手部分支和目标查询形成条件信息，再联合回归手和查询目标。",
+      "note": "仅链接作者原图，本站未转载。"
+    }
+  },
+  {
     "id": "form-hoi",
     "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
     "authors": [
@@ -4735,7 +4827,15 @@
       "sources": [
         "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Zhu_Face_Alignment_Across_CVPR_2016_paper.html",
         "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf",
-        "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf#page=3"
+        "https://openaccess.thecvf.com/content_cvpr_2016/papers/Zhu_Face_Alignment_Across_CVPR_2016_paper.pdf#page=3",
+        {
+          "label": "300W-LP · 大姿态训练与级联分析",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=300w-lp"
+        },
+        {
+          "label": "AFLW2000-3D · 三维对齐评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=aflw2000-3d"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据所列版本摘要、方法相关正文及图示或算法整理；未进行全文实验复核或独立复现，不将未核实的局限写成论文结论。",
@@ -4840,7 +4940,11 @@
         "https://arxiv.org/abs/1703.07332",
         "https://arxiv.org/html/1703.07332v3#S4",
         "https://arxiv.org/html/1703.07332v3#S7",
-        "https://arxiv.org/html/1703.07332v3#S1.F1"
+        "https://arxiv.org/html/1703.07332v3#S1.F1",
+        {
+          "label": "LS3D-W · 自动转换的三维人脸标注",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ls3d-w"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据作者摘要或官方论文页面整理；未进行全文实验复核，不将未核实的局限写成论文结论。",
@@ -5034,7 +5138,11 @@
       "sources": [
         "https://arxiv.org/abs/1805.10483",
         "https://openaccess.thecvf.com/content_cvpr_2018/papers/Wu_Look_at_Boundary_CVPR_2018_paper.pdf#page=3",
-        "https://openaccess.thecvf.com/content_cvpr_2018/papers/Wu_Look_at_Boundary_CVPR_2018_paper.pdf#page=4"
+        "https://openaccess.thecvf.com/content_cvpr_2018/papers/Wu_Look_at_Boundary_CVPR_2018_paper.pdf#page=4",
+        {
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=wflw",
+          "label": "WFLW · 原版静态图像数据与划分"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_note": "依据作者摘要或官方论文页面整理；未进行全文实验复核，不将未核实的局限写成论文结论。",
@@ -8370,7 +8478,11 @@
         "https://openaccess.thecvf.com/content_iccv_2017/html/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.html",
         "https://openaccess.thecvf.com/content_ICCV_2017/papers/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.pdf#page=3",
         "https://openaccess.thecvf.com/content_ICCV_2017/papers/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.pdf#page=4",
-        "https://openaccess.thecvf.com/content_ICCV_2017/papers/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.pdf#page=2"
+        "https://openaccess.thecvf.com/content_ICCV_2017/papers/Zimmermann_Learning_to_Estimate_ICCV_2017_paper.pdf#page=2",
+        {
+          "label": "RHD · 合成训练与评测集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rhd"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "已核对主源摘要；未据此声称完成全文精读。局限未获原文支持时留空。",
@@ -8871,7 +8983,11 @@
         "https://openaccess.thecvf.com/content_ICCV_2019/html/Zimmermann_FreiHAND_A_Dataset_for_Markerless_Capture_of_Hand_Pose_and_ICCV_2019_paper.html",
         "https://openaccess.thecvf.com/content_ICCV_2019/papers/Zimmermann_FreiHAND_A_Dataset_for_Markerless_Capture_of_Hand_Pose_and_ICCV_2019_paper.pdf",
         "https://arxiv.org/html/1909.04349v3#S4",
-        "https://arxiv.org/html/1909.04349v3#S4.F4"
+        "https://arxiv.org/html/1909.04349v3#S4.F4",
+        {
+          "label": "FreiHAND · 原始数据与标注",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=freihand"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "本轮定向核对 1909.04349v3 的章节 S4，补充模块数据流及训练/推理说明；未独立复现或全面复核实验。 已阅读 ICCV 2019 正文 §3–5.3，重点核对八视角标注流程、数据划分、增强样本计数、表 3–4 与对齐协议；未复核补充材料中的全部实验或重新评测数据。",
@@ -9168,7 +9284,11 @@
         "https://openaccess.thecvf.com/content_CVPR_2020/html/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.html",
         "https://openaccess.thecvf.com/content_CVPR_2020/papers/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.pdf#page=4",
         "https://openaccess.thecvf.com/content_CVPR_2020/papers/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.pdf#page=5",
-        "https://openaccess.thecvf.com/content_CVPR_2020/papers/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.pdf#page=6"
+        "https://openaccess.thecvf.com/content_CVPR_2020/papers/Hampali_HOnnotate_A_Method_for_3D_Annotation_of_Hand_and_Object_CVPR_2020_paper.pdf#page=6",
+        {
+          "label": "HO-3D · 原始数据与标注",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "已核对主源摘要；未据此声称完成全文精读。局限未获原文支持时留空。",
@@ -11265,7 +11385,11 @@
         "https://arxiv.org/abs/2008.09309",
         "https://arxiv.org/html/2008.09309v1#S3",
         "https://arxiv.org/html/2008.09309v1#S4",
-        "https://arxiv.org/html/2008.09309v1#S4.F3"
+        "https://arxiv.org/html/2008.09309v1#S4.F3",
+        {
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=interhand26m",
+          "label": "InterHand2.6M · 数据集与评测协议"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "已核对主源摘要；未据此声称完成全文精读。局限未获原文支持时留空。",
@@ -11458,7 +11582,11 @@
       "sources": [
         "https://openaccess.thecvf.com/content_cvpr_2018/html/Garcia-Hernando_First-Person_Hand_Action_CVPR_2018_paper.html",
         "https://openaccess.thecvf.com/content_cvpr_2018/papers/Garcia-Hernando_First-Person_Hand_Action_CVPR_2018_paper.pdf",
-        "https://openaccess.thecvf.com/content_cvpr_2018/papers/Garcia-Hernando_First-Person_Hand_Action_CVPR_2018_paper.pdf#page=3"
+        "https://openaccess.thecvf.com/content_cvpr_2018/papers/Garcia-Hernando_First-Person_Hand_Action_CVPR_2018_paper.pdf#page=3",
+        {
+          "label": "FPHA · 原始数据与采集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=fpha"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "limitations_kind": "editorial_scope",
@@ -15617,7 +15745,11 @@
       "sources": [
         "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/768_ECCV_2020_paper.php",
         "https://arxiv.org/html/2007.11858v1",
-        "https://arxiv.org/html/2007.11858v1#S4.F6"
+        "https://arxiv.org/html/2007.11858v1#S4.F6",
+        {
+          "label": "COCO-WholeBody · 原始 133 点体系",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-wholebody"
+        }
       ],
       "evidence_scope": "已核对摘要及 2007.11858v1 的方法相关正文（S3, S4）、图号与流程；未完成全文逐节精读或独立复现。",
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -22232,7 +22364,11 @@
         "https://arxiv.org/html/2204.03688v1#S4.SS3",
         "https://arxiv.org/html/2204.03688v1#S4.F6",
         "https://arxiv.org/html/2204.03688v1#S3.F2",
-        "https://github.com/PinataFarms/DAD-3DHeads"
+        "https://github.com/PinataFarms/DAD-3DHeads",
+        {
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dad-3dheads",
+          "label": "DAD-3DHeads · 数据集与标注"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对正式记录和作者预印本 arXiv:2204.03688v1 的 S3.SS1、S3.SS2、S4.SS1、S4.SS2、S4.SS3 章节。",
@@ -27363,7 +27499,11 @@
         "https://arxiv.org/html/2204.13662v3#S5.F4",
         "https://arxiv.org/html/2204.13662v3#S3.F3",
         "https://arxiv.org/html/2204.13662v3#S5.F6",
-        "https://github.com/zc-alexfan/arctic"
+        "https://github.com/zc-alexfan/arctic",
+        {
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic",
+          "label": "ARCTIC · 数据集与标注协议"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "problem": "缺少手与关节物体同步运动和动态接触三维真值。",
@@ -29086,7 +29226,11 @@
         "https://arxiv.org/html/2203.15709v1#S3.F2",
         "https://arxiv.org/html/2203.15709v1#S3.F3",
         "https://arxiv.org/html/2203.15709v1#S3.F4",
-        "https://github.com/oakink/OakInk"
+        "https://github.com/oakink/OakInk",
+        {
+          "label": "OakInk · 原始数据与采集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "problem": "物体功能知识与实际手部操作数据缺乏共同组织。",
@@ -33496,7 +33640,11 @@
         "https://arxiv.org/html/2303.16160v1#S5.SS1",
         "https://arxiv.org/html/2303.16160v1#S3.F3",
         "https://github.com/IDEA-Research/OSX",
-        "https://arxiv.org/html/2303.16160v1#S3.F3"
+        "https://arxiv.org/html/2303.16160v1#S3.F3",
+        {
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ubody",
+          "label": "UBody · 上半身数据与标注"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对官方论文记录与摘要；本轮定向阅读 arXiv:2303.16160v1 的 S3, S5.SS1 节点，核对模块顺序、训练/推理与图示；不是全文实验逐节复核，未复现。 原图另核对 arXiv:2303.16160v1 的 Figure 3 及该版本许可。",
@@ -38669,7 +38817,11 @@
         "https://arxiv.org/html/2409.02224v1#S5.SS1",
         "https://arxiv.org/html/2409.02224v1#S5.SS2",
         "https://arxiv.org/html/2409.02224v1#S4.F6",
-        "https://github.com/eth-siplab/EgoPressure"
+        "https://github.com/eth-siplab/EgoPressure",
+        {
+          "label": "EgoPressure · 压力与手部网格",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=egopressure"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对官方发表记录与摘要，并定向阅读作者预印本 arXiv:2409.02224v1 的 S3.SS1, S3.SS3, S4.SS1, S4.SS2, S5.SS1, S5.SS2 章节，核对方法、图示、训练和推理。",
@@ -40024,7 +40176,11 @@
         "https://link.springer.com/content/pdf/10.1007/s11263-012-0549-0.pdf#page=8",
         "https://link.springer.com/content/pdf/10.1007/s11263-012-0549-0.pdf#page=12",
         "https://link.springer.com/content/pdf/10.1007/s11263-012-0549-0.pdf#page=13",
-        "https://files.is.tue.mpg.de/jgall/projects/RFhead/RFhead.html"
+        "https://files.is.tue.mpg.de/jgall/projects/RFhead/RFhead.html",
+        {
+          "label": "BIWI Kinect Head Pose · 数据与序列",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=biwi-kinect-head-pose"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对正式记录和Springer Nature Version of Record, IJCV 2013 的 PDF 第 4、5、6、7、8、12、13 页。",
@@ -40898,7 +41054,11 @@
         "https://vision.imar.ro/human3.6m/pami-h36m.pdf#page=7",
         "https://vision.imar.ro/human3.6m/pami-h36m.pdf#page=8",
         "https://vision.imar.ro/human3.6m/pami-h36m.pdf#page=9",
-        "https://vision.imar.ro/human3.6m/description.php#tabHeader_5"
+        "https://vision.imar.ro/human3.6m/description.php#tabHeader_5",
+        {
+          "label": "Human3.6M · 数据集与评测协议",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对Human3.6M authors official site manuscript 的 PDF 第 3、4、6、7、8、9 页。",
@@ -43000,6 +43160,10 @@
         {
           "label": "Harmony4D · 留出评测与训练覆盖对照",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=harmony4d"
+        },
+        {
+          "label": "SAM 3D Body Annotations · 衍生标注发布（不含原图）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=sam-3d-body-annotations"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -43953,6 +44117,10 @@
         {
           "label": "附录表 A10 · 共同检测帧",
           "url": "https://arxiv.org/html/2611.18894v1#A5.T10"
+        },
+        {
+          "label": "CISyn · 近距离人体交互训练集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=cisyn"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -44060,7 +44228,11 @@
         "https://arxiv.org/html/2507.17406v1#S4",
         "https://arxiv.org/html/2507.17406v1#S5.T2",
         "https://arxiv.org/html/2507.17406v1#S5.T3",
-        "https://github.com/aidilayce/PhysDynPose#readme"
+        "https://github.com/aidilayce/PhysDynPose#readme",
+        {
+          "label": "MoviCam · 动态相机采集与评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=movicam"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "核对 CVF 与 RHOBIN 官方记录、arXiv v1 第 3–6 节、图 2 和表 2–3、作者项目与代码说明；未运行实现或下载数据。",

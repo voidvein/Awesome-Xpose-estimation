@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-15。共 467 篇，已展开 467 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-16。共 468 篇，已展开 468 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,7 @@
 
 ## 已展开并提供原文链接
 
+- [Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=q-hop)
 - [FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=form-hoi)
 - [MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mirohand)
 - [KeepSign: Keeping Manual and Non-Manual Cues in 3D Sign Language Motion Through Occlusion and Blur](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=keepsign)

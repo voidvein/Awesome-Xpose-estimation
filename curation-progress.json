@@ -1,13 +1,24 @@
 {
-  "updated_at": "2026-12-15",
-  "total": 467,
+  "updated_at": "2026-12-16",
+  "total": 468,
   "counts": {
     "complete": 67,
-    "figure_pending": 400,
+    "figure_pending": 401,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "q-hop",
+      "category": "Hand",
+      "title": "Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.21414v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-16",
+      "figure_note": "仅链接作者原图，本站未转载。"
+    },
     {
       "id": "form-hoi",
       "category": "Human",
