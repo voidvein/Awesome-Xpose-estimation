@@ -1,5 +1,308 @@
 [
   {
+    "id": "egohoir",
+    "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+    "authors": [
+      "Junzhe Wu",
+      "Mingrui Yu",
+      "Tiao Tan",
+      "Zheng Li",
+      "Jiaqi Sun",
+      "Bokui Chen",
+      "Xingxing Zuo",
+      "Hanqing Cui",
+      "Yufei Jia"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.20864v1",
+    "summary": "从 HOT3D、HOI4D、H2O 和 FPHA 筛出 522 个第一视角片段，评估系统能否从 RGB 视频和目标名恢复手、刚体及其交互。",
+    "tags": [
+      "EgoHOIR",
+      "手物交互",
+      "第一视角",
+      "评测协议"
+    ],
+    "verified_at": "2026-12-17",
+    "sources": [
+      "https://arxiv.org/html/2612.20864v1"
+    ],
+    "analysis": {
+      "problem": "只在输出成功的片段上报误差，容易掩盖定位、重建或配准失败。",
+      "method": "统一已有数据的坐标与评测格式。先核查物体几何有效性，再分别报告手、物体、交互和有效输出覆盖率。",
+      "inputs_outputs": "正式设置输入 RGB 视频与一个刚体目标的名称；输出公制逐帧相机坐标下的手关节、物体位姿和网格。真值物体网格只供评估器使用；目标掩码是另设的诊断条件。",
+      "contribution": "端到端评测 522 段，CHORD 通过物体几何检查 275 段（52.7%），DAI 通过 127 段（24.3%）；全片段分数分别为 0.270 和 0.157。通过条件下质量分数却是 0.512 和 0.645；在两者都有可用交互输出的 103 段上，平均交互向量误差 244→158 mm，不能由通过率代替。",
+      "limitations": "复用四套公开数据的片段，不是新采集；评估限单刚体目标。通过物体几何检查不等于交互有效或可直接用于仿真。作者尚未提供可核验的评分器或完整片段清单；不与 Q-HOP 的 HOT3D 帧级接触指标直接比较。",
+      "sources": [
+        "https://arxiv.org/html/2612.20864v1#S3.SS2",
+        "https://arxiv.org/html/2612.20864v1#S4.SS3",
+        "https://arxiv.org/html/2612.20864v1",
+        {
+          "label": "HOT3D · EgoHOIR 评测来源",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "HOI4D · EgoHOIR 评测来源",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hoi4d"
+        },
+        {
+          "label": "H2O · EgoHOIR 评测来源",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "First-Person Hand Action Benchmark (FPHA) · EgoHOIR 评测来源",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=fpha"
+        },
+        {
+          "label": "Q-HOP · 查询条件下的单帧多物体姿态（不同协议）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=q-hop"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对 v1 §3、表 2–3、表 S15 及发布声明；未运行方法。",
+      "verified_at": "2026-12-17"
+    },
+    "pipeline": {
+      "kind": "benchmark",
+      "overview": "从 HOT3D、HOI4D、H2O 和 FPHA 筛出 522 个第一视角片段，评估系统能否从 RGB 视频和目标名恢复手、刚体及其交互。",
+      "steps": [
+        {
+          "title": "片段与目标",
+          "description": "从四个来源筛选片段，固定 RGB 与目标名作为输入。"
+        },
+        {
+          "title": "生成预测",
+          "description": "系统输出逐帧手关节和物体姿态，并重建目标表面。"
+        },
+        {
+          "title": "几何有效性",
+          "description": "用真值表面配准和几何一致性检查拒绝无效物体输出。"
+        },
+        {
+          "title": "覆盖率与误差",
+          "description": "将失败计入全量，另统计共同有效输出的交互和几何误差。"
+        }
+      ],
+      "training": "此条为评测协议，不提供新的训练方法。",
+      "inference": "主要协议不给相机内参或参考物体网格；目标掩码仅用于诊断。",
+      "figure_reading": "图 2 区分模型输入与评估器的真值几何：物体通过一致性检查后，才进一步比较手与物体表面的相对位置。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文 Figure 2：评估流程",
+          "url": "https://arxiv.org/html/2612.20864v1#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-17"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.20864v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 区分模型输入与评估器的真值几何：物体通过一致性检查后，才进一步比较手与物体表面的相对位置。",
+      "note": "仅链接原图，未转载。"
+    }
+  },
+  {
+    "id": "egowrist",
+    "title": "EgoWrist: Reconstructing World-Space Hand Interaction from Head and Wrist Videos",
+    "authors": [
+      "Naru Suzuki",
+      "Takehiko Ohkawa",
+      "Satoshi Ikehata",
+      "Yoichi Sato",
+      "Shuhei Kurita"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.22525v1",
+    "project": "https://narusuzuki.github.io/projects/egowrist/",
+    "summary": "融合头戴与双腕 RGB 视角，恢复世界坐标中的三维手部运动与接触。",
+    "tags": [
+      "egowrist",
+      "第一视角",
+      "手部姿态"
+    ],
+    "verified_at": "2026-12-17",
+    "sources": [
+      "https://arxiv.org/html/2612.22525v1"
+    ],
+    "analysis": {
+      "problem": "头戴视角容易遮挡手指和接触区；局部手形正确也不代表世界坐标中的手摆放准确。",
+      "method": "WiLoR 编码各视角，MVHT 交替做视角内帧注意力与跨视角全局注意力。几何优化融合二维观测和相机轨迹，并约束腕相机附着。",
+      "inputs_outputs": "输入同步头戴与腕戴 RGB 视频，输出世界坐标双手轨迹和接触预测；不估计物体位姿。",
+      "contribution": "表 6：优化前增加腕视角使 PA-MPJPE 6.98→5.95 mm，但 W-MPJPE 136.43→136.87 mm；几何优化后为 107.51 mm，再加腕相机附着约束后为 84.10 mm。附录 C 在 46,681 个共同原生手时刻固定相机、二维目标和优化，MVHT 相比 WiLoR 关节均值使 PA-MPJPE 减少 0.60 mm，W-MPJPE 增加 1.11 mm。",
+      "limitations": "主表会补插缺失预测；原生覆盖率需另报。头戴输入对照的共享相机轨迹仍用三台相机。接触是基于手与物体几何距离的参考，不是力传感器真值。EgoWristReal 与 EgoWristSynth 暂无核验过的下载、权重或数据条款。",
+      "sources": [
+        "https://arxiv.org/html/2612.22525v1#S5.SS6",
+        "https://arxiv.org/html/2612.22525v1#A3",
+        "https://arxiv.org/html/2612.22525v1#S4.SS1",
+        {
+          "label": "ARCTIC · 合成训练来源与多视角评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "HO-3D · 多视角评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        },
+        {
+          "label": "OakInk · 多视角评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink"
+        },
+        {
+          "label": "MiroHand · 另一种传感器设计（非同协议排名）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mirohand"
+        },
+        {
+          "label": "作者原版 Figure 3 图像",
+          "url": "https://arxiv.org/html/2612.22525v1/arch.png"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对 v1 原文及评测口径；未运行方法。",
+      "verified_at": "2026-12-17"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "融合头戴与双腕 RGB 视角，恢复世界坐标中的三维手部运动与接触。",
+      "steps": [
+        {
+          "title": "编码各相机图像",
+          "description": "复用 WiLoR 编码器得到姿态、形状、相机及图像块特征。"
+        },
+        {
+          "title": "聚合视角内时间信息",
+          "description": "帧注意力融合单一相机中的时序观测。"
+        },
+        {
+          "title": "聚合多相机输入",
+          "description": "全局注意力融合头戴和两只腕戴相机的信息。"
+        },
+        {
+          "title": "细化世界坐标轨迹",
+          "description": "用二维观测做几何优化，并加入腕相机附着约束。"
+        }
+      ],
+      "training": "使用真实及来自 ARCTIC 的合成视角训练；不要将导出样本数当作独立采集。",
+      "inference": "输入同步头戴与腕戴 RGB 视频，输出世界坐标双手轨迹和接触预测；不估计物体位姿。",
+      "figure_reading": "原文 Figure 3：MVHT 交替聚合同视角时序信息和跨视角观测；世界坐标几何优化另见 §4.2。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文 §4.1：Figure 3",
+          "url": "https://arxiv.org/html/2612.22525v1#S2.F3"
+        }
+      ],
+      "reviewed_at": "2026-12-17"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.22525v1#S2.F3",
+      "figure_number": "Figure 3",
+      "caption": "原文 Figure 3：MVHT 交替聚合同视角时序信息和跨视角观测；世界坐标几何优化另见 §4.2。",
+      "note": "仅链接作者原图；未转载。"
+    }
+  },
+  {
+    "id": "anneal",
+    "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+    "authors": [
+      "Pingxin Ku",
+      "Runze Lv",
+      "Siyuan Chen",
+      "Jiahong Zhang",
+      "Irvine Lu",
+      "Xinlei Yi"
+    ],
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.24835v1",
+    "project": "https://anneal.dex-gem.com/",
+    "summary": "在冻结的视频世界模型上加任务适配器，从第一视角 RGB 估计双手三维关节、公制相机轨迹并生成动作文字。",
+    "tags": [
+      "anneal",
+      "第一视角",
+      "手部姿态"
+    ],
+    "verified_at": "2026-12-17",
+    "sources": [
+      "https://arxiv.org/html/2612.24835v1"
+    ],
+    "analysis": {
+      "problem": "漏检会让仅统计有效输出的手姿评估高估系统可靠性。",
+      "method": "使用冻结的 15.2B Cosmos 3 骨干，以任务适配器预测双手、相机轨迹和逐手动作文字。",
+      "inputs_outputs": "输入第一视角视频，输出双手三维关节、相机轨迹和动作描述；不估计物体姿态。",
+      "contribution": "HOT3D 表 1：Anneal、WiLoR、HaWoR 的惩罚 MPJPE 分别是 15.22、34.61、29.26 mm；只计各方法自己的有效输出时为 15.00、18.76、15.20 mm。Anneal 抖动 16.40，高于 HaWoR 的 13.37。",
+      "limitations": "有效输出各自取样，不是共同覆盖比较；失检用相机原点的规范手姿置换。16 秒窗口离线双向处理，不能把吞吐当在线延迟。AnnealBench 评动作描述，不作为新增姿态数据集；未核验代码、权重或数据下载。",
+      "sources": [
+        "https://arxiv.org/html/2612.24835v1#S4.SS2",
+        {
+          "label": "ARCTIC · 三维手姿评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "HOT3D · 三维手姿与覆盖率评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对 v1 原文及评测口径；未运行方法。",
+      "verified_at": "2026-12-17"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.24835v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示冻结的 Cosmos 3 骨干，以及分开处理三维几何和动作语言的两条分支。",
+      "note": "仅链接作者原图，未转载。"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "在冻结的视频世界模型上加任务适配器，从第一视角 RGB 估计双手三维关节、公制相机轨迹并生成动作文字。",
+      "steps": [
+        {
+          "title": "视频编码",
+          "description": "在共享视频骨干上编码单目或双目片段。"
+        },
+        {
+          "title": "三维任务分支",
+          "description": "恢复双手关节和公制相机轨迹。"
+        },
+        {
+          "title": "动作语言分支",
+          "description": "按手生成结构化动作描述。"
+        },
+        {
+          "title": "统一片段输出",
+          "description": "将几何和动作描述放到同一时轴，评估覆盖率与误差。"
+        }
+      ],
+      "training": "冻结 15.2B Cosmos 3 骨干，训练任务适配器。",
+      "inference": "离线双向处理视频，不等同在线逐帧推理。",
+      "figure_reading": "图 2 展示冻结的 Cosmos 3 骨干，以及分开处理三维几何和动作语言的两条分支。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文 Figure 2：Anneal 结构",
+          "url": "https://arxiv.org/html/2612.24835v1#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-17"
+    }
+  },
+  {
     "id": "q-hop",
     "title": "Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes",
     "authors": [
@@ -16,7 +319,6 @@
     "status": "Preprint",
     "url": "https://arxiv.org/abs/2612.21414v1",
     "project": "https://sid2697.github.io/q-hop/",
-    "code": "https://github.com/Sid2697/Q-HOP",
     "summary": "用目标查询选中第一视角图像里的物体，同时估计双手和该物体的三维姿态，涵盖被握持和未被握持的目标。",
     "tags": [
       "Q-HOP",
@@ -26,18 +328,21 @@
     ],
     "verified_at": "2026-12-16",
     "sources": [
-      "https://arxiv.org/html/2612.21414v1"
+      "https://arxiv.org/html/2612.21414v1",
+      {
+        "label": "作者仓库（实现与权重待发布）",
+        "url": "https://github.com/Sid2697/Q-HOP#code"
+      }
     ],
     "analysis": {
       "problem": "多物体第一视角中，已有手物方法通常只恢复手持的单一物体，难以估计附近未接触物体相对于双手的位置。",
       "method": "Transformer 编码器与解码器通过交叉注意力交换图像、手与查询信息；训练损失对握持物鼓励接触，对未握持物惩罚错误接触。",
       "inputs_outputs": "输入单张第一视角图像及目标物体查询（主对照使用物体框），输出双手 3D 姿态与所查询物体的 6D 姿态。",
       "contribution": "HOT3D 表 1：相比 YOLO-6D-Pose + HOPformer，接触误差 20.4→9.9 mm。OakInk2 表 2 中相同组合为 23.9→7.7 mm。HOT3D 手部 MPJPE 为 10.3 mm，单独的 WiLoR 为 10.1 mm。",
-      "limitations": "不是无需提示的多物体发现。HOT3D 表 3 换用检测框作为物体查询并换用检测手框时，接触误差从 9.9 升到 23.6 mm，MPJPE 从 10.3 升到 12.7 mm。接触改善不等于手部关节误差领先。",
+      "limitations": "不是无需提示的多物体发现。HOT3D 表 3 固定真值手框，仅把物体查询从真值框换成检测框时，接触偏差 9.9→22.9 mm，手部 MPJPE 仍为 10.3 mm；再换用检测手框后为 23.6 和 12.7 mm。论文未给出真值物体框加检测手框的组合，不能作完整的因素归因。作者仓库当前仅有说明，仍标注代码和权重待发布。",
       "sources": [
         "https://arxiv.org/html/2612.21414v1",
         "https://sid2697.github.io/q-hop/",
-        "https://github.com/Sid2697/Q-HOP",
         {
           "label": "HOT3D · 论文评测数据与访问",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
@@ -45,6 +350,18 @@
         {
           "label": "OakInk2 · 论文评测数据与访问",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        },
+        {
+          "label": "HOT3D 表 3 · 物体查询与手框",
+          "url": "https://arxiv.org/html/2612.21414v1#S4.T3"
+        },
+        {
+          "label": "EgoHOIR · 单刚体视频恢复评测（不同协议）",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egohoir"
+        },
+        {
+          "label": "作者仓库（实现与权重待发布）",
+          "url": "https://github.com/Sid2697/Q-HOP#code"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",

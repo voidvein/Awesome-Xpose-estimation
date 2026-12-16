@@ -1,13 +1,46 @@
 {
-  "updated_at": "2026-12-16",
-  "total": 468,
+  "updated_at": "2026-12-17",
+  "total": 471,
   "counts": {
     "complete": 67,
-    "figure_pending": 401,
+    "figure_pending": 404,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "egohoir",
+      "category": "Hand",
+      "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.20864v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-17",
+      "figure_note": "仅链接原图，未转载。"
+    },
+    {
+      "id": "egowrist",
+      "category": "Hand",
+      "title": "EgoWrist: Reconstructing World-Space Hand Interaction from Head and Wrist Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.22525v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-17",
+      "figure_note": "仅链接作者原图；未转载。"
+    },
+    {
+      "id": "anneal",
+      "category": "Hand",
+      "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.24835v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-17",
+      "figure_note": "仅链接作者原图，未转载。"
+    },
     {
       "id": "q-hop",
       "category": "Hand",
