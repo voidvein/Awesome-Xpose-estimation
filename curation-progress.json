@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-17",
-  "total": 471,
+  "updated_at": "2026-12-18",
+  "total": 473,
   "counts": {
     "complete": 67,
-    "figure_pending": 404,
+    "figure_pending": 406,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "comet",
+      "category": "Human",
+      "title": "Comet: Growing Full-Body Motion from Egocentric Observations",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.25656v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": null,
+      "figure_note": ""
+    },
+    {
+      "id": "eventegohands-plus-plus",
+      "category": "Hand",
+      "title": "EventEgoHands++: Event-based Egocentric 3D Hand Mesh Reconstruction with Real Dataset",
+      "status": "figure_pending",
+      "paper_url": "https://ieeexplore.ieee.org/document/11698682/",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-17",
+      "figure_note": "链接作者原图，未转载。"
+    },
     {
       "id": "egohoir",
       "category": "Hand",

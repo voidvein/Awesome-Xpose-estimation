@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-18（UTC+8）
+
+- 新增 2 篇，共 473 篇；补全 4 组论文与数据集双向链接。
+- [code](https://github.com/ryhara/EventEgoHandsV2) **[EventEgoHands++: Event-based Egocentric 3D Hand Mesh Reconstruction with Real Dataset](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=eventegohands-plus-plus)**
+- **[Comet: Growing Full-Body Motion from Egocentric Observations](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=comet)**
+
 ## 最近更新 · 2026-12-17（UTC+8）
 
 - 新增 3 篇，共 471 篇；补全 9 组双向链接和 Q-HOP 评测说明。

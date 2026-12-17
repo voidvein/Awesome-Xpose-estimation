@@ -1,5 +1,226 @@
 [
   {
+    "id": "comet",
+    "title": "Comet: Growing Full-Body Motion from Egocentric Observations",
+    "authors": [
+      "Chaitanya Patel",
+      "Mathis Petrovich",
+      "Davis Rempe",
+      "Yufei Ye",
+      "Kevin Xie",
+      "Ehsan Adeli",
+      "Umar Iqbal",
+      "Jiefeng Li"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.25656v1",
+    "project": "https://research.nvidia.com/labs/dair/comet/",
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "summary": "用带噪声条件的运动扩散，从头戴相机轨迹、间歇腕部姿态与可见人体关键点补全三维全身运动。",
+    "tags": [
+      "自我中心",
+      "扩散模型",
+      "动作补全",
+      "全身重建"
+    ],
+    "verified_at": "2026-12-17",
+    "analysis": {
+      "problem": "第一视角下身体常被遮挡，腕部检测抖动也会传入重建。",
+      "method": "将相机作为骨架根节点，用射线与深度分开表示关节，将观察掩码和逐特征噪声强度送入去噪器。",
+      "inputs_outputs": "已知内参与相机轨迹；可选间歇的三维腕姿与二维身体关节。恢复世界坐标下全身运动；不是仅凭 RGB 直接回归。",
+      "contribution": "表 2 的同输入比较中，Comet-B（SMPL）对 OmniEgoCap 的无对齐 MPJPE：Ego-Exo4D 为 132.9 对 156.8 mm，OmniEgoDB 为 106.0 对 124.6 mm。对 Comet 加入二维关键点后分别为 122.9 和 103.4 mm；Ego-Exo4D 的腕部误差却由 141.1 至 141.5 mm。",
+      "limitations": "两个基线不接收二维关节，不能把新增模态后的数字当作同输入模型对比。论文使用 100 次 DDIM 去噪，长片段需拼接；作者项目页仍标记代码即将发布，未复现。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "sources": [
+        {
+          "label": "表 2 · 真实检测观察",
+          "url": "https://arxiv.org/html/2612.25656v1#S3.T2"
+        },
+        {
+          "label": "作者项目 · 代码待发布",
+          "url": "https://research.nvidia.com/labs/dair/comet/"
+        },
+        {
+          "label": "Ego-Exo4D · 评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ego-exo4d"
+        }
+      ]
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.25656v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "稀疏观测如何写入运动扩散",
+      "attribution": "Chaitanya Patel 等",
+      "version": "arXiv:2612.25656v1"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从相机根节点出发，用局部观测约束全身运动去噪。",
+      "steps": [
+        {
+          "title": "整理稀疏输入",
+          "description": "采集已知相机轨迹，以及可用的三维腕姿和二维身体关节。"
+        },
+        {
+          "title": "拆分方向与深度",
+          "description": "二维关节只约束相机射线；三维腕部观察同时给出深度。"
+        },
+        {
+          "title": "构建观测掩码",
+          "description": "区分可靠与带噪特征，为观测设定对应噪声水平。"
+        },
+        {
+          "title": "去噪补全",
+          "description": "由运动先验补齐未观察特征，输出根轨迹、关节旋转及人体形状。"
+        }
+      ],
+      "training": "SMPL 模型用 AMASS 训练，SOMA 版本用重定向数据；训练模拟不同的观测掩码与误差。",
+      "inference": "先标定检测误差对应的噪声水平，再执行 100 次 DDIM 去噪。",
+      "figure_reading": "原图的虚线表示二维关节射线，着色特征来自观测，灰色项由模型补全。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文 Figure 2",
+          "url": "https://arxiv.org/html/2612.25656v1#S2.F2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "eventegohands-plus-plus",
+    "title": "EventEgoHands++: Event-based Egocentric 3D Hand Mesh Reconstruction with Real Dataset",
+    "year": 2026,
+    "venue": "IEEE Access",
+    "url": "https://ieeexplore.ieee.org/document/11698682/",
+    "authors": [
+      "Ryosei Hara",
+      "Wataru Ikeda",
+      "Masashi Hatano",
+      "Mariko Isogawa"
+    ],
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "status": "Published",
+    "doi": "10.1109/ACCESS.2026.3735008",
+    "volume": "14",
+    "pages": "148943–148960",
+    "code": "https://github.com/ryhara/EventEgoHandsV2",
+    "project": "https://ryhara.github.io/EventEgoHandsV2/",
+    "verified_at": "2026-12-17",
+    "summary": "从头戴式事件相机输入恢复单手或双手三维关节和 MANO 网格；检测结果决定是否使用跨手注意力。",
+    "tags": [
+      "EventEgoHands++",
+      "事件相机",
+      "双手",
+      "低照度",
+      "EEH-R",
+      "N-HOT3D"
+    ],
+    "sources": [
+      "https://arxiv.org/html/2609.17189v1",
+      "https://github.com/ryhara/EventEgoHandsV2/blob/0e857d85927fc7f7c53bacda1ab52b44332bb20e/docs/README_EEHR.md#dataset-structure"
+    ],
+    "code_provenance": {
+      "url": "https://github.com/ryhara/EventEgoHandsV2",
+      "verified_at": "2026-12-17",
+      "basis": "含训练、评估及可视化脚本；未找到匹配的分割和重建权重，未运行。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2609.17189v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "原文 Figure 2：手部提取与自适应注意力",
+      "note": "链接作者原图，未转载。",
+      "version": "arXiv:2609.17189v1",
+      "attribution": "Ryosei Hara、Wataru Ikeda、Masashi Hatano、Mariko Isogawa"
+    },
+    "analysis": {
+      "problem": "头戴设备运动产生大量背景事件；前作二值分割不能按左右手决定是否输出。",
+      "method": "在双通道 LNES 上区分左右手掩码；每手自注意力，两手均检出时加入跨手注意力，再用 MANO 解码。",
+      "inputs_outputs": "输入为事件表示，灰度图不参与推理；输出左右手三维关节和手网格，不估计物体姿态。",
+      "contribution": "EEH-R 表 IV：明亮→暗光，按各自腕关节对齐的 R-AUC 为 0.693→0.689，共享右腕参考的 RR-AUC 为 0.606→0.476，按各自手腕对齐的 MPJPE 为 32.68→35.57 mm。两个照度子集不是同一段动作的成对干预。仿真 N-HOT3D 表 III 中，前作→增强法 MPJPE 为 64.83→43.01 mm，与实拍 EEH-R 不混比。",
+      "limitations": "姿态指标只统计检出的手，不代表参考手覆盖率。作者说明论文训练用 v1 EEH-R YOLO 与 v1 30 Hz MANO 标注；修订标注应另列。公开配置默认 30 Hz MANO、约 33.3 ms LNES，120 Hz 参考标注不能当成模型输出或端到端时延。没有复现。",
+      "sources": [
+        {
+          "label": "合成数据表 III",
+          "url": "https://arxiv.org/html/2609.17189v1#S5.T3"
+        },
+        {
+          "label": "实拍数据表 IV",
+          "url": "https://arxiv.org/html/2609.17189v1#S6.T4"
+        },
+        {
+          "label": "关节评测实现",
+          "url": "https://github.com/ryhara/EventEgoHandsV2/blob/0e857d85927fc7f7c53bacda1ab52b44332bb20e/src/utils/joint_evaluation.py#L198-L253"
+        },
+        {
+          "label": "EEH-R 标注版本",
+          "url": "https://github.com/ryhara/EventEgoHandsV2/blob/0e857d85927fc7f7c53bacda1ab52b44332bb20e/docs/README_EEHR.md#dataset-structure"
+        },
+        {
+          "label": "EEH-R 默认配置",
+          "url": "https://github.com/ryhara/EventEgoHandsV2/blob/0e857d85927fc7f7c53bacda1ab52b44332bb20e/src/v2/config/config_eehr.yaml"
+        },
+        {
+          "label": "EEH-R · 实拍训练与评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=eeh-r"
+        },
+        {
+          "label": "N-HOT3D · 合成训练与评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=n-hot3d"
+        },
+        {
+          "label": "HOT3D · 合成事件的上游",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "先区分左右手，再重建手网格。",
+      "steps": [
+        {
+          "title": "编码事件",
+          "description": "双通道 LNES 保留局部时间和事件极性。"
+        },
+        {
+          "title": "分割手实例",
+          "description": "YOLO26 选择左右手掩码并抑制背景。"
+        },
+        {
+          "title": "提取手部特征",
+          "description": "将按左右手掩码筛过的事件图交给视觉编码器，分别提取手部特征。"
+        },
+        {
+          "title": "按检出状态融合并解码",
+          "description": "单手使用自注意力，双手检出时加入跨手注意力；MANO 解码器输出关节和网格。"
+        }
+      ],
+      "training": "先训练分割，再训练手部重建；真实与合成数据各自独立划分。",
+      "inference": "使用事件数据；不同数据集的置信阈值需单列。",
+      "figure_reading": "对照 Figure 2，左侧是手部提取，右侧按检出状态选择注意力。",
+      "sources": [
+        {
+          "label": "原文 Figure 2",
+          "url": "https://arxiv.org/html/2609.17189v1#S2.F2"
+        },
+        {
+          "label": "原文方法",
+          "url": "https://arxiv.org/html/2609.17189v1#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-17",
+      "figure_status": "original_link_only"
+    }
+  },
+  {
     "id": "egohoir",
     "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
     "authors": [
