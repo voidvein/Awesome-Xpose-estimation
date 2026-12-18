@@ -4,6 +4,13 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-19（UTC+8）
+
+- 新增 3 篇，共 476 篇；补充 KptLLM 的对照协议。
+- **[Spatially Generalizable 3D Human Pose Estimation Using Distributed Streamlined mmWave Radars](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=mmgeofuse)**
+- [code](https://github.com/uzh-rpg/EHR) **[High-Speed Human Reconstruction with Events and Frames](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ehr)**
+- [code](https://github.com/IDEA-Research/X-Pose) **[X-Pose: Detecting Any Keypoints](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose)**
+
 ## 最近更新 · 2026-12-18（UTC+8）
 
 - 新增 2 篇，共 473 篇；补全 4 组论文与数据集双向链接。

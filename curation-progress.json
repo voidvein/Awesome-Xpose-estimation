@@ -1,13 +1,46 @@
 {
-  "updated_at": "2026-12-18",
-  "total": 473,
+  "updated_at": "2026-12-19",
+  "total": 476,
   "counts": {
     "complete": 67,
-    "figure_pending": 406,
+    "figure_pending": 409,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "mmgeofuse",
+      "category": "Human",
+      "title": "Spatially Generalizable 3D Human Pose Estimation Using Distributed Streamlined mmWave Radars",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.28641v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-19",
+      "figure_note": "仅链接原图，未转载。"
+    },
+    {
+      "id": "ehr",
+      "category": "Head",
+      "title": "High-Speed Human Reconstruction with Events and Frames",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.20969v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-19",
+      "figure_note": "仅链接原图，未转载。"
+    },
+    {
+      "id": "idea-x-pose",
+      "category": "Human",
+      "title": "X-Pose: Detecting Any Keypoints",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1007/978-3-031-72952-2_15",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-18",
+      "figure_note": "仅链接原图，未转载。"
+    },
     {
       "id": "comet",
       "category": "Human",

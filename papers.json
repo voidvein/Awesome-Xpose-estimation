@@ -1,5 +1,310 @@
 [
   {
+    "id": "mmgeofuse",
+    "title": "Spatially Generalizable 3D Human Pose Estimation Using Distributed Streamlined mmWave Radars",
+    "authors": [
+      "Qian Li",
+      "Lihao Wang",
+      "Bo Liang",
+      "Haobo Wang",
+      "Yixin Yang",
+      "Chenren Xu",
+      "Renjie Zhao"
+    ],
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.28641v1",
+    "summary": "利用多个低成本毫米波雷达估计世界坐标系下的三维人体骨架，测试未见位置、朝向和雷达布局。",
+    "tags": [
+      "毫米波雷达",
+      "多视角",
+      "跨布局",
+      "mmSpace"
+    ],
+    "verified_at": "2026-12-19",
+    "sources": [
+      "https://arxiv.org/abs/2612.28641v1"
+    ],
+    "analysis": {
+      "problem": "单雷达对未见位置的根节点定位误差大，直接合并多视角点云也会丢失视角信息。",
+      "method": "在雷达局部坐标估计骨盆与关节偏移，用已知外参对齐并融合，再用骨骼 token 和短时历史校正骨方向。",
+      "inputs_outputs": "输入同步 1T3R 点云和已知外参，输出世界系三维骨架；相机用于采集与参考标注，不是推理输入。",
+      "contribution": "表 3 的 22 关节绝对 MPJPE：六雷达分别为 81.74 mm（未见位置）和 110.71 mm（未见朝向），最佳单 3T4R 基线为 657.22 和 211.56 mm；六雷达同硬件仅拼点云的最佳基线为 353.21 和 188.61 mm。",
+      "limitations": "单雷达与六雷达比较同时改变覆盖和算法；方法贡献应另看同硬件对照。未见位置/朝向与未见布局是不同划分；已知外参仍是前提。未找到可核验的代码、数据下载与许可。",
+      "sources": [
+        {
+          "label": "原文 · 实验",
+          "url": "https://arxiv.org/html/2612.28641v1#S5.T3"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "定向核验 v1 原文与公开入口；未运行模型。",
+      "verified_at": "2026-12-19"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "在雷达局部坐标估计骨盆与关节偏移，用已知外参对齐并融合，再用骨骼 token 和短时历史校正骨方向。",
+      "steps": [
+        {
+          "title": "单雷达编码",
+          "description": "共享网络将各雷达点云编码为关节特征。"
+        },
+        {
+          "title": "估计局部骨架",
+          "description": "分别预测雷达坐标中的骨盆位置和其余关节相对偏移。"
+        },
+        {
+          "title": "对齐视角",
+          "description": "用已知外参变换，骨盆作稳健融合，关节偏移旋转后取均值。"
+        },
+        {
+          "title": "细化骨方向",
+          "description": "融合当前各视角及历史证据，仅更新骨方向，保留融合骨长与根位置。"
+        }
+      ],
+      "training": "分阶段训练前端、人体偏移与细化模块；训练使用随机偏航增强。",
+      "inference": "保留各雷达视角，使用当前帧和历史粗骨架；不要求 RGB 作为推理输入。",
+      "figure_status": "original_link_only",
+      "figure_reading": "图 3 分开展示局部预测、显式外参融合和骨方向细化。",
+      "sources": [
+        {
+          "label": "原文 · 方法",
+          "url": "https://arxiv.org/html/2612.28641v1#S4.F3"
+        }
+      ],
+      "reviewed_at": "2026-12-19"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.28641v1#S4.F3",
+      "figure_number": "Figure 3",
+      "caption": "图 3 分开展示局部预测、显式外参融合和骨方向细化。",
+      "note": "仅链接原图，未转载。",
+      "attribution": "Qian Li、Lihao Wang、Bo Liang、Haobo Wang、Yixin Yang、Chenren Xu、Renjie Zhao"
+    }
+  },
+  {
+    "id": "ehr",
+    "title": "High-Speed Human Reconstruction with Events and Frames",
+    "authors": [
+      "Samuel Francis Wallace",
+      "Roberto Pellerito",
+      "Davide Scaramuzza"
+    ],
+    "year": 2026,
+    "category": "Head",
+    "dimensions": [
+      "3D"
+    ],
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.20969v1",
+    "summary": "用事件流补充稀疏图像关键帧，恢复快速头部运动的三维网格；论文也评估了全身跟踪。",
+    "tags": [
+      "事件相机",
+      "FLAME",
+      "高时间分辨率",
+      "EventHead"
+    ],
+    "verified_at": "2026-12-19",
+    "sources": [
+      "https://arxiv.org/abs/2612.20969v1",
+      "https://github.com/uzh-rpg/EHR"
+    ],
+    "analysis": {
+      "problem": "快速转头、眨眼等非线性变化落在两个普通图像帧之间时，仅插值难以恢复。",
+      "method": "用 ETAP 在关键帧之间跟踪地标并拟合 B 样条，先固定两端 FLAME，再依据事件地标拟合中间帧。",
+      "inputs_outputs": "输入同步的事件流和强度关键帧，输出中间时间点的三维参数网格。",
+      "contribution": "EventHead 表 3，步长 8：隐藏帧地标误差为 8.29 px，对照帧合成后拟合 10.67 px、无事件 12.97 px；快速转头 R2 为 10.26、20.50、44.42 px。",
+      "limitations": "快速眨眼 R1 的像素误差与无事件相差仅 0.21 px。指标为二维地标误差，不是三维网格误差；全身 120 Hz 分数另含插值，不等于逐时刻事件拟合。公开头部实现需要外部权重/FLAME，未核验两套新数据的下载和许可。 面部正式评测的事件由 RGB 模拟；全身基准使用真实事件，不可混同。",
+      "sources": [
+        {
+          "label": "原文 · 实验",
+          "url": "https://arxiv.org/html/2612.20969v1#S4.T3"
+        },
+        {
+          "label": "作者实现",
+          "url": "https://github.com/uzh-rpg/EHR"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "定向核验 v1 原文与公开入口；未运行模型。",
+      "verified_at": "2026-12-19"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "用 ETAP 在关键帧之间跟踪地标并拟合 B 样条，先固定两端 FLAME，再依据事件地标拟合中间帧。",
+      "steps": [
+        {
+          "title": "确定关键帧",
+          "description": "在稀疏图像帧上初始化地标。"
+        },
+        {
+          "title": "跟踪中间动作",
+          "description": "双向运行 ETAP 并对事件地标轨迹做 B 样条拟合。"
+        },
+        {
+          "title": "拟合两端网格",
+          "description": "用图像与关键帧地标拟合 FLAME，固定区间两端。"
+        },
+        {
+          "title": "重建区间网格",
+          "description": "用连续地标约束估计中间头部姿态和表情；可选事件对比度细化。"
+        }
+      ],
+      "training": "依赖预训练跟踪、关键帧初始化与参数模型；该头部流程主要做逐序列优化。",
+      "inference": "作者公开头部处理与拟合脚本；表 10 的 3.9 秒样例在单 GPU 离线约 21 分钟。",
+      "figure_status": "original_link_only",
+      "figure_reading": "图 2 比较 ETAP 原始眼睑轨迹与 B 样条轨迹，不是完整流程图。",
+      "sources": [
+        {
+          "label": "原文 · 方法",
+          "url": "https://arxiv.org/html/2612.20969v1#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-19"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.20969v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 比较 ETAP 原始眼睑轨迹与 B 样条轨迹，不是完整流程图。",
+      "note": "仅链接原图，未转载。",
+      "attribution": "Samuel Francis Wallace、Roberto Pellerito、Davide Scaramuzza"
+    },
+    "code": "https://github.com/uzh-rpg/EHR",
+    "code_provenance": {
+      "url": "https://github.com/uzh-rpg/EHR",
+      "verified_at": "2026-12-19",
+      "basis": "作者仓库提供 FLAME 头部流程；外部权重与参数模型需另取，未运行。"
+    }
+  },
+  {
+    "id": "idea-x-pose",
+    "title": "X-Pose: Detecting Any Keypoints",
+    "authors": [
+      "Jie Yang",
+      "Ailing Zeng",
+      "Ruimao Zhang",
+      "Lei Zhang"
+    ],
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "venue": "ECCV",
+    "status": "Published",
+    "url": "https://doi.org/10.1007/978-3-031-72952-2_15",
+    "code": "https://github.com/IDEA-Research/X-Pose",
+    "summary": "用文本或视觉提示在整图内联合检测多个实例框与二维关键点，涵盖人体、人脸、手及非人体对象；不是本目录项目自身。",
+    "tags": [
+      "X-Pose",
+      "视觉提示",
+      "文本提示",
+      "多实例",
+      "开放类别"
+    ],
+    "verified_at": "2026-12-18",
+    "sources": [
+      "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06277.pdf",
+      "https://github.com/IDEA-Research/X-Pose"
+    ],
+    "analysis": {
+      "problem": "两阶段关键点模型依赖外部实例框，固定输出头也不容易适应新关键点布局。",
+      "method": "对齐图像与对象、关键点提示，先由对象级解码器生成候选实例，再由关键点级解码器估计指定的二维点。",
+      "inputs_outputs": "输入整图和文本或视觉提示，输出实例边界框和二维关键点。论文研究两种提示；官方 README 的公开推理示例只明确覆盖文本分支。",
+      "contribution": "ECCV 表 5：文本 Swin-L 在 COCO 和 Human-Art 分别为 76.8 和 75.9 AP。表 3 是不同实验，使用 MP-100 训练的 ResNet-50 视觉提示模型在五个划分平均为 86.14 PCK。",
+      "limitations": "KptLLM 的 MP-100 实验以真值框裁剪单实例；其 87.10 PCK 与 X-Pose 的 86.14 PCK 不是等协议排名。未运行作者代码或下载权重。 同协议比较应固定查询图、关键点定义、参考实例数量、实例框来源与评分阈值；端到端设置另报实例漏检。",
+      "sources": [
+        {
+          "label": "ECCV 正文",
+          "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06277.pdf"
+        },
+        {
+          "label": "KptLLM §4 · 对照协议",
+          "url": "https://arxiv.org/html/2411.01846v1#S4"
+        },
+        {
+          "label": "作者实现",
+          "url": "https://github.com/IDEA-Research/X-Pose#readme"
+        },
+        {
+          "label": "配套数据 · human-art",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art"
+        },
+        {
+          "label": "配套数据 · coco-keypoints",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "配套数据 · 300w",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=300w"
+        },
+        {
+          "label": "配套数据 · onehand10k",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k"
+        },
+        {
+          "label": "KptLLM · 同类评测口径",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "定向核验 ECCV 正文、补充材料、KptLLM 原文和作者推理说明；未运行模型。",
+      "verified_at": "2026-12-18"
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "整图与提示 → 条件编码 → 实例框 → 实例内二维关键点。",
+      "steps": [
+        {
+          "title": "对齐图像与提示",
+          "description": "编码查询图像及文本或参考视觉提示。"
+        },
+        {
+          "title": "融合图像与关键点语义",
+          "description": "交互编码器把多尺度图像特征与对象级、关键点级提示融合，用于后续对象和点解码。"
+        },
+        {
+          "title": "定位实例",
+          "description": "对象级解码器生成与提示对应的实例及边界框。"
+        },
+        {
+          "title": "定位关键点",
+          "description": "关键点级解码器按提示输出每个实例的二维点。"
+        }
+      ],
+      "training": "UniKPT 汇合多个原始数据来源；表 3 的视觉提示实验单独使用 MP-100 训练。",
+      "inference": "作者仓库给出文本提示及 Swin-T 权重入口；未测试。",
+      "figure_status": "original_link_only",
+      "figure_reading": "图 3 区分对象级和关键点级解码；不要把后一步误读为依赖外部真值框输入。",
+      "sources": [
+        {
+          "label": "作者预印本 §3 · 方法",
+          "url": "https://arxiv.org/html/2310.08530v2#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-18"
+    },
+    "figure": {
+      "source": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06277.pdf#page=6",
+      "figure_number": "Figure 3",
+      "caption": "ECCV 原文：文本或视觉提示下的粗到细检测框架。",
+      "note": "仅链接原图，未转载。",
+      "attribution": "Jie Yang、Ailing Zeng、Ruimao Zhang、Lei Zhang"
+    },
+    "doi": "10.1007/978-3-031-72952-2_15",
+    "code_provenance": {
+      "url": "https://github.com/IDEA-Research/X-Pose",
+      "verified_at": "2026-12-18",
+      "basis": "作者提供实现、文本提示演示和 Swin-T 权重入口；未下载或运行权重，不能用默认演示核对 Swin-L 结果。"
+    }
+  },
+  {
     "id": "comet",
     "title": "Comet: Growing Full-Body Motion from Egocentric Observations",
     "authors": [
@@ -37788,7 +38093,7 @@
       "method": "坐标经位置编码与 MLP 成为提示，交叉注意力抽取参考图对应特征；LLM 先生成语义解释，再由特殊 <keypoint> token 的隐向量经预测头回归二维位置。",
       "inputs_outputs": "支持图像加坐标提示输出语义；查询图加带关键点的参考图，或查询图加文字描述，输出相应关键点位置与解释。",
       "contribution": "统一三种语义关键点任务。与 LocLLM 的坐标字符串生成不同，此处使用专门的坐标回归头；属于通用关键点框架，不限于人体。",
-      "limitations": "作者指出模型较大、计算效率弱于传统视觉模型；训练和测试的物体及关键点类别多样性有限，尚不足以代表开放世界。",
+      "limitations": "作者指出模型较大、计算效率弱于传统视觉模型；训练和测试的物体及关键点类别多样性有限，尚不足以代表开放世界。 MP-100 的语义标签沿用 IDEA X-Pose；83% 是语义准确率。在真值框单实例设置下，1/5-shot 为 87.10/90.19 PCK，不与 X-Pose 的端到端 86.14 作排名。",
       "sources": [
         "https://arxiv.org/html/2411.01846v1#S3",
         "https://arxiv.org/html/2411.01846v1#S6",
@@ -37797,6 +38102,10 @@
         {
           "label": "L³M · 相关方法（不同评测协议）",
           "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=l3m"
+        },
+        {
+          "label": "IDEA X-Pose · MP-100 语义标签来源",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=idea-x-pose"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
