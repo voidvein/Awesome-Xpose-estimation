@@ -1,5 +1,236 @@
 [
   {
+    "id": "vlmark",
+    "title": "VLMark: Vision-Language Guided Geometry Grounding for Cross-Domain Facial Landmark Detection",
+    "authors": [
+      "Zhoujun Ying",
+      "Qing Chang",
+      "Linzhou Li",
+      "Jiahao Geng",
+      "Qiming Hou",
+      "Yao-Xiang Ding",
+      "Zhong Ren"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.26847v2",
+    "code": "https://github.com/Tony-yzj/VLMark",
+    "category": "Head",
+    "dimensions": [
+      "2D"
+    ],
+    "summary": "融合视觉语言模型的粗人脸几何和冻结的专用检测器，将二维关键点定位从照片迁移到肖像画、漫画与素描。",
+    "tags": [
+      "VLMark",
+      "人脸关键点",
+      "跨域迁移",
+      "视觉语言模型",
+      "热图解码"
+    ],
+    "verified_at": "2026-12-20",
+    "sources": [
+      "https://arxiv.org/abs/2612.26847v2",
+      "https://arxiv.org/html/2612.26847v2",
+      "https://github.com/Tony-yzj/VLMark"
+    ],
+    "analysis": {
+      "problem": "照片上训练的检测器在艺术肖像、夸张脸形等分布外图像上容易沿用错误的形状先验。",
+      "method": "用源域微调的视觉语言模型给粗几何；专用检测器保留局部像素证据。在下颌等轮廓点，按法线和切线分别引入两者的信号。",
+      "inputs_outputs": "输入 RGB 图和给定脸框，输出原图像素坐标下的二维地标；不是端到端人脸检测。",
+      "contribution": "表 2 中只用 300W 地标监督，冻结同一个 STAR 检测器并使用共享跨域解码参数。按外眼角距离归一化的 NME（越低越好），ArtFace 4.41→3.88，CariFace 8.02→7.14，FSW 3.52→3.36。表 1 同域增益较小：300W 2.87→2.82，COFW 3.21→3.16。",
+      "limitations": "零样本针对目标域，不意味着没有源域微调或无需脸框。重度漫画形变仍落后于使用额外目标域资源的方法；论文讨论 WFLW 的 98 点长序列较容易漏点和乱序，未把它列作同等主结果。公开单图脚本需自行提供两种适配器和 STAR 权重，未运行模型。v2 更改作者名单，作者注明技术内容未变。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对 arXiv v2 正文、表 1–4 与作者公开推理说明。",
+      "verified_at": "2026-12-20",
+      "sources": [
+        {
+          "label": "arXiv v2 · 正文和评测",
+          "url": "https://arxiv.org/html/2612.26847v2#S4.T2"
+        },
+        {
+          "label": "作者仓库 · 推理所需权重",
+          "url": "https://github.com/Tony-yzj/VLMark"
+        },
+        {
+          "label": "300-W · 源域训练和同域评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=300w"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "利用 VLM 的整脸结构信息修正轮廓，用专家检测器保留局部精度。",
+      "steps": [
+        {
+          "title": "定位候选地标",
+          "description": "对给定脸框分别运行视觉语言模型和专用地标检测器。"
+        },
+        {
+          "title": "合并镜像预测",
+          "description": "将水平翻转预测还原并聚合，减少粗几何不稳定。"
+        },
+        {
+          "title": "依据分歧启动修正",
+          "description": "一致性门控决定是否使用视觉语言模型的几何以及面部状态信息。"
+        },
+        {
+          "title": "按方向解码轮廓",
+          "description": "在轮廓法线方向用粗几何引导，切线方向优先保留专家证据。"
+        }
+      ],
+      "training": "地标和面部状态适配器在源域微调，不使用目标域地标监督或自适应。",
+      "inference": "由输入脸框得到地标坐标；另一支专用检测器冻结。",
+      "figure_reading": "图 2 对比两种预测来源，并展示轮廓法线与切线如何分配引导信号。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "作者论文 · 结构图和方法",
+          "url": "https://arxiv.org/html/2612.26847v2#S3.F2"
+        }
+      ],
+      "reviewed_at": "2026-12-20"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.26847v2#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "原论文的视觉语言几何引导与方向感知解码。",
+      "note": "仅链接原图所在论文，未转载。",
+      "attribution": "Zhoujun Ying 等"
+    },
+    "code_provenance": {
+      "url": "https://github.com/Tony-yzj/VLMark",
+      "verified_at": "2026-12-20",
+      "basis": "arXiv v2 指向作者仓库，可见推理脚本及依赖说明，未核验完整预训练适配器和运行结果。"
+    }
+  },
+  {
+    "id": "lamp",
+    "title": "LAMP: Leveraging Language Prompts for Multi-Person Pose Estimation",
+    "authors": [
+      "Shengnan Hu",
+      "Ce Zheng",
+      "Zixiang Zhou",
+      "Chen Chen",
+      "Gita Sukthankar"
+    ],
+    "year": 2023,
+    "venue": "IROS",
+    "status": "Published",
+    "url": "https://doi.org/10.1109/IROS55552.2023.10341430",
+    "doi": "10.1109/IROS55552.2023.10341430",
+    "code": "https://github.com/shengnanh20/LAMP",
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "ccf": {
+      "tier": "B",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/"
+    },
+    "summary": "用 CLIP 的实例描述和关节名称监督单阶段多人姿态训练；推理前向从整图预测二维关节，不需要文本提示。",
+    "tags": [
+      "LAMP",
+      "多人姿态",
+      "遮挡",
+      "语言监督",
+      "训练时提示"
+    ],
+    "verified_at": "2026-12-19",
+    "sources": [
+      "https://doi.org/10.1109/IROS55552.2023.10341430",
+      "https://ial.eecs.ucf.edu/pdf/Sukthankar-IROS2023.pdf",
+      "https://arxiv.org/html/2307.11934v2",
+      "https://github.com/shengnanh20/LAMP"
+    ],
+    "analysis": {
+      "problem": "拥挤场景里的人体重叠与关节遮挡会损害单阶段实例区分和二维关节定位。",
+      "method": "以 CID / HRNet-W32 为视觉基线。训练用模板构造实例描述与关节名，分别对齐实例、关节和像素级表示。",
+      "inputs_outputs": "训练输入视觉图像、人体关节标注与派生文本；测试前向只给图像，不用真值人框裁剪或生成坐标文本。",
+      "contribution": "表 III OCHuman：图像基线 57.5 AP / 63.3 AP75，单用实例、关节、像素对齐分别为 57.9、57.8、58.6 AP，三项联合为 58.8 AP / 64.3 AP75。表 II CrowdPose：CID 71.2 → 71.4 AP，困难子集 63.8 → 64.2 AP。",
+      "limitations": "消融行不代表可以相加的独立效应。公开配置将 OCHuman 的 val 用于训练并评估 test，CrowdPose 使用 trainval/test；两份配置开启翻转，这不能单独证明论文使用了同一完整配置。评估前向不执行文本分支，但公开构造器仍加载 CLIP；未找到匹配预训练权重，未运行代码。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对作者 IROS 文稿与版本化预印本 §§III–IV、表 II/III、以及发布代码与配置。",
+      "verified_at": "2026-12-19",
+      "sources": [
+        {
+          "label": "作者预印本 · 实验与消融",
+          "url": "https://arxiv.org/html/2307.11934v2#S4"
+        },
+        {
+          "label": "IROS 正文",
+          "url": "https://ial.eecs.ucf.edu/pdf/Sukthankar-IROS2023.pdf"
+        },
+        {
+          "label": "作者实现 · CLIP 初始化与前向",
+          "url": "https://github.com/shengnanh20/LAMP/blob/85ff9e02d02e28c4480e7a53cb259fe14b5f0d73/lib/models/cid_module.py#L221-L274"
+        },
+        {
+          "label": "作者配置 · OCHuman",
+          "url": "https://github.com/shengnanh20/LAMP/blob/85ff9e02d02e28c4480e7a53cb259fe14b5f0d73/experiments/ochuman.yaml"
+        },
+        {
+          "label": "作者配置 · CrowdPose",
+          "url": "https://github.com/shengnanh20/LAMP/blob/85ff9e02d02e28c4480e7a53cb259fe14b5f0d73/experiments/crowdpose.yaml"
+        },
+        {
+          "label": "OCHuman · 整图评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ochuman"
+        },
+        {
+          "label": "CrowdPose · 整图评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=crowdpose"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "图像主干提取全图特征；训练时用文本辅助学习，测试时只运行视觉姿态流程。",
+      "steps": [
+        {
+          "title": "建立视觉实例特征",
+          "description": "从全图提取特征并定位候选人中心，使用空间及通道注意力获取实例特征。"
+        },
+        {
+          "title": "构造训练提示",
+          "description": "模板编码实例位置、遮挡等描述，并用关节名称表示所需定位的身体点。"
+        },
+        {
+          "title": "对齐图像与文本",
+          "description": "分别在实例、关节和像素层级将视觉表示与 CLIP 文本表示对齐。"
+        },
+        {
+          "title": "推理二维关节",
+          "description": "不提供文本，直接预测逐实例热图并据此解码二维关节。"
+        }
+      ],
+      "training": "在标准姿态目标外加入三类图文对齐损失。",
+      "inference": "预期只需图像输入；公开实现初始化仍调用 CLIP。",
+      "figure_reading": "图 2 中左侧实例提示、右侧关节提示，以及像素级监督都属于训练辅助，不是测试必需输入。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v2 · §III 方法",
+          "url": "https://arxiv.org/html/2307.11934v2#S3"
+        }
+      ],
+      "reviewed_at": "2026-12-19"
+    },
+    "figure": {
+      "source": "https://ial.eecs.ucf.edu/pdf/Sukthankar-IROS2023.pdf#page=2",
+      "figure_number": "Figure 2",
+      "caption": "作者论文中的 LAMP 架构和训练提示。",
+      "note": "仅链接作者版本的原图，未转载。",
+      "attribution": "Shengnan Hu、Ce Zheng、Zixiang Zhou、Chen Chen、Gita Sukthankar"
+    },
+    "code_provenance": {
+      "url": "https://github.com/shengnanh20/LAMP",
+      "verified_at": "2026-12-19",
+      "basis": "作者论文指向该实现；公开配置和评估前向已核对，未找到匹配论文的公开已训练权重，未运行。"
+    }
+  },
+  {
     "id": "mmgeofuse",
     "title": "Spatially Generalizable 3D Human Pose Estimation Using Distributed Streamlined mmWave Radars",
     "authors": [
@@ -38192,8 +38423,8 @@
       "problem": "通用多模态模型对精细关键点语义与定位仍不充分，训练对象、姿态和遮挡情景的覆盖影响泛化。",
       "method": "KptLLM++ 将关键点语义解释、视觉示例定位和纯文字提示定位合到同一多模态模型。它用文字输出归一化坐标，也可将目标点的解释作为定位上下文。",
       "inputs_outputs": "图像与用户定义的文本或视觉提示输入，输出关键点语义及图像位置。",
-      "contribution": "重点是扩展训练规模与通用场景覆盖。原始记录明确标注为 KptLLM 扩展版，应与 2024 版建立阅读关联，不能当作完全独立研究路线。",
-      "limitations": "与 KptLLM 属于同一方法扩展脉络；通用性仍需依据未见对象、关键点和提示划分评价。",
+      "contribution": "表 6：KptLLM++ 在 COCO val 使用真值人框、无翻转，得 78.1 AP / 85.3 AP75。表 5 中固定 DINOv2 编码与数字文本解码，扩展训练数据后，COCO 从 77.6 到 78.1 AP，未参与训练的 AnimalPose 从 59.1 到 79.2 PCK@0.2；两项指标不可混用。",
+      "limitations": "表 8：Human-Art val 的 77.3 AP 来自包含 Human-Art 的联合训练；LocLLM 的 64.8 AP 是只用 COCO 训练、在共有关键点上做迁移评估。两者不能按同一泛化协议直接比较。表 8 未明确给出 KptLLM++ 的具体框来源或关键点子集；不从 COCO 实验或 Grounding DINO 演示推断。相较于 KptLLM，同时更换了编码与解码，不能把差异归因于单项；未核验与这些分数匹配的运行权重。",
       "sources": [
         "https://arxiv.org/abs/2507.11102",
         "https://arxiv.org/html/2507.11102v1#S3.SS1",
@@ -38203,11 +38434,31 @@
         "https://arxiv.org/html/2507.11102v1#S3.SS5",
         "https://arxiv.org/html/2507.11102v1#S3.SS6",
         "https://arxiv.org/html/2507.11102v1#S3.SS7",
-        "https://arxiv.org/html/2507.11102v1#S3.F2"
+        "https://arxiv.org/html/2507.11102v1#S3.F2",
+        {
+          "label": "KptLLM++ §4.5 · 表 5/6/8/9",
+          "url": "https://arxiv.org/html/2507.11102v1#S4.SS5"
+        },
+        {
+          "label": "LocLLM 表 6 · COCO → Human-Art",
+          "url": "https://arxiv.org/html/2406.04659v1#S4.T6"
+        },
+        {
+          "label": "COCO Keypoints · 联合训练与验证",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "Human-Art · 联合训练与验证",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art"
+        },
+        {
+          "label": "KptLLM · 早期方法",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
-      "evidence_scope": "已核对正式记录或预印本摘要，并定向阅读作者预印本 arXiv:2507.11102v1 的 S3.SS1, S3.SS2, S3.SS3, S3.SS4, S3.SS5, S3.SS6, S3.SS7 章节，核对方法、训练、推理和图示。",
-      "verified_at": "2026-11-18",
+      "evidence_scope": "核对 arXiv:2507.11102v1 §3–4.5、表 5/6/8/9 与 LocLLM v1 表 6；未运行模型。",
+      "verified_at": "2026-12-19",
       "verification_note": "流程以所列论文版本为准。实现及模型权重未经本页运行验证。",
       "limitations_kind": "editorial_scope",
       "scope_reviewed_at": "2026-11-18"

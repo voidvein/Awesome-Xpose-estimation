@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-20（UTC+8）
+
+- 收录 2 篇（VLMark v2 预印本、LAMP IROS 回填），共 478 篇；补充 [KptLLM++](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm-plus-plus) 的评测口径。
+- [code](https://github.com/shengnanh20/LAMP) **[LAMP: Leveraging Language Prompts for Multi-Person Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=lamp)**
+- [code](https://github.com/Tony-yzj/VLMark) **[VLMark: Vision-Language Guided Geometry Grounding for Cross-Domain Facial Landmark Detection](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vlmark)**
+
 ## 最近更新 · 2026-12-19（UTC+8）
 
 - 新增 3 篇，共 476 篇；补充 KptLLM 的对照协议。

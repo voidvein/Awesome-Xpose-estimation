@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-19",
-  "total": 476,
+  "updated_at": "2026-12-20",
+  "total": 478,
   "counts": {
     "complete": 67,
-    "figure_pending": 409,
+    "figure_pending": 411,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "vlmark",
+      "category": "Head",
+      "title": "VLMark: Vision-Language Guided Geometry Grounding for Cross-Domain Facial Landmark Detection",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.26847v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-20",
+      "figure_note": "仅链接原图所在论文，未转载。"
+    },
+    {
+      "id": "lamp",
+      "category": "Human",
+      "title": "LAMP: Leveraging Language Prompts for Multi-Person Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/IROS55552.2023.10341430",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-19",
+      "figure_note": "仅链接作者版本的原图，未转载。"
+    },
     {
       "id": "mmgeofuse",
       "category": "Human",
