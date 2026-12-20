@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-21（UTC+8）
+
+- 收录 [UniPHD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd)（NeurIPS 2024 主会，CCF A），共 479 篇。
+- [code](https://github.com/bo-miao/RefHuman) **[Referring Human Pose and Mask Estimation in the Wild](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd)**
+
 ## 最近更新 · 2026-12-20（UTC+8）
 
 - 收录 2 篇（VLMark v2 预印本、LAMP IROS 回填），共 478 篇；补充 [KptLLM++](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=kptllm-plus-plus) 的评测口径。

@@ -1,13 +1,24 @@
 {
-  "updated_at": "2026-12-20",
-  "total": 478,
+  "updated_at": "2026-12-21",
+  "total": 479,
   "counts": {
     "complete": 67,
-    "figure_pending": 411,
+    "figure_pending": 412,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "uniphd",
+      "category": "Human",
+      "title": "Referring Human Pose and Mask Estimation in the Wild",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f1150c8c5f49af270555ad0c7db76d0-Abstract-Conference.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-21",
+      "figure_note": "仅链接原文架构图，未转载。"
+    },
     {
       "id": "vlmark",
       "category": "Head",

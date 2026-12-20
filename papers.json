@@ -1,5 +1,139 @@
 [
   {
+    "title": "Referring Human Pose and Mask Estimation in the Wild",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f1150c8c5f49af270555ad0c7db76d0-Abstract-Conference.html",
+    "venue": "NeurIPS",
+    "year": 2024,
+    "id": "uniphd",
+    "authors": [
+      "Bo Miao",
+      "Mingtao Feng",
+      "Zijie Wu",
+      "Mohammed Bennamoun",
+      "Yongsheng Gao",
+      "Ajmal Mian"
+    ],
+    "status": "Published",
+    "doi": "10.52202/079017-1423",
+    "code": "https://github.com/bo-miao/RefHuman",
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/"
+    },
+    "summary": "用整张图像与文本、点或笔画指定目标人物，同时预测该人的 17 个二维关键点与实例掩码。",
+    "tags": [
+      "UniPHD",
+      "RefHuman",
+      "提示式姿态",
+      "多人场景",
+      "人物分割"
+    ],
+    "verified_at": "2026-12-21",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f1150c8c5f49af270555ad0c7db76d0-Abstract-Conference.html",
+      "https://arxiv.org/html/2410.20508v1",
+      "https://github.com/bo-miao/RefHuman"
+    ],
+    "analysis": {
+      "problem": "拥挤图像中的多人姿态并不自动说明哪个人是用户指定的目标。UniPHD 的提示指定「哪个人」，并非在已有框内指定「哪个关节」。",
+      "method": "用提示增强多尺度视觉特征，并在每组人物与关节查询之间传递局部和全局信息；姿态和掩码联合学习。",
+      "inputs_outputs": "输入整图和一种提示（文本、单点或笔画）；输出指定人物的二维关键点与可见性、掩码、框和置信度。",
+      "contribution": "RefHuman 验证集表 2 中，Swin-T 的文本／点／笔画姿态 AP 为 66.7／73.5／74.7。表 6 中文本分支去掉掩码头为 63.3 AP，联合预测为 66.7 AP。表 9 的 81.2 AP 用了额外 COCO 训练数据。",
+      "limitations": "点提示是第一条存储笔画的第六个点，而非真实用户点击；验证图像来自 COCO val2017。表 2 AP 使用所有查询组，与部署选最高分组不同。PCKh@0.5 依赖耳间距并排除两耳未同时标注的人，不能直接对比 MPII。COCO 表 3 依赖逐实例提示，并非无提示或真值框协议。发布页列出权重，未下载或运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "NeurIPS 主会论文表 2/3/6/9，作者实现、评估入口及数据发布页。",
+      "verified_at": "2026-12-21",
+      "sources": [
+        {
+          "label": "NeurIPS 正文 · 表 2",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4f1150c8c5f49af270555ad0c7db76d0-Paper-Conference.pdf#page=8"
+        },
+        {
+          "label": "公开实现 · 固定验证笔画",
+          "url": "https://github.com/bo-miao/RefHuman/blob/65f7cd7a151d83e99d81873874801b2b479e348a/datasets/refhuman.py#L180-L185"
+        },
+        {
+          "label": "公开实现 · 固定点提示",
+          "url": "https://github.com/bo-miao/RefHuman/blob/65f7cd7a151d83e99d81873874801b2b479e348a/models/uniphd/uniphd.py#L285-L298"
+        },
+        {
+          "label": "公开实现 · PCKh",
+          "url": "https://github.com/bo-miao/RefHuman/blob/65f7cd7a151d83e99d81873874801b2b479e348a/engine.py#L92-L112"
+        },
+        {
+          "label": "RefHuman · 作者数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=refhuman"
+        },
+        {
+          "label": "COCO Keypoints · 上游与单独评测",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从提示选定人物，再联合预测姿态和掩码。",
+      "steps": [
+        {
+          "title": "编码图像与提示",
+          "description": "Swin 提取多尺度图像特征；文本使用 RoBERTa，点或笔画从对应位置采样视觉特征。"
+        },
+        {
+          "title": "融合提示与图像",
+          "description": "使用不同的跨注意力参数融合文本或位置提示，再用可变形编码器更新图像特征。"
+        },
+        {
+          "title": "细化目标查询",
+          "description": "候选组包含人物和关节查询，通过可变形注意力聚合局部细节、图注意力交换人物与关节信息。"
+        },
+        {
+          "title": "联合预测",
+          "description": "输出置信度、框、掩码和关键点，部署选最高分查询组。"
+        }
+      ],
+      "training": "用匹配损失联合优化边框、置信度、姿态与掩码。",
+      "inference": "输入整图和一种提示；部署可直接输出最高分组。",
+      "figure_reading": "图 3 从提示编码进入多模态融合，再分解为人物和关键点查询；右端为多任务输出。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v1 §4.1",
+          "url": "https://arxiv.org/html/2410.20508v1#S4.SS1"
+        },
+        {
+          "label": "arXiv v1 §4.2",
+          "url": "https://arxiv.org/html/2410.20508v1#S4.SS2"
+        },
+        {
+          "label": "arXiv v1 §4.3",
+          "url": "https://arxiv.org/html/2410.20508v1#S4.SS3"
+        },
+        {
+          "label": "arXiv v1 §4.4",
+          "url": "https://arxiv.org/html/2410.20508v1#S4.SS4"
+        }
+      ],
+      "reviewed_at": "2026-12-21"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2410.20508v1#S4.F3",
+      "figure_number": "Figure 3",
+      "caption": "UniPHD 多模态编码器、分层解码器和多任务预测头。",
+      "note": "仅链接原文架构图，未转载。",
+      "attribution": "Bo Miao、Mingtao Feng、Zijie Wu、Mohammed Bennamoun、Yongsheng Gao、Ajmal Mian"
+    },
+    "code_provenance": {
+      "url": "https://github.com/bo-miao/RefHuman",
+      "verified_at": "2026-12-21",
+      "basis": "作者论文及项目 README 一致；核对了提示构造和同一 Swin-T 权重的评估入口，未运行。"
+    }
+  },
+  {
     "id": "vlmark",
     "title": "VLMark: Vision-Language Guided Geometry Grounding for Cross-Domain Facial Landmark Detection",
     "authors": [
