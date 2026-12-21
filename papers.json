@@ -1,5 +1,398 @@
 [
   {
+    "id": "methor",
+    "title": "MetHoR: Metric Hand Motion Reconstruction from Egocentric Videos",
+    "url": "https://arxiv.org/abs/2612.28413",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Yiqing Wang",
+      "Congsheng Xu",
+      "Dongping Chen",
+      "Yi Yang",
+      "Ziheng Xi",
+      "Xiangcheng Liu",
+      "Wei Xiao",
+      "Mingzhe Ye",
+      "Wenchao Yue",
+      "Qi Zhang",
+      "Zhisheng Zheng",
+      "Haonan Wang",
+      "Xiaokang Yang",
+      "Zhijie Deng",
+      "Yao Mu"
+    ],
+    "summary": "从第一视角视频恢复有绝对尺度的 3D 手部运动，着重处理画面边缘截断与时序轨迹缺口。",
+    "tags": [
+      "MetHoR",
+      "第一视角",
+      "手部遮挡",
+      "世界坐标",
+      "尺度恢复"
+    ],
+    "verified_at": "2026-12-22",
+    "sources": [
+      "https://arxiv.org/abs/2612.28413",
+      "https://arxiv.org/html/2612.28413v1#S3",
+      "https://arxiv.org/html/2612.28413v1#S4.SS2",
+      "https://yeezie6.github.io/methor/",
+      "https://github.com/Yeezie6/MetHoR"
+    ],
+    "analysis": {
+      "problem": "手出画时，缩小到可见区域的人手框会使回归器误判腕部深度，轨迹缺口两侧的估计也常不可靠。",
+      "method": "TwinBox 将可见部分框与完整投影框配对到同一完整 3D 真值；CaliFlow 用与截断程度相关的误差与缺帧模拟训练时序修正。",
+      "inputs_outputs": "输入第一视角 RGB 序列与相机几何，逐帧网络推理只需一种裁剪；输出相机及世界坐标下的手部关节运动。",
+      "contribution": "表 3(a) 固定 H2O 46 条右手真值轨迹，HaWoR／共享里程计与后处理的 HaWoR／MetHoR 的 W-MPJPE 为 37.4／28.9／15.7 mm；OakInk2 的 179 条轨迹对应 42.9／34.5／25.0 mm。",
+      "limitations": "上述是真值轨迹控制，不是端到端检测性能，也不能把里程计贡献算作手部回归增益。HOT3D 涉及记录重叠的说明，ARCTIC 比较涉及其他受试者训练。作者已公开项目页及仓库说明；实现和部分权重仍标为待发布。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-22",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.28413v1#S3"
+        },
+        {
+          "label": "arXiv v1 · 世界坐标与共享轨迹",
+          "url": "https://arxiv.org/html/2612.28413v1#S4.SS2"
+        },
+        {
+          "label": "官方项目页",
+          "url": "https://yeezie6.github.io/methor/"
+        },
+        {
+          "label": "作者仓库 · 实现及权重尚待发布",
+          "url": "https://github.com/Yeezie6/MetHoR"
+        },
+        {
+          "label": "HOT3D · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "H2O · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "OakInk2 · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从第一视角视频恢复有绝对尺度的 3D 手部运动，着重处理画面边缘截断与时序轨迹缺口。",
+      "steps": [
+        {
+          "title": "生成手框",
+          "description": "优先保证检测召回，并用视频分割补全漏检。"
+        },
+        {
+          "title": "估计相机坐标",
+          "description": "使用 TwinBox 配对监督学习对裁剪更稳定的腕部尺度和关节。"
+        },
+        {
+          "title": "转到世界坐标",
+          "description": "以遮挡前景的视觉里程计估计相机运动。"
+        },
+        {
+          "title": "细化补全轨迹",
+          "description": "CaliFlow 建模截断相关的偏差与掉点，修正并补全轨迹。"
+        }
+      ],
+      "figure_reading": "从检测与相机坐标预测，经里程计与 CaliFlow 得到世界坐标轨迹。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.28413v1#S3"
+        },
+        {
+          "label": "arXiv v1 · 世界坐标与共享轨迹",
+          "url": "https://arxiv.org/html/2612.28413v1#S4.SS2"
+        }
+      ],
+      "reviewed_at": "2026-12-22",
+      "training": "TwinBox 配对同一只手的两种裁剪；CaliFlow 在模拟截断误差与缺失上学习轨迹细化。",
+      "inference": "使用单一裁剪估计相机系手部运动，再以里程计转到世界系并填补缺口。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.28413v1#S3.F4",
+      "figure_number": "Figure 4",
+      "caption": "从检测与相机坐标预测，经里程计与 CaliFlow 得到世界坐标轨迹。",
+      "attribution": "Yiqing Wang、Congsheng Xu、Dongping Chen、Yi Yang、Ziheng Xi、Xiangcheng Liu、Wei Xiao、Mingzhe Ye、Wenchao Yue、Qi Zhang、Zhisheng Zheng、Haonan Wang、Xiaokang Yang、Zhijie Deng、Yao Mu",
+      "note": "仅链接原文架构图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
+    "id": "ed-pose",
+    "title": "Explicit Box Detection Unifies End-to-End Multi-Person Pose Estimation",
+    "url": "https://openreview.net/forum?id=s4WVupnJjmX",
+    "venue": "ICLR",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Jie Yang",
+      "Ailing Zeng",
+      "Shilong Liu",
+      "Feng Li",
+      "Ruimao Zhang",
+      "Lei Zhang"
+    ],
+    "summary": "从整图先检测人体框，再把人体查询扩展成关节框查询，联动回归多人二维关键点。",
+    "tags": [
+      "ED-Pose",
+      "显式框检测",
+      "端到端多人姿态"
+    ],
+    "verified_at": "2026-12-22",
+    "sources": [
+      "https://openreview.net/forum?id=s4WVupnJjmX",
+      "https://openreview.net/pdf/ba7f900048548e47e5aa74e11d4e2bbefff676b8.pdf#page=4",
+      "https://openreview.net/pdf/ba7f900048548e47e5aa74e11d4e2bbefff676b8.pdf#page=6",
+      "https://arxiv.org/abs/2302.01593",
+      "https://github.com/IDEA-Research/ED-Pose#-model-zoo",
+      "https://github.com/IDEA-Research/ED-Pose"
+    ],
+    "analysis": {
+      "problem": "多人姿态需要在定位整个人体的同时，保留单个关节附近的细节。",
+      "method": "让人体和关节共享显式框表示，以人体查询初始化关节查询，在解码时交换全局与局部信息。",
+      "inputs_outputs": "输入整张 RGB 图，不接受外部人体框、语言提示或点击；输出内部检测的人体框和二维关节坐标。",
+      "contribution": "COCO val2017 论文 ResNet-50 为 71.6 AP，作者发布页另列 71.7 AP；Swin-L 74.3，多尺度版本 75.8。CrowdPose test 76.6 对应更强配置。",
+      "limitations": "检测和姿态都影响整图 AP，不能和真值框结果直接除差。Human-Art 72.3 是后续 COCO + Human-Art 联合训练权重的验证结果，不是跨域零样本迁移。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-22",
+      "sources": [
+        {
+          "label": "ICLR 正文 · 图 2",
+          "url": "https://openreview.net/pdf/ba7f900048548e47e5aa74e11d4e2bbefff676b8.pdf#page=4"
+        },
+        {
+          "label": "ICLR 正文 · COCO 与 CrowdPose",
+          "url": "https://openreview.net/pdf/ba7f900048548e47e5aa74e11d4e2bbefff676b8.pdf#page=6"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2302.01593"
+        },
+        {
+          "label": "官方模型发布",
+          "url": "https://github.com/IDEA-Research/ED-Pose#-model-zoo"
+        },
+        {
+          "label": "Click-Pose · 交互式续作",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=click-pose"
+        },
+        {
+          "label": "COCO Keypoints · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "CrowdPose · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=crowdpose"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从整图先检测人体框，再把人体查询扩展成关节框查询，联动回归多人二维关键点。",
+      "steps": [
+        {
+          "title": "编码整图",
+          "description": "提取多尺度图像特征。"
+        },
+        {
+          "title": "检测人体",
+          "description": "先形成全局人体查询与候选框。"
+        },
+        {
+          "title": "展开关节查询",
+          "description": "为人体查询生成带位置和尺度的关节框查询。"
+        },
+        {
+          "title": "联动解码",
+          "description": "交换人体与关节上下文，回归人体框和关节中心。"
+        }
+      ],
+      "figure_reading": "整图编码器、人体检测解码器与人体到关节的解码过程。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v1 §4 · 方法",
+          "url": "https://arxiv.org/html/2302.01593v1#S4"
+        },
+        {
+          "label": "arXiv v1 §5.2 · 对比",
+          "url": "https://arxiv.org/html/2302.01593v1#S5.SS2"
+        }
+      ],
+      "reviewed_at": "2026-12-22",
+      "training": "联合监督人体框和关键点框的回归，匹配模型查询与标注人体。",
+      "inference": "一次整图输入完成检测与关节回归；不需要真值框。"
+    },
+    "figure": {
+      "source": "https://openreview.net/pdf/ba7f900048548e47e5aa74e11d4e2bbefff676b8.pdf#page=4",
+      "figure_number": "Figure 2",
+      "caption": "整图编码器、人体检测解码器与人体到关节的解码过程。",
+      "attribution": "Jie Yang、Ailing Zeng、Shilong Liu、Feng Li、Ruimao Zhang、Lei Zhang",
+      "note": "仅链接原文架构图，未转载。"
+    },
+    "code": "https://github.com/IDEA-Research/ED-Pose",
+    "code_provenance": {
+      "url": "https://github.com/IDEA-Research/ED-Pose",
+      "verified_at": "2026-12-22",
+      "basis": "作者论文与官方仓库一致，仓库列有权重；未下载或运行。"
+    },
+    "status": "Published"
+  },
+  {
+    "id": "click-pose",
+    "title": "Neural Interactive Keypoint Detection",
+    "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf",
+    "venue": "ICCV",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Jie Yang",
+      "Ailing Zeng",
+      "Feng Li",
+      "Shilong Liu",
+      "Ruimao Zhang",
+      "Lei Zhang"
+    ],
+    "summary": "从整图估计多人的 2D 关节和人体框；接收对某个已有预测关节的坐标纠正，再联动细化其他关节。",
+    "tags": [
+      "Click-Pose",
+      "交互式标注",
+      "多人姿态"
+    ],
+    "verified_at": "2026-12-22",
+    "sources": [
+      "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf",
+      "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=5",
+      "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=7",
+      "https://github.com/IDEA-Research/Click-Pose/blob/31d72bb4a1d89b7e816dd1bac4fec25ca4966702/models/clickpose/clickpose.py#L562-L631",
+      "https://arxiv.org/abs/2308.10174",
+      "https://github.com/IDEA-Research/Click-Pose"
+    ],
+    "analysis": {
+      "problem": "人工逐关节标注成本高，简单替换一个错点也不会改善其他关节。",
+      "method": "训练时模拟典型姿态错误并重建正确姿态；推理后通过循环解码吸收用户纠正。",
+      "inputs_outputs": "输入整图及可选的关节坐标纠正，输出多人关键点和人体框。UniPHD 的点击用于选人，LocLLM/KptLLM 的文字用于指定关节，本方法的点击用于纠正坐标。",
+      "contribution": "COCO val 表 3 的 0／1／3 次模拟纠正分别为 73.0／83.2／94.1 AP；相同预算下 ED-Pose 为 71.6／80.1／86.9。",
+      "limitations": "实现先将预测与真值匹配，再对可见性加权坐标误差最大的关节注入精确真值坐标。无点击与交互权重单列，不视为固定权重增益，也不能和无提示或真值框 AP 直接排名。若比较交互效果，应另计未点击关节的 OKS 与真人点击成本。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-22",
+      "sources": [
+        {
+          "label": "ICCV 正文 · 方法与图 3",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=5"
+        },
+        {
+          "label": "ICCV 正文 · 表 3",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=7"
+        },
+        {
+          "label": "官方实现 · 真值模拟纠正",
+          "url": "https://github.com/IDEA-Research/Click-Pose/blob/31d72bb4a1d89b7e816dd1bac4fec25ca4966702/models/clickpose/clickpose.py#L562-L631"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2308.10174"
+        },
+        {
+          "label": "ED-Pose · 无交互基础",
+          "url": "https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ed-pose"
+        },
+        {
+          "label": "COCO Keypoints · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "Human-Art · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-art"
+        },
+        {
+          "label": "OCHuman · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ochuman"
+        },
+        {
+          "label": "CrowdPose · 评测数据集",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=crowdpose"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "从整图估计多人的 2D 关节和人体框；接收对某个已有预测关节的坐标纠正，再联动细化其他关节。",
+      "steps": [
+        {
+          "title": "初始预测",
+          "description": "直接从整图检测人体框和关节。"
+        },
+        {
+          "title": "错误建模",
+          "description": "训练时扰动真值关节，监督解码器恢复。"
+        },
+        {
+          "title": "接收纠正",
+          "description": "标注者指定错误关节的目标坐标。"
+        },
+        {
+          "title": "循环细化",
+          "description": "用纠正后的查询更新关联关节和人体框。"
+        }
+      ],
+      "figure_reading": "人体和关节预测、姿态错误建模及交互纠正回路。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "ICCV 正文 · 方法与图 3",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=5"
+        },
+        {
+          "label": "ICCV 正文 · 表 3",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-22",
+      "training": "将位置偏移等典型错误注入真值姿态，训练解码器重新定位。",
+      "inference": "对整图完成初始估计；若有人工纠正，循环更新关键点与人体框。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_Neural_Interactive_Keypoint_Detection_ICCV_2023_paper.pdf#page=5",
+      "figure_number": "Figure 3",
+      "caption": "人体和关节预测、姿态错误建模及交互纠正回路。",
+      "attribution": "Jie Yang、Ailing Zeng、Feng Li、Shilong Liu、Ruimao Zhang、Lei Zhang",
+      "note": "仅链接原文架构图，未转载。"
+    },
+    "code": "https://github.com/IDEA-Research/Click-Pose",
+    "code_provenance": {
+      "url": "https://github.com/IDEA-Research/Click-Pose",
+      "verified_at": "2026-12-22",
+      "basis": "作者论文与官方仓库一致，仓库列有权重；未下载或运行。"
+    },
+    "status": "Published",
+    "doi": "10.1109/ICCV51070.2023.01388",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    }
+  },
+  {
     "title": "Referring Human Pose and Mask Estimation in the Wild",
     "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4f1150c8c5f49af270555ad0c7db76d0-Abstract-Conference.html",
     "venue": "NeurIPS",

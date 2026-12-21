@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-22（UTC+8）
+
+- 补录 Click-Pose、ED-Pose、MetHoR，共 482 篇。
+- [code](https://github.com/IDEA-Research/Click-Pose) **[Neural Interactive Keypoint Detection](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=click-pose)**
+- [code](https://github.com/IDEA-Research/ED-Pose) **[Explicit Box Detection Unifies End-to-End Multi-Person Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ed-pose)**
+
 ## 最近更新 · 2026-12-21（UTC+8）
 
 - 收录 [UniPHD](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=uniphd)（NeurIPS 2024 主会，CCF A），共 479 篇。
