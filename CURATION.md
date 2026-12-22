@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-22。共 482 篇，已展开 482 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-23。共 486 篇，已展开 486 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,10 @@
 
 ## 已展开并提供原文链接
 
+- [Part-Evidence Memory: Causal and Attributable Temporal Accumulation for mmWave Radar Human Mesh Recovery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=part-evidence-memory)
+- [EvUBody: Resolving Kinematic Ambiguity in Event-Assisted Joint Upper-Body and Hand Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evubody)
+- [Benchmarking and Error Diagnosis in Multi-Instance Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=coco-pose-error-diagnosis)
+- [On the Calibration of Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ccnet-pose-calibration)
 - [MetHoR: Metric Hand Motion Reconstruction from Egocentric Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=methor)
 - [Explicit Box Detection Unifies End-to-End Multi-Person Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ed-pose)
 - [Neural Interactive Keypoint Detection](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=click-pose)

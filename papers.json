@@ -1,5 +1,485 @@
 [
   {
+    "id": "part-evidence-memory",
+    "title": "Part-Evidence Memory: Causal and Attributable Temporal Accumulation for mmWave Radar Human Mesh Recovery",
+    "url": "https://arxiv.org/abs/2612.32579",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Haochen Chai",
+      "Haobo Li"
+    ],
+    "summary": "按身体部位独立累积毫米波雷达证据，以历史可靠观测补足局部暂时缺失，恢复人体网格。",
+    "tags": [
+      "PEM",
+      "毫米波雷达",
+      "人体网格",
+      "时间记忆"
+    ],
+    "verified_at": "2026-12-23",
+    "sources": [
+      "https://arxiv.org/abs/2612.32579",
+      "https://arxiv.org/html/2612.32579v1#S3",
+      "https://arxiv.org/html/2612.32579v1#S5.T6",
+      "https://arxiv.org/html/2612.32579v1#S5.T5",
+      "https://github.com/rtb-1005/Part-Evidence-Memory/blob/a8e39a9fba8a7b4cabd29059d5c8b8cc6cc97650/README.md",
+      "https://arxiv.org/html/2612.32579v1#S3.F2",
+      "https://github.com/rtb-1005/Part-Evidence-Memory"
+    ],
+    "analysis": {
+      "problem": "稀疏雷达返回造成四肢间歇性缺测，统一时间记忆难以区分部位证据。",
+      "method": "为 22 个部位生成潜在 token，使用每部位观测证据控制衰减记忆的更新，通过 SMPL-X 解码网格。",
+      "inputs_outputs": "输入连续雷达窗口，输出人体网格、姿态、形状和平移；历史权重表示对潜在状态的贡献。",
+      "contribution": "M4Human S3 固定相同前端与训练步数，三种子对比无记忆的 World MVE 降 2.99 mm，末端顶点降 5.46 mm。mmBody 骨盆裁剪 MPVE 88.40 mm，真值关节框裁剪 82.55 mm。",
+      "limitations": "mmBody 依赖真值裁剪且骨盆对齐，不能与 M4Human 世界坐标误差直接比较。T16 评测回算有限后缀，与在线状态持续更新不同；作者代码公开但权重、数据及 SMPL-X 不随仓库提供，未运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-23",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.32579v1#S3"
+        },
+        {
+          "label": "arXiv v1 · 受控比较",
+          "url": "https://arxiv.org/html/2612.32579v1#S5.T6"
+        },
+        {
+          "label": "arXiv v1 · mmBody",
+          "url": "https://arxiv.org/html/2612.32579v1#S5.T5"
+        },
+        {
+          "label": "作者实现与协议",
+          "url": "https://github.com/rtb-1005/Part-Evidence-Memory/blob/a8e39a9fba8a7b4cabd29059d5c8b8cc6cc97650/README.md"
+        },
+        {
+          "label": "M4Human · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=m4human"
+        },
+        {
+          "label": "mmBody · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mmbody"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "按身体部位独立累积毫米波雷达证据，以历史可靠观测补足局部暂时缺失，恢复人体网格。",
+      "steps": [
+        {
+          "title": "窗口编码",
+          "description": "汇聚最近雷达帧并提取特征。"
+        },
+        {
+          "title": "部位查询",
+          "description": "形成身体部位 token 和对应观测证据。"
+        },
+        {
+          "title": "因果记忆",
+          "description": "按部位独立更新或保留已有状态，并解析历史权重。"
+        },
+        {
+          "title": "网格解码",
+          "description": "由更新后的部位特征预测 SMPL-X 参数及平移。"
+        }
+      ],
+      "figure_reading": "历史雷达窗口、部位查询、证据记忆及 SMPL-X 输出。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.32579v1#S3"
+        },
+        {
+          "label": "arXiv v1 · 受控比较",
+          "url": "https://arxiv.org/html/2612.32579v1#S5.T6"
+        }
+      ],
+      "reviewed_at": "2026-12-23",
+      "training": "冻结对照前端、控制追加训练预算，学习部位记忆及解码。",
+      "inference": "按窗口更新状态；论文 T16 基准使用受限历史后缀。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.32579v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "历史雷达窗口、部位查询、证据记忆及 SMPL-X 输出。",
+      "attribution": "Haochen Chai、Haobo Li",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint",
+    "code": "https://github.com/rtb-1005/Part-Evidence-Memory",
+    "code_provenance": {
+      "url": "https://github.com/rtb-1005/Part-Evidence-Memory",
+      "verified_at": "2026-12-23",
+      "basis": "作者论文及仓库一致，README 明确代码 MIT、示例随机权重且未提供训练权重；未运行。"
+    }
+  },
+  {
+    "id": "evubody",
+    "title": "EvUBody: Resolving Kinematic Ambiguity in Event-Assisted Joint Upper-Body and Hand Reconstruction",
+    "url": "https://arxiv.org/abs/2612.33069",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Xiaopeng Lin",
+      "Aobotao Dai",
+      "Ruoqi Yang",
+      "Shijie Lian",
+      "Bin Yu",
+      "Zhaolong Shen",
+      "Weiming Zhang",
+      "Zhirui Zhang",
+      "Kai Chen",
+      "Zeke Xie",
+      "Bojun Cheng"
+    ],
+    "summary": "利用稀疏 RGB 图像与连续事件流联合恢复上半身和双手的 57 个三维节点。",
+    "tags": [
+      "EvUBody",
+      "事件相机",
+      "上半身",
+      "双手"
+    ],
+    "verified_at": "2026-12-23",
+    "sources": [
+      "https://arxiv.org/abs/2612.33069",
+      "https://arxiv.org/html/2612.33069v1#S4",
+      "https://arxiv.org/html/2612.33069v1#S5.T2",
+      "https://arxiv.org/html/2612.33069v1#S5.T3",
+      "https://xplin13.github.io/EvUBody/",
+      "https://arxiv.org/html/2612.33069v1#S4.F2"
+    ],
+    "analysis": {
+      "problem": "高频操作中 RGB 输入稀疏或模糊，独立的手身重建又可能在腕部不连续。",
+      "method": "最近有效 RGB 预测锚定空间区域，双时间事件窗补充变化；全局和局部特征融合后由空间及因果时间注意力解码。",
+      "inputs_outputs": "输入 RGB、事件与相机内参，输出相机坐标系 15 个身体节点及两组 21 个手节点，30 Hz。",
+      "contribution": "表 2 EV0、k=3、留出 RGB 时间点：合成 OakInk2 MPJPE 23.40→20.97 mm（验证集），Interact 41.79→38.68 mm（测试集）；其无手部细化变体为 38.57 mm，完整模型的 PA-MPJPE 更优。",
+      "limitations": "事件输入因果但重建按论文描述为离线；手部独立 PA 不代表绝对位置。作者稿标为 ICLR 2027 accepted，尚未独立匹配正式会议记录；项目页数据与权重均标 Coming soon。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-23",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.33069v1#S4"
+        },
+        {
+          "label": "arXiv v1 · 表 2",
+          "url": "https://arxiv.org/html/2612.33069v1#S5.T2"
+        },
+        {
+          "label": "arXiv v1 · 表 3",
+          "url": "https://arxiv.org/html/2612.33069v1#S5.T3"
+        },
+        {
+          "label": "作者项目页 · 数据待发布",
+          "url": "https://xplin13.github.io/EvUBody/"
+        },
+        {
+          "label": "OakInk2 · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "利用稀疏 RGB 图像与连续事件流联合恢复上半身和双手的 57 个三维节点。",
+      "steps": [
+        {
+          "title": "RGB 锚点",
+          "description": "稀疏 RGB 估计粗姿态及特征。"
+        },
+        {
+          "title": "事件编码",
+          "description": "聚合短长时间窗全局与手部局部事件。"
+        },
+        {
+          "title": "锚定融合",
+          "description": "最近预测手框固定到下次 RGB 更新，以质量条件融合。"
+        },
+        {
+          "title": "关节解码",
+          "description": "联合建模 57 节点、腕部相对手形与全局身体残差。"
+        }
+      ],
+      "figure_reading": "全局事件、RGB 锚点、局部手特征与联合因果解码。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "arXiv v1 · 方法",
+          "url": "https://arxiv.org/html/2612.33069v1#S4"
+        },
+        {
+          "label": "arXiv v1 · 表 2",
+          "url": "https://arxiv.org/html/2612.33069v1#S5.T2"
+        }
+      ],
+      "reviewed_at": "2026-12-23",
+      "training": "监督 57 节点及 RGB 辅助定位，模拟稀疏观察。",
+      "inference": "不使用真值手框，以历史可用 RGB 和事件流预测三维关节。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.33069v1#S4.F2",
+      "figure_number": "Figure 2",
+      "caption": "全局事件、RGB 锚点、局部手特征与联合因果解码。",
+      "attribution": "Xiaopeng Lin、Aobotao Dai、Ruoqi Yang、Shijie Lian、Bin Yu、Zhaolong Shen、Weiming Zhang、Zhirui Zhang、Kai Chen、Zeke Xie、Bojun Cheng",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
+    "id": "coco-pose-error-diagnosis",
+    "title": "Benchmarking and Error Diagnosis in Multi-Instance Pose Estimation",
+    "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf",
+    "venue": "ICCV",
+    "year": 2017,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Matteo Ruggero Ronchi",
+      "Pietro Perona"
+    ],
+    "summary": "将多人体姿态的误差拆成关节定位、置信度排序、背景误检与漏检并分别评估。",
+    "tags": [
+      "COCO Error Diagnosis",
+      "误差分类",
+      "多人姿态",
+      "OKS"
+    ],
+    "verified_at": "2026-12-23",
+    "sources": [
+      "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf",
+      "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=3",
+      "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=4",
+      "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=5",
+      "https://github.com/matteorr/coco-analyze/blob/release/COCOanalyze_demo.ipynb"
+    ],
+    "analysis": {
+      "problem": "单个 AP 难以解释拥挤、遮挡和关节混淆造成的失败。",
+      "method": "利用真值匹配并按关节相似度区分偏移、左右反置、串人及远离任何标注的错点，再逐类模拟纠正。",
+      "inputs_outputs": "输入已带置信度的二维人体候选及 COCO 标注，输出分类型诊断与条件分组指标。",
+      "contribution": "图区分定位与排序；表 2 的 2016 COCO 两个算法在图像内最优排序比例为 62.4% 和 67.8%，说明排序与坐标质量可分开诊断。",
+      "limitations": "关节 Miss 不等于漏检整个人。真值辅助纠正是历史诊断上限，不能当成新网络可实现的增益；公开工具未运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-23",
+      "sources": [
+        {
+          "label": "ICCV 正文 · 图 3",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=3"
+        },
+        {
+          "label": "ICCV 正文 · §3",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=4"
+        },
+        {
+          "label": "ICCV 正文 · 排序",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=5"
+        },
+        {
+          "label": "作者诊断 notebook",
+          "url": "https://github.com/matteorr/coco-analyze/blob/release/COCOanalyze_demo.ipynb"
+        },
+        {
+          "label": "COCO Keypoints · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将多人体姿态的误差拆成关节定位、置信度排序、背景误检与漏检并分别评估。",
+      "steps": [
+        {
+          "title": "准备预测",
+          "description": "保留图像、人体候选、关键点和原始分数。"
+        },
+        {
+          "title": "匹配与分类",
+          "description": "利用 OKS 将关节错误分类。"
+        },
+        {
+          "title": "区分实例错误",
+          "description": "分开检查分数排序、误检和漏检。"
+        },
+        {
+          "title": "重算指标",
+          "description": "分类型纠正并按可见性、体型与拥挤度分组。"
+        }
+      ],
+      "figure_reading": "定位误差示例及类别，不是网络结构。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "ICCV 正文 · 图 3",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=3"
+        },
+        {
+          "label": "ICCV 正文 · §3",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=4"
+        }
+      ],
+      "reviewed_at": "2026-12-23",
+      "training": "这是评测诊断，不训练姿态网络。",
+      "inference": "固定预测，使用标注对不同错误类型做诊断。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf#page=3",
+      "figure_number": "Figure 3",
+      "caption": "定位误差示例及类别，不是网络结构。",
+      "attribution": "Matteo Ruggero Ronchi、Pietro Perona",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    },
+    "doi": "10.1109/ICCV.2017.48"
+  },
+  {
+    "id": "ccnet-pose-calibration",
+    "title": "On the Calibration of Human Pose Estimation",
+    "url": "https://proceedings.mlr.press/v235/gu24a.html",
+    "venue": "ICML",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Kerui Gu",
+      "Rongyu Chen",
+      "Xuanlong Yu",
+      "Angela Yao"
+    ],
+    "summary": "冻结既有姿态网络和坐标预测，以轻量质量与可见性分支重新校准关节及人体置信度。",
+    "tags": [
+      "CCNet",
+      "置信度校准",
+      "OKS",
+      "评测"
+    ],
+    "verified_at": "2026-12-23",
+    "sources": [
+      "https://proceedings.mlr.press/v235/gu24a.html",
+      "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=3",
+      "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=6",
+      "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=7",
+      "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=8",
+      "https://arxiv.org/abs/2311.17105"
+    ],
+    "analysis": {
+      "problem": "热图峰值与定位质量不总一致，实例分数也可能错误排序。",
+      "method": "在冻结的姿态特征上学习与定位误差相关的关节质量及独立可见性，再聚合关节分数。",
+      "inputs_outputs": "输入既有网络中间特征与关节坐标，输出质量分数；不改变二维坐标。",
+      "contribution": "表 2 COCO val SimpleBaseline R50 256×192 的 AP 72.4→73.3、AR 75.6 不变。表 3 WholeBody Poseur 足部 AP 63.6（整体分数）→68.9（部位分数）→69.2（CCNet）。表 6 SPIN+SBL 在 3DPW 的 PA-MPJPE 58.8→57.8 mm，属于下游加权拟合。",
+      "limitations": "AP 的改善来自排序而非坐标移动。表 5 RLE 实例 Pearson .700→.782，关节 .637→.636，AUSE 5.03→4.22，校准各维度并非都提高。未核验可运行代码或权重。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "论文正文、指定实验表格及已核对的作者入口。",
+      "verified_at": "2026-12-23",
+      "sources": [
+        {
+          "label": "PMLR 正文 · 图 2",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=3"
+        },
+        {
+          "label": "PMLR 正文 · 表 2",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=6"
+        },
+        {
+          "label": "PMLR 正文 · 表 3–5",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=7"
+        },
+        {
+          "label": "PMLR 正文 · 表 6",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=8"
+        },
+        {
+          "label": "预印本",
+          "url": "https://arxiv.org/abs/2311.17105"
+        },
+        {
+          "label": "COCO Keypoints · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        },
+        {
+          "label": "COCO-WholeBody · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-wholebody"
+        },
+        {
+          "label": "MPII Human Pose · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mpii"
+        },
+        {
+          "label": "3DPW · 关联评测数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "冻结既有姿态网络和坐标预测，以轻量质量与可见性分支重新校准关节及人体置信度。",
+      "steps": [
+        {
+          "title": "冻结姿态网络",
+          "description": "保留原有坐标预测与中间特征。"
+        },
+        {
+          "title": "构造监督",
+          "description": "由预测与真值计算逐关节质量。"
+        },
+        {
+          "title": "估计质量",
+          "description": "学习关节质量及独立可见性。"
+        },
+        {
+          "title": "汇总分数",
+          "description": "以校准分数进行实例排序与任务相关汇总。"
+        }
+      ],
+      "figure_reading": "冻结的姿态模型与新增轻量置信度分支。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "PMLR 正文 · 图 2",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=3"
+        },
+        {
+          "label": "PMLR 正文 · 表 2",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=6"
+        }
+      ],
+      "reviewed_at": "2026-12-23",
+      "training": "使用固定姿态输出监督质量与可见性分支。",
+      "inference": "坐标不动，附加分支估计关节质量并重新汇总。"
+    },
+    "figure": {
+      "source": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/gu24a/gu24a.pdf#page=3",
+      "figure_number": "Figure 2",
+      "caption": "冻结的姿态模型与新增轻量置信度分支。",
+      "attribution": "Kerui Gu、Rongyu Chen、Xuanlong Yu、Angela Yao",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    }
+  },
+  {
     "id": "methor",
     "title": "MetHoR: Metric Hand Motion Reconstruction from Egocentric Videos",
     "url": "https://arxiv.org/abs/2612.28413",

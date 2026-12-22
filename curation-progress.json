@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-22",
-  "total": 482,
+  "updated_at": "2026-12-23",
+  "total": 486,
   "counts": {
     "complete": 67,
-    "figure_pending": 415,
+    "figure_pending": 419,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "part-evidence-memory",
+      "category": "Human",
+      "title": "Part-Evidence Memory: Causal and Attributable Temporal Accumulation for mmWave Radar Human Mesh Recovery",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.32579",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-23",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "evubody",
+      "category": "Human",
+      "title": "EvUBody: Resolving Kinematic Ambiguity in Event-Assisted Joint Upper-Body and Hand Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.33069",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-23",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "coco-pose-error-diagnosis",
+      "category": "Human",
+      "title": "Benchmarking and Error Diagnosis in Multi-Instance Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Ronchi_Benchmarking_and_Error_ICCV_2017_paper.pdf",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-23",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "ccnet-pose-calibration",
+      "category": "Human",
+      "title": "On the Calibration of Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.mlr.press/v235/gu24a.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-23",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "methor",
       "category": "Hand",

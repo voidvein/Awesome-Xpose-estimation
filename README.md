@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-23（UTC+8）
+
+- 新收录 EvUBody、Part-Evidence Memory，补录 CCNet 与 COCO Error Diagnosis，共 486 篇。
+- [code](https://github.com/rtb-1005/Part-Evidence-Memory) **[Part-Evidence Memory: Causal and Attributable Temporal Accumulation for mmWave Radar Human Mesh Recovery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=part-evidence-memory)**
+
 ## 最近更新 · 2026-12-22（UTC+8）
 
 - 补录 Click-Pose、ED-Pose、MetHoR，共 482 篇。
