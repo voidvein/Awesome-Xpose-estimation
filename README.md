@@ -4,6 +4,15 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-24（UTC+8）
+
+- 新收录 PB-HOI 和 Touch-AoE，补录 DARK、UDP、PoseFix、AlphaPose、PifPaf，共 493 篇。
+- [code](https://github.com/ilovepose/DarkPose) **[Distribution-Aware Coordinate Representation for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dark)**
+- [code](https://github.com/HuangJunJie2017/UDP-Pose) **[The Devil Is in the Details: Delving Into Unbiased Data Processing for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=udp)**
+- [code](https://github.com/mks0601/PoseFix_RELEASE) **[PoseFix: Model-Agnostic General Human Pose Refinement Network](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posefix)**
+- [code](https://github.com/MVIG-SJTU/AlphaPose) **[AlphaPose: Whole-Body Regional Multi-Person Pose Estimation and Tracking in Real-Time](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=alphapose)**
+- [code](https://github.com/ant-research/Touch-AoE) **[Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=touch-aoe)**
+
 ## 最近更新 · 2026-12-23（UTC+8）
 
 - 新收录 EvUBody、Part-Evidence Memory，补录 CCNet 与 COCO Error Diagnosis，共 486 篇。

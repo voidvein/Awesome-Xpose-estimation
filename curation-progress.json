@@ -1,13 +1,90 @@
 {
-  "updated_at": "2026-12-23",
-  "total": 486,
+  "updated_at": "2026-12-24",
+  "total": 493,
   "counts": {
     "complete": 67,
-    "figure_pending": 419,
+    "figure_pending": 426,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "touch-aoe",
+      "category": "Hand",
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.37032",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "pb-hoi",
+      "category": "Hand",
+      "title": "Physics-based Reconstruction of Hand-Object Interaction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.35608",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "pifpaf",
+      "category": "Human",
+      "title": "PifPaf: Composite Fields for Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR.2019.01225",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "alphapose",
+      "category": "Human",
+      "title": "AlphaPose: Whole-Body Regional Multi-Person Pose Estimation and Tracking in Real-Time",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/TPAMI.2022.3222784",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "posefix",
+      "category": "Human",
+      "title": "PoseFix: Model-Agnostic General Human Pose Refinement Network",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR.2019.00796",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "udp",
+      "category": "Human",
+      "title": "The Devil Is in the Details: Delving Into Unbiased Data Processing for Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR42600.2020.00574",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "dark",
+      "category": "Human",
+      "title": "Distribution-Aware Coordinate Representation for Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR42600.2020.00712",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-24",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "part-evidence-memory",
       "category": "Human",

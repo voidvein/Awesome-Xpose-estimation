@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-23。共 486 篇，已展开 486 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-24。共 493 篇，已展开 493 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,13 @@
 
 ## 已展开并提供原文链接
 
+- [Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=touch-aoe)
+- [Physics-based Reconstruction of Hand-Object Interaction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pb-hoi)
+- [PifPaf: Composite Fields for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pifpaf)
+- [AlphaPose: Whole-Body Regional Multi-Person Pose Estimation and Tracking in Real-Time](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=alphapose)
+- [PoseFix: Model-Agnostic General Human Pose Refinement Network](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posefix)
+- [The Devil Is in the Details: Delving Into Unbiased Data Processing for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=udp)
+- [Distribution-Aware Coordinate Representation for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dark)
 - [Part-Evidence Memory: Causal and Attributable Temporal Accumulation for mmWave Radar Human Mesh Recovery](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=part-evidence-memory)
 - [EvUBody: Resolving Kinematic Ambiguity in Event-Assisted Joint Upper-Body and Hand Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=evubody)
 - [Benchmarking and Error Diagnosis in Multi-Instance Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=coco-pose-error-diagnosis)
