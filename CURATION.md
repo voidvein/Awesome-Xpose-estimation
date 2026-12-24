@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-24。共 493 篇，已展开 493 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-25。共 499 篇，已展开 499 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,12 @@
 
 ## 已展开并提供原文链接
 
+- [Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose)
+- [SLoHa: A 4D Human Locomotion Dataset of Scene-constrained Large-object Handling via a Democratic Data Acquisition Solution](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=sloha)
+- [TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=tricyclejepa)
+- [JRDB-Pose: A Large-Scale Dataset for Multi-Person Pose Estimation and Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jrdb-pose)
+- [PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack21)
+- [PoseTrack: A Benchmark for Human Pose Estimation and Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=posetrack-benchmark)
 - [Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=touch-aoe)
 - [Physics-based Reconstruction of Hand-Object Interaction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pb-hoi)
 - [PifPaf: Composite Fields for Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=pifpaf)

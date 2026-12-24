@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-25（UTC+8）
+
+- 新收录 TriCycleJEPA、SLoHa，补录 PoseTrack、PoseTrack21、JRDB-Pose 及 EViTPose / UniTransPose，共 499 篇。
+- [code](https://github.com/vidal-lab/UniTransPose) **[Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=unitranspose)**
+
 ## 最近更新 · 2026-12-24（UTC+8）
 
 - 新收录 PB-HOI 和 Touch-AoE，补录 DARK、UDP、PoseFix、AlphaPose、PifPaf，共 493 篇。

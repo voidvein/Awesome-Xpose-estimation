@@ -145,6 +145,7 @@ assert.equal(paperPipeline({pipeline:{steps:[{title:'one',description:'text'},{t
 const pipelinePapers=papers.filter(p=>p.pipeline);
 const verifiedAuthorPdf=/^https:\/\/(?:faculty\.cc\.gatech\.edu\/~hic\/CS7616\/Papers\/Yang-Ramanan-2013|www\.cs\.toronto\.edu\/~fleet\/research\/Papers\/handTrackerPAMI|www\.ece\.ualberta\.ca\/~lcheng5\/papers\/XuEtAl_IJCV16|collomosse\.com\/pubs\/Gilbert-IJCV-2019|vision\.imar\.ro\/human3\.6m\/pami-h36m|www\.microsoft\.com\/en-us\/research\/wp-content\/uploads\/2016\/(?:02\/BodyPartRecognition|04\/iccv_2015_camready))\.pdf#page=\d+$/;
 const publisherPreviews=new Map([
+ ["unitranspose", new Set(["https://arxiv.org/pdf/2503.00232v1#page=6", "https://arxiv.org/pdf/2503.00232v1#page=11"])],
  ["pifpaf", new Set(["https://arxiv.org/pdf/1903.06593v2#page=8"])],
  ["touch-aoe", new Set(["https://arxiv.org/pdf/2612.37032v1#page=1", "https://arxiv.org/pdf/2612.37032v1#page=5"])],
  ["alphapose", new Set(["https://arxiv.org/pdf/2211.03375v1#page=3", "https://arxiv.org/pdf/2211.03375v1#page=12"])],

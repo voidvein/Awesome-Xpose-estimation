@@ -1,13 +1,79 @@
 {
-  "updated_at": "2026-12-24",
-  "total": 493,
+  "updated_at": "2026-12-25",
+  "total": 499,
   "counts": {
     "complete": 67,
-    "figure_pending": 426,
+    "figure_pending": 432,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "unitranspose",
+      "category": "Human",
+      "title": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/TPAMI.2026.3701408",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "sloha",
+      "category": "Human",
+      "title": "SLoHa: A 4D Human Locomotion Dataset of Scene-constrained Large-object Handling via a Democratic Data Acquisition Solution",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.36192",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "tricyclejepa",
+      "category": "Human",
+      "title": "TriCycleJEPA: Committing Skeleton Tokens to a Recurrent Tri-Modal Human State",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.39669",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "jrdb-pose",
+      "category": "Human",
+      "title": "JRDB-Pose: A Large-Scale Dataset for Multi-Person Pose Estimation and Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR52729.2023.00466",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "posetrack21",
+      "category": "Human",
+      "title": "PoseTrack21: A Dataset for Person Search, Multi-Object Tracking and Multi-Person Pose Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR52688.2022.02029",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "posetrack-benchmark",
+      "category": "Human",
+      "title": "PoseTrack: A Benchmark for Human Pose Estimation and Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR.2018.00542",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-25",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "touch-aoe",
       "category": "Hand",
