@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-25",
-  "total": 499,
+  "updated_at": "2026-12-26",
+  "total": 503,
   "counts": {
     "complete": 67,
-    "figure_pending": 432,
+    "figure_pending": 436,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "gated-attention-pose-tracking",
+      "category": "Human",
+      "title": "A Gated Attention Transformer for Multi-Person Pose Tracking",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2306.05807v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-26",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "impose",
+      "category": "Human",
+      "title": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2606.04480v2",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-26",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "stb-benchmark",
+      "category": "Hand",
+      "title": "A Hand Pose Tracking Benchmark From Stereo Matching",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/ICIP.2017.8296428",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-26",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "extpose",
+      "category": "Hand",
+      "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+      "status": "figure_pending",
+      "paper_url": "https://proceedings.mlr.press/v267/chen25cs.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-26",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "unitranspose",
       "category": "Human",

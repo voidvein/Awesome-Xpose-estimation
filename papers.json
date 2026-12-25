@@ -1,5 +1,488 @@
 [
   {
+    "id": "gated-attention-pose-tracking",
+    "title": "A Gated Attention Transformer for Multi-Person Pose Tracking",
+    "url": "https://arxiv.org/abs/2306.05807v2",
+    "venue": "ICCV Workshops",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Andreas Döring",
+      "Jürgen Gall"
+    ],
+    "summary": "结合外观与时序姿态相似度的门控注意力，用于在线多人姿态关联与重复轨迹抑制。",
+    "tags": [
+      "PoseTrack21",
+      "PoseTrack18",
+      "关键点 HOTA",
+      "跟踪"
+    ],
+    "verified_at": "2026-12-26",
+    "sources": [
+      "https://arxiv.org/abs/2306.05807v2",
+      "https://arxiv.org/pdf/2306.05807v2#page=3",
+      "https://arxiv.org/pdf/2306.05807v2#page=7",
+      "https://arxiv.org/pdf/2306.05807v2#page=5",
+      "https://arxiv.org/pdf/2306.05807v2#page=6",
+      "https://openaccess.thecvf.com/content/ICCV2023W/AMFG/papers/Doering_A_Gated_Attention_Transformer_for_Multi-Person_Pose_Tracking_ICCVW_2023_paper.pdf#page=1"
+    ],
+    "analysis": {
+      "problem": "快速动作、长时遮挡或相似外观使纯姿态、纯外观关联不稳。",
+      "method": "基于检测和轨迹嵌入的外观注意力与姿态相似度边嵌入门控融合，结合姿态条件 Re-ID、置信度更新与匹配层。",
+      "inputs_outputs": "输入逐帧人体检测框、二维关节和图像特征，输出带身份的二维轨迹。",
+      "contribution": "v2 表 1 PoseTrack21 val：无门控→门控，关键点 HOTA 44.82→53.94、AssA 44.92→62.20；73.6 mAP 与 Tracktor++ correspondence 相同。表 2 框 MOT HOTA 58.42，非关键点分数。",
+      "limitations": "ICCV 2023 AMFG Workshop，不是 ICCV 主会；PoseTrack18 val v1 74 段/v2 170 段，不混合排名。线上关联仍依赖检测/姿态前端；未核验代码权重。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-26",
+      "sources": [
+        {
+          "label": "ICCV 2023 AMFG Workshop 正式论文",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023W/AMFG/papers/Doering_A_Gated_Attention_Transformer_for_Multi-Person_Pose_Tracking_ICCVW_2023_paper.pdf#page=1"
+        },
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=7"
+        },
+        {
+          "label": "关键点与框评测表",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=5"
+        },
+        {
+          "label": "PoseTrack18 版本",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=6"
+        },
+        {
+          "label": "PoseTrack21 · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=posetrack21"
+        },
+        {
+          "label": "PoseTrack (2017 / 2018) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=posetrack"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "结合外观与时序姿态相似度的门控注意力，用于在线多人姿态关联与重复轨迹抑制。",
+      "steps": [
+        {
+          "title": "候选检测",
+          "description": "提取人物框、二维姿态和外观嵌入。"
+        },
+        {
+          "title": "时序相似度",
+          "description": "编码检测与已有轨迹的姿态关系。"
+        },
+        {
+          "title": "门控融合",
+          "description": "自适应组合外观和姿态注意力。"
+        },
+        {
+          "title": "关联更新",
+          "description": "匹配轨迹，抑制重复并更新置信状态。"
+        }
+      ],
+      "figure_reading": "原文图 2 展示检测/轨迹嵌入、编码与门控解码、匹配和轨迹更新。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/pdf/2306.05807v2#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-26",
+      "training": "匹配损失与注意力监督用于训练门控关联；使用 OKS 匹配检测和真值身份。",
+      "inference": "在线匹配与重识别；前端多帧姿态估计条件应固定才可比较关联效果。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/pdf/2306.05807v2#page=3",
+      "figure_number": "Figure 2",
+      "caption": "原文图 2 展示检测/轨迹嵌入、编码与门控解码、匹配和轨迹更新。",
+      "attribution": "Andreas Döring、Jürgen Gall",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published"
+  },
+  {
+    "id": "impose",
+    "title": "IMPose: Closed-Loop Correction Propagation for Interactive Multi-Person Pose Annotation",
+    "url": "https://arxiv.org/abs/2606.04480v2",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Haoyang Ge",
+      "Jian Ma",
+      "Ziwen Wang",
+      "Qihe Wang",
+      "Jianqi Fan",
+      "Hongzhi Yu",
+      "Xingyu Chen",
+      "Kun Li"
+    ],
+    "summary": "将关键点人工纠错作为几何先验传播，经目标帧视觉精修、身份状态更新形成交互视频标注闭环。",
+    "tags": [
+      "PoseTrack21",
+      "交互式标注",
+      "视频跟踪",
+      "3DPW"
+    ],
+    "verified_at": "2026-12-26",
+    "sources": [
+      "https://arxiv.org/abs/2606.04480v2",
+      "https://arxiv.org/html/2606.04480v2#S2.F2",
+      "https://arxiv.org/html/2606.04480v2#S5.SS6",
+      "https://arxiv.org/html/2606.04480v2#S5.SS5",
+      "https://arxiv.org/html/2606.04480v2#S5.SS8"
+    ],
+    "analysis": {
+      "problem": "稀疏人工纠错在跨帧传播中会漂移或混淆人员身份。",
+      "method": "将时序对应与姿态估计解耦，传播几何提示后以目标帧特征精修，维护人员、关节对应状态并将结果反馈后续帧。",
+      "inputs_outputs": "输入 RGB 视频、初始二维姿态与稀疏人工修改；输出修正后的二维关键点、框和身份轨迹。",
+      "contribution": "表 2 PoseTrack21 0→1 模拟真值纠错 mAP 38.87→67.99、HOTA 52.21→64.89；各方法选自身最差关节，不是同一点击位置。图 5 固定五段验证序列、初始化与真值锚点，20 帧 K-OKS 89.03% vs CoTracker 81.41%；长遮挡 OKS≥.75 恢复率 4.13% vs .83%。表 4 八位标注员六段选定片段，PoseTrack21 3.05 vs Click-Pose 10.64 vs AlphaPose+人工 14.10 秒/人。",
+      "limitations": "真值模拟点击、固定传播实验和实测标注劳动分别报告。187,920 新增人员实例及约 355 万次关节、框和 ID 更新不是新增关节点数。代码和扩展数据尚待释放；未新增数据集卡。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-26",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2606.04480v2#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2606.04480v2#S5.SS6"
+        },
+        {
+          "label": "模拟纠错预算",
+          "url": "https://arxiv.org/html/2606.04480v2#S5.SS5"
+        },
+        {
+          "label": "标注耗时",
+          "url": "https://arxiv.org/html/2606.04480v2#S5.SS8"
+        },
+        {
+          "label": "PoseTrack21 · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=posetrack21"
+        },
+        {
+          "label": "3DPW · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将关键点人工纠错作为几何先验传播，经目标帧视觉精修、身份状态更新形成交互视频标注闭环。",
+      "steps": [
+        {
+          "title": "初始化",
+          "description": "检测人物及关节，维护实例轨迹。"
+        },
+        {
+          "title": "接收纠错",
+          "description": "记录人员、关节及几何真值或人工位置。"
+        },
+        {
+          "title": "传播与精修",
+          "description": "将传播结果作为先验，以当前图像精修。"
+        },
+        {
+          "title": "闭环反馈",
+          "description": "更新身份及关键点状态，持续传播。"
+        }
+      ],
+      "figure_reading": "原文图 2 展示初始化、关键点感知跟踪器和纠错之后的视觉精修闭环。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2606.04480v2#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2606.04480v2#S5.SS6"
+        }
+      ],
+      "reviewed_at": "2026-12-26",
+      "training": "使用带纠错条件的姿态模块与关键点感知实例跟踪监督；训练细节以正文为准。",
+      "inference": "先预测，人工或模拟纠错，向后传播并精修。实际人工作业与 oracle 实验独立。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2606.04480v2#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "原文图 2 展示初始化、关键点感知跟踪器和纠错之后的视觉精修闭环。",
+      "attribution": "Haoyang Ge、Jian Ma、Ziwen Wang、Qihe Wang、Jianqi Fan、Hongzhi Yu、Xingyu Chen、Kun Li",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
+    "id": "stb-benchmark",
+    "title": "A Hand Pose Tracking Benchmark From Stereo Matching",
+    "url": "https://doi.org/10.1109/ICIP.2017.8296428",
+    "venue": "ICIP",
+    "year": 2017,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Jiawei Zhang",
+      "Jianbo Jiao",
+      "Mingliang Chen",
+      "Liangqiong Qu",
+      "Xiaobin Xu",
+      "Qingxiong Yang"
+    ],
+    "summary": "建立同步双目与主动深度手姿态基准，评估利用肤色和视差融合进行三维跟踪。",
+    "tags": [
+      "STB",
+      "Stereo",
+      "RGB-D",
+      "单手",
+      "跟踪"
+    ],
+    "verified_at": "2026-12-26",
+    "sources": [
+      "https://doi.org/10.1109/ICIP.2017.8296428",
+      "https://jianbojiao.com/pdfs/icip.pdf#page=2",
+      "https://jianbojiao.com/pdfs/icip.pdf#page=4",
+      "https://arxiv.org/abs/1610.07214",
+      "https://github.com/zhjwustc/icip17_stereo_hand_pose_dataset"
+    ],
+    "analysis": {
+      "problem": "被动双目在纹理不足及复杂背景中难以稳定分割手部与恢复深度。",
+      "method": "同步采集双目和深度，用肤色概率引导视差匹配，并结合深度置信度与颜色分割构建跟踪输入。",
+      "inputs_outputs": "输入同步 RGB 双目（或主动深度对照），输出三维掌心和手指关节位置。",
+      "contribution": "12 段、每段 1500 同步时刻，共 18,000。原文图 5 以每帧最大关节误差阈值统计跟踪成功率；受辅助掩码条件影响。",
+      "limitations": "单个左手；掌心为根而非腕。最坏关节帧成功率与平均关节 PCK/MPJPE 不同。本文未验证独立下载与图像许可。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-26",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://jianbojiao.com/pdfs/icip.pdf#page=2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://jianbojiao.com/pdfs/icip.pdf#page=4"
+        },
+        {
+          "label": "预印本",
+          "url": "https://arxiv.org/abs/1610.07214"
+        },
+        {
+          "label": "作者基准入口",
+          "url": "https://github.com/zhjwustc/icip17_stereo_hand_pose_dataset"
+        },
+        {
+          "label": "STB (Stereo Hand Pose Tracking Benchmark) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=stb"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "建立同步双目与主动深度手姿态基准，评估利用肤色和视差融合进行三维跟踪。",
+      "steps": [
+        {
+          "title": "同步采集",
+          "description": "双目和深度相机、不同背景和手势。"
+        },
+        {
+          "title": "肤色建模",
+          "description": "用在线训练序列适应前景概率。"
+        },
+        {
+          "title": "视差融合",
+          "description": "引导匹配并与颜色分割结合。"
+        },
+        {
+          "title": "跟踪比较",
+          "description": "估计三维关节与主动深度条件对照。"
+        }
+      ],
+      "figure_reading": "原文图 3 从双目匹配到融合手部分割及三维跟踪。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://jianbojiao.com/pdfs/icip.pdf#page=2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://jianbojiao.com/pdfs/icip.pdf#page=4"
+        }
+      ],
+      "reviewed_at": "2026-12-26",
+      "training": "在指定环境用采集序列适配肤色模型；并非现代端到端学习。",
+      "inference": "按相机标定恢复深度，分割后应用姿态跟踪；区别手工辅助掩码。"
+    },
+    "figure": {
+      "source": "https://jianbojiao.com/pdfs/icip.pdf#page=2",
+      "figure_number": "Figure 3",
+      "caption": "原文图 3 从双目匹配到融合手部分割及三维跟踪。",
+      "attribution": "Jiawei Zhang、Jianbo Jiao、Mingliang Chen、Liangqiong Qu、Xiaobin Xu、Qingxiong Yang",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "C",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=49",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "ICIP"
+    },
+    "doi": "10.1109/ICIP.2017.8296428"
+  },
+  {
+    "id": "extpose",
+    "title": "ExtPose: Robust and Coherent Pose Estimation by Extending ViTs",
+    "url": "https://proceedings.mlr.press/v267/chen25cs.html",
+    "venue": "ICML",
+    "year": 2025,
+    "category": "Hand",
+    "dimensions": [
+      "3D",
+      "2D"
+    ],
+    "authors": [
+      "Rongyu Chen",
+      "Li’An Zhuo",
+      "Linlin Yang",
+      "Qi Wang",
+      "Liefeng Bo",
+      "Bang Zhang",
+      "Angela Yao"
+    ],
+    "summary": "利用渲染的二维关节先验和跨帧、跨模态注意力扩展 ViT，改善手和人体三维重建与像素对齐。",
+    "tags": [
+      "ExtPose",
+      "ViTPose",
+      "手部网格",
+      "人体网格",
+      "时序"
+    ],
+    "verified_at": "2026-12-26",
+    "sources": [
+      "https://proceedings.mlr.press/v267/chen25cs.html",
+      "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=4",
+      "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=7",
+      "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=6",
+      "https://gloryyrolg.github.io/extpose/"
+    ],
+    "analysis": {
+      "problem": "单图三维重建可能全局朝向错误，视频逐帧预测不够一致。",
+      "method": "将现有二维预测绘制为骨架图，与 RGB 同形输入并通过共享 ViT 参数及跨帧/模态注意力融合，再回归三维人体或手网格。",
+      "inputs_outputs": "输入 RGB 图像/视频及二维骨架图，输出三维网格和投影关节。",
+      "contribution": "表 2 FreiHAND PA-MPJPE：HaMeR 6.0→ExtPose 4.9 mm。表 3 HO3D(v2) 7.7→7.0 (T=1)→6.9 (T=16) mm。表 4 HInt New Days/VISOR PCK@0.05：ExtPose 59.6/61.1，论文自身 HaMeR 比较 48.0/43.0，但原始 ViTPose 输入达 66.5/70.8。",
+      "limitations": "对齐后的 3D 指标不等于绝对相机坐标；真值二维输入 84.6/83.3 属于 oracle。HaMeR 原文的 HInt 数字不同，不能直接拼接排名。官方项目例图和论文可访问，未核验代码权重。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-26",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=7"
+        },
+        {
+          "label": "三维手部评测",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=6"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://gloryyrolg.github.io/extpose/"
+        },
+        {
+          "label": "HInt (Hand Interactions in the Wild) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hint"
+        },
+        {
+          "label": "FreiHAND · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=freihand"
+        },
+        {
+          "label": "HO-3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        },
+        {
+          "label": "3DPW · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "利用渲染的二维关节先验和跨帧、跨模态注意力扩展 ViT，改善手和人体三维重建与像素对齐。",
+      "steps": [
+        {
+          "title": "二维提示",
+          "description": "先从 RGB 估计二维骨架并渲染为图像。"
+        },
+        {
+          "title": "共享编码",
+          "description": "RGB 与骨架流共享 ViT 参数。"
+        },
+        {
+          "title": "扩展注意力",
+          "description": "跨帧及跨模态交换信息。"
+        },
+        {
+          "title": "网格回归",
+          "description": "预测手/人体参数并投影以核验对齐。"
+        }
+      ],
+      "figure_reading": "原文图 2 展示 RGB 与骨架图输入及共享注意力扩展。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-26",
+      "training": "作者训练扩展的跨帧/跨模态模型；保留二维先验的结构信息。",
+      "inference": "单图 T=1 或多帧联合，输入为预测二维骨架；GT 先验只用于上限实验。"
+    },
+    "figure": {
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25cs/chen25cs.pdf#page=4",
+      "figure_number": "Figure 2",
+      "caption": "原文图 2 展示 RGB 与骨架图输入及共享注意力扩展。",
+      "attribution": "Rongyu Chen、Li’An Zhuo、Linlin Yang、Qi Wang、Liefeng Bo、Bang Zhang、Angela Yao",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    }
+  },
+  {
     "id": "unitranspose",
     "title": "Transformers With Joint Tokens and Local-Global Attention for Efficient Human Pose Estimation",
     "url": "https://doi.org/10.1109/TPAMI.2026.3701408",
@@ -10952,7 +11435,11 @@
         "https://openaccess.thecvf.com/content/CVPR2024/html/Pavlakos_Reconstructing_Hands_in_3D_with_Transformers_CVPR_2024_paper.html",
         "https://arxiv.org/html/2312.05251v1",
         "https://arxiv.org/html/2312.05251v1#S3",
-        "https://arxiv.org/html/2312.05251v1#S2.F2"
+        "https://arxiv.org/html/2312.05251v1#S2.F2",
+        {
+          "label": "HInt (Hand Interactions in the Wild) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hint"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "核对 arXiv v1 正文 §3.5、§4、§5.1–5.3（数据、评测与消融）。未复现训练或独立验证性能；局限栏区分评测边界与失败案例。",
@@ -11353,7 +11840,11 @@
         "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_HandOS_3D_Hand_Reconstruction_in_One_Stage_CVPR_2025_paper.html",
         "https://arxiv.org/html/2412.01537v2",
         "https://arxiv.org/html/2412.01537v2#S3",
-        "https://arxiv.org/html/2412.01537v2#S2.F2"
+        "https://arxiv.org/html/2412.01537v2#S2.F2",
+        {
+          "label": "HInt (Hand Interactions in the Wild) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hint"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "核对 arXiv v2 §3、§4.1–4.2、补充 XII、XIII、XVI（方法、评测协议、效率、失败与局限）。未复现实验。",
@@ -11951,7 +12442,11 @@
       "sources": [
         "https://arxiv.org/abs/2608.11574",
         "https://arxiv.org/html/2608.11574v1",
-        "https://arxiv.org/html/2608.11574v1#S3.F2"
+        "https://arxiv.org/html/2608.11574v1#S3.F2",
+        {
+          "label": "HInt (Hand Interactions in the Wild) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hint"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "limitations_kind": "editorial_scope",
@@ -12164,6 +12659,10 @@
         {
           "label": "RHD · 合成训练与评测集",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rhd"
+        },
+        {
+          "label": "STB (Stereo Hand Pose Tracking Benchmark) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=stb"
         }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
@@ -12462,7 +12961,11 @@
         "https://openaccess.thecvf.com/content_ECCV_2018/papers/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.pdf#page=6",
         "https://openaccess.thecvf.com/content_ECCV_2018/papers/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.pdf#page=7",
         "https://openaccess.thecvf.com/content_ECCV_2018/papers/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.pdf#page=8",
-        "https://openaccess.thecvf.com/content_ECCV_2018/papers/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.pdf#page=4"
+        "https://openaccess.thecvf.com/content_ECCV_2018/papers/Umar_Iqbal_Hand_Pose_Estimation_ECCV_2018_paper.pdf#page=4",
+        {
+          "label": "STB (Stereo Hand Pose Tracking Benchmark) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=stb"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "verification_notes": "已核对主源摘要；未据此声称完成全文精读。局限未获原文支持时留空。",
@@ -45797,7 +46300,11 @@
         "https://openaccess.thecvf.com/content/WACV2023/papers/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.pdf#page=3",
         "https://openaccess.thecvf.com/content/WACV2023/papers/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.pdf#page=4",
         "https://openaccess.thecvf.com/content/WACV2023/papers/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.pdf#page=5",
-        "https://openaccess.thecvf.com/content/WACV2023/papers/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.pdf#page=6"
+        "https://openaccess.thecvf.com/content/WACV2023/papers/Lee_Image-Free_Domain_Generalization_via_CLIP_for_3D_Hand_Pose_Estimation_WACV_2023_paper.pdf#page=6",
+        {
+          "label": "STB (Stereo Hand Pose Tracking Benchmark) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=stb"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对正式记录或预印本摘要，并定向阅读Official WACV 2023 open-access paper 的 PDF 第 3、4、5、6 页，核对方法、训练、推理和图示。",

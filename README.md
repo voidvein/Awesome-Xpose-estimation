@@ -4,6 +4,10 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-26（UTC+8）
+
+- 补录 ExtPose、STB 基准、IMPose、Gated Attention Transformer 四篇，累计 503 篇。
+
 ## 最近更新 · 2026-12-25（UTC+8）
 
 - 新收录 TriCycleJEPA、SLoHa，补录 PoseTrack、PoseTrack21、JRDB-Pose 及 EViTPose / UniTransPose，共 499 篇。
