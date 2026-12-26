@@ -1,5 +1,283 @@
 [
   {
+    "id": "jump-hand",
+    "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
+    "url": "https://doi.org/10.1109/CVPR54509.2026.02645",
+    "venue": "CVPR",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Haohong Kuang",
+      "Yang Xiao",
+      "Changlong Jiang",
+      "Jinghong Zheng",
+      "Hang Xu",
+      "Ran Wang",
+      "Zhiguo Cao",
+      "Joey Tianyi Zhou"
+    ],
+    "summary": "在标定多视角图像中逐关节估计不确定性，引导粗三角化和细网格的视角专家融合。",
+    "tags": [
+      "JUMP-Hand",
+      "多视角",
+      "MoE",
+      "不确定性",
+      "手部三维网格"
+    ],
+    "verified_at": "2026-12-27",
+    "sources": [
+      "https://doi.org/10.1109/CVPR54509.2026.02645",
+      "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1",
+      "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=2",
+      "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=3",
+      "https://changlongjianggit.github.io/",
+      "https://github.com/HaohongKuang/JUMP-Hand",
+      "https://api.crossref.org/works/10.1109/cvpr54509.2026.02645"
+    ],
+    "analysis": {
+      "problem": "各视角的同一关节可见性不同，统一加权可能让遮挡观测污染三维恢复。",
+      "method": "共享多尺度 ResNet-34/FPN 后估计逐关节二维位置及不确定性，对粗三角化加权，再用不确定性门控多视角特征细化网格。",
+      "inputs_outputs": "标定同步多视角 RGB→三维手关节与网格。",
+      "contribution": "补充表 2 OakInk-MV 粗三角化 MPJPE 6.55（常规 DLT）→6.16（可学习 DLT）→5.82 mm（不确定性引导）。表 4 非困难 HO3D-MV POEM→JUMP-Hand MPVPE 15.77→12.15 mm；表 1 六层完整模型 HO3D-MV 为 13.39 mm。",
+      "limitations": "不同阶段和子集不可同榜；表 5 同二维预测 RTMPose 置信度→学习不确定性 MPVPE 16.11→13.39 / 6.38→5.45 / 6.45→5.94 mm（HO3D/DexYCB/OakInk-MV，非联合训练行）。Fig.1 Pearson 0.62 并非校准区间覆盖率。作者仓库为空，未核验模型；主文直连受限，训练详细划分暂未独立核实。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "出版登记与作者主页确认正式记录；直接阅读 CVF 补充材料图 1、表 1–5。主文 PDF 当前未能直接获取；未运行代码。",
+      "verified_at": "2026-12-27",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=2"
+        },
+        {
+          "label": "置信度比较与联合训练",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=3"
+        },
+        {
+          "label": "作者论文入口",
+          "url": "https://changlongjianggit.github.io/"
+        },
+        {
+          "label": "原始代码仓库（暂空）",
+          "url": "https://github.com/HaohongKuang/JUMP-Hand"
+        },
+        {
+          "label": "出版元数据",
+          "url": "https://api.crossref.org/works/10.1109/cvpr54509.2026.02645"
+        },
+        {
+          "label": "DexYCB · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        },
+        {
+          "label": "HO-3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        },
+        {
+          "label": "OakInk · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "在标定多视角图像中逐关节估计不确定性，引导粗三角化和细网格的视角专家融合。",
+      "steps": [
+        {
+          "title": "多视角编码",
+          "description": "各视角 ResNet-34 FPN 多尺度特征统一到 256 通道。"
+        },
+        {
+          "title": "关节概率预测",
+          "description": "逐关节预测二维位置和不确定性。"
+        },
+        {
+          "title": "粗三角化",
+          "description": "依据不确定性确定各观测的三维初始化权重。"
+        },
+        {
+          "title": "专家精化",
+          "description": "关节级软门控融合视角特征，六层解码器精化手网格。"
+        }
+      ],
+      "figure_reading": "补充图 1 展示预测二维不确定性与误差相关性（不是完整网络结构图）；原文结构图未获取，仅链接来源。",
+      "figure_status": "architecture_not_located",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=2"
+        }
+      ],
+      "reviewed_at": "2026-12-27",
+      "training": "补充材料说明不确定性经三维监督端到端优化；主文完整损失与精确训练划分未独立核实。",
+      "inference": "使用模型预测的不确定性而非真值；标定相机和多视角输入是前提。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1",
+      "figure_number": "Supplement Figure 1",
+      "caption": "补充图 1 展示预测二维不确定性与误差相关性（不是完整网络结构图）；原文结构图未获取，仅链接来源。",
+      "attribution": "Haohong Kuang、Yang Xiao、Changlong Jiang、Jinghong Zheng、Hang Xu、Ran Wang、Zhiguo Cao、Joey Tianyi Zhou",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    },
+    "doi": "10.1109/CVPR54509.2026.02645"
+  },
+  {
+    "id": "orpm-single-shot",
+    "title": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB",
+    "url": "https://doi.org/10.1109/3DV.2018.00024",
+    "venue": "3DV",
+    "year": 2018,
+    "category": "Human",
+    "dimensions": [
+      "3D",
+      "2D"
+    ],
+    "authors": [
+      "Dushyant Mehta",
+      "Oleksandr Sotnychenko",
+      "Franziska Mueller",
+      "Weipeng Xu",
+      "Srinath Sridhar",
+      "Gerard Pons-Moll",
+      "Christian Theobalt"
+    ],
+    "summary": "通过固定数量的遮挡鲁棒姿态图与分层读取，单次前向恢复单目图像内多人的根相对三维骨架，并提出合成训练集 MuCo-3DHP 和真实测试集 MuPoTS-3D。",
+    "tags": [
+      "ORPM",
+      "MuPoTS-3D",
+      "MuCo-3DHP",
+      "多人",
+      "遮挡",
+      "单目"
+    ],
+    "verified_at": "2026-12-27",
+    "sources": [
+      "https://doi.org/10.1109/3DV.2018.00024",
+      "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5",
+      "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7",
+      "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=6",
+      "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=4",
+      "https://vcai.mpi-inf.mpg.de/projects/SingleShotMultiPerson/",
+      "https://arxiv.org/abs/1712.03453v3"
+    ],
+    "analysis": {
+      "problem": "遮挡导致关节像素不可靠，先检测框再逐人回归会遗漏多人重叠场景。",
+      "method": "ResNet-50 双流预测二维热图、亲和场及关节三维图；在骨盆、颈部和同肢体多个位置冗余编码，再按可见性分层读取。",
+      "inputs_outputs": "单张 RGB→多人二维关节及骨盆相对三维骨架；17 个模型关节，MuPoTS 评估其中 14 个。",
+      "contribution": "MuPoTS 表 1：ORPM/LCR-Net 全部标注人 3DPCK 65.0/53.8%，匹配人 69.8/62.4%，检测覆盖 93/86%。LCR-Net 比较重定骨长为真值；VNect 使用 GT 裁剪。",
+      "limitations": "匹配人误差不纳入漏检；根相对指标不衡量绝对相机空间定位。两同类关节投影重合时仍有冲突。作者页面有数据入口，未核验运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-27",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7"
+        },
+        {
+          "label": "网络与训练",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=6"
+        },
+        {
+          "label": "数据集",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=4"
+        },
+        {
+          "label": "作者页面",
+          "url": "https://vcai.mpi-inf.mpg.de/projects/SingleShotMultiPerson/"
+        },
+        {
+          "label": "固定预印本",
+          "url": "https://arxiv.org/abs/1712.03453v3"
+        },
+        {
+          "label": "MuPoTS-3D (Multiperson Pose Test Set in 3D) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mupots-3d"
+        },
+        {
+          "label": "MuCo-3DHP (Multiperson Composited 3D Human Pose) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=muco-3dhp"
+        },
+        {
+          "label": "MPI-INF-3DHP · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mpi-inf-3dhp"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "通过固定数量的遮挡鲁棒姿态图与分层读取，单次前向恢复单目图像内多人的根相对三维骨架，并提出合成训练集 MuCo-3DHP 和真实测试集 MuPoTS-3D。",
+      "steps": [
+        {
+          "title": "共享骨干",
+          "description": "ResNet-50 提取图像特征。"
+        },
+        {
+          "title": "二维关联",
+          "description": "预测热图和肢体亲和场，把关节归属到个人。"
+        },
+        {
+          "title": "冗余三维图",
+          "description": "在颈部、骨盆和同肢体位置编码三维关节。"
+        },
+        {
+          "title": "分层读取",
+          "description": "先读取躯干基础姿态，再按可靠性用末端或上游关节细化。"
+        }
+      ],
+      "figure_reading": "原文图 4 的冗余位置图与图 5 的肢体层级读取，解释单帧遮挡恢复。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-27",
+      "training": "COCO 训练骨干及二维关联流；三维流用 MPI-INF-3DHP 或 MuCo-3DHP，按可读出位置的邻域监督三维图。",
+      "inference": "逐人从热图和亲和场确定二维关节；颈/骨盆均无可靠检测则不输出，依据肢体端点可用性逐级细化。"
+    },
+    "figure": {
+      "source": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5",
+      "figure_number": "Figure 4–5",
+      "caption": "原文图 4 的冗余位置图与图 5 的肢体层级读取，解释单帧遮挡恢复。",
+      "attribution": "Dushyant Mehta、Oleksandr Sotnychenko、Franziska Mueller、Weipeng Xu、Srinath Sridhar、Gerard Pons-Moll、Christian Theobalt",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "doi": "10.1109/3DV.2018.00024",
+    "ccf": {
+      "tier": "C",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=49",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "3DV"
+    }
+  },
+  {
     "id": "gated-attention-pose-tracking",
     "title": "A Gated Attention Transformer for Multi-Person Pose Tracking",
     "url": "https://arxiv.org/abs/2306.05807v2",
@@ -33051,7 +33329,7 @@
     "verified_at": "2026-11-17",
     "analysis": {
       "method": "POEM 把标定的多视角图像中的手先三角化成稀疏骨架，再在共同三维坐标中用周围的图像特征逐层优化网格顶点。",
-      "limitations": "多视角立体点嵌入依赖相机几何和观测覆盖；不能将多相机结果直接作为单图手网格成绩。",
+      "limitations": "多视角立体点嵌入依赖相机几何和观测覆盖；不能将多相机结果直接作为单图手网格成绩。 原文 DexYCB-MV 用 S0 且筛去左手（8 视角），HO3D-MV 用 v3 完整 5 视角的 5/2 段划分，OakInk-MV 为 SP2（4 视角）。勿与单图或 HO3D-Eval-MV 混用。",
       "sources": [
         "https://openaccess.thecvf.com/content/CVPR2023/html/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.html",
         "https://arxiv.org/html/2304.04038v1#S3.SS1",
@@ -33059,7 +33337,23 @@
         "https://arxiv.org/html/2304.04038v1#S3.SS3",
         "https://arxiv.org/html/2304.04038v1#S3.F2",
         "https://arxiv.org/html/2304.04038v1#S3.F5",
-        "https://github.com/lixiny/POEM"
+        "https://github.com/lixiny/POEM",
+        {
+          "label": "多视角数据划分 §4.1",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Yang_POEM_Reconstructing_Hand_in_a_Point_Embedded_Multi-View_Stereo_CVPR_2023_paper.pdf#page=7"
+        },
+        {
+          "label": "DexYCB · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        },
+        {
+          "label": "HO-3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        },
+        {
+          "label": "OakInk · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "problem": "多视角二维特征不易直接表达三维几何关联。",
@@ -37031,11 +37325,19 @@
       "method": "用可见关节中心编码二维姿态、骨盆根点编码深度，并用二维姿态引导深度查询。",
       "inputs_outputs": "单张多人图像→绝对三维人体姿态。",
       "contribution": "分开绝对根深度与根相对深度监督，以解耦表示构成单阶段方法。",
-      "limitations": "绝对深度与二维定位采用不同编码；根平移误差应独立报告，不能只看对齐后的三维误差。",
+      "limitations": "绝对深度与二维定位采用不同编码；根平移误差应独立报告，不能只看对齐后的三维误差。 MuPoTS 表 1 匹配人相对/绝对 PCK 为 85.1/41.0，全体为 80.9/39.3；HMOR 全体为 82.0/43.8。全体与匹配列不可混排，差值也不是检测率。",
       "sources": [
         "https://openaccess.thecvf.com/content/CVPR2022/html/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.html",
         "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf",
-        "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=4"
+        "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=4",
+        {
+          "label": "MuPoTS 评测表 1",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7"
+        },
+        {
+          "label": "MuPoTS-3D (Multiperson Pose Test Set in 3D) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mupots-3d"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对摘要及 Official 2022 CVPR open-access paper 的方法相关正文（PDF 第 3, 4, 5, 6 页）、图号与流程；未完成全文逐节精读或独立复现。",
@@ -40822,14 +41124,22 @@
       "method": "LCR-Net 在每张图中为多个人提出带锚姿态的候选区域，随后分类和回归，联合输出二维及三维人体姿态。",
       "inputs_outputs": "自然多人图像→每人的二维和三维姿态。",
       "contribution": "定位、分类与回归共享卷积特征并联合训练，以假设聚合替代简单 NMS。",
-      "limitations": "候选姿态分类和聚合依赖锚姿态覆盖；二维定位和三维对齐误差应分别报告。",
+      "limitations": "候选姿态分类和聚合依赖锚姿态覆盖；二维定位和三维对齐误差应分别报告。 Mehta 等 2018 后续评测按真值骨长重定 LCR-Net，MuPoTS 全部人/匹配人 3DPCK 53.8/62.4；不是 2017 原文结果。",
       "sources": [
         "https://openaccess.thecvf.com/content_cvpr_2017/html/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.html",
         "https://openaccess.thecvf.com/content_cvpr_2017/papers/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.pdf#page=2",
         "https://openaccess.thecvf.com/content_cvpr_2017/papers/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.pdf#page=3",
         "https://openaccess.thecvf.com/content_cvpr_2017/papers/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.pdf#page=4",
         "https://openaccess.thecvf.com/content_cvpr_2017/papers/Rogez_LCR-Net_Localization-Classification-Regression_for_CVPR_2017_paper.pdf#page=5",
-        "https://thoth.inrialpes.fr/src/LCR-Net.html"
+        "https://thoth.inrialpes.fr/src/LCR-Net.html",
+        {
+          "label": "Mehta 等后续 MuPoTS 对照表 1",
+          "url": "https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7"
+        },
+        {
+          "label": "MuPoTS-3D (Multiperson Pose Test Set in 3D) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mupots-3d"
+        }
       ],
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "已核对Official CVPR 2017 open-access paper 的 PDF 第 2、3、4、5 页。",

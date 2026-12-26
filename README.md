@@ -4,6 +4,10 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-27（UTC+8）
+
+- 补录 ORPM（3DV 2018）与 JUMP-Hand（CVPR 2026），累计 505 篇。
+
 ## 最近更新 · 2026-12-26（UTC+8）
 
 - 补录 ExtPose、STB 基准、IMPose、Gated Attention Transformer 四篇，累计 503 篇。

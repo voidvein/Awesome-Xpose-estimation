@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-26",
-  "total": 503,
+  "updated_at": "2026-12-27",
+  "total": 505,
   "counts": {
     "complete": 67,
-    "figure_pending": 436,
+    "figure_pending": 438,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "jump-hand",
+      "category": "Hand",
+      "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR54509.2026.02645",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "architecture_not_located",
+      "reviewed_at": "2026-12-27",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "orpm-single-shot",
+      "category": "Human",
+      "title": "Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/3DV.2018.00024",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-27",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "gated-attention-pose-tracking",
       "category": "Human",

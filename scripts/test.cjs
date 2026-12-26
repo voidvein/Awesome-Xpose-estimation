@@ -205,6 +205,8 @@ for(const p of pipelinePapers){
   (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||
   /^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+#\S+$/.test(s.url)||
   /^https:\/\/openaccess\.thecvf\.com\/content[^#]+\/papers\/[^#]+\.pdf#page=\d+$/.test(s.url)||
+  (p.id==='orpm-single-shot'&&new Set(['https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5','https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7']).has(s.url))||
+  (p.id==='jump-hand'&&new Set(['https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1','https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=2']).has(s.url))||
   (p.id==='handy'&&s.url==='https://openaccess.thecvf.com/content/CVPR2023/supplemental/Potamias_Handy_Towards_a_CVPR_2023_supplemental.pdf#page=1')||
   /^https:\/\/www\.cs\.uic\.edu\/~tangw\/files\/2025_PR_ZhimingZou\.pdf#page=\d+$/.test(s.url)||
   /^https:\/\/link\.springer\.com\/article\/10\.1007\/(?:s42979-023-01796-z|s10462-024-10936-7|s11263-023-01856-0|s11263-018-1118-y)#(?:Sec\d+|figure-\d+)$/.test(s.url)||
