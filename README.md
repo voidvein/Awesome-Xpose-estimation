@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-28（UTC+8）
+
+- 新收录多视角解耦融合研究，补录 HMOR、CDMP、GANerated Hands、SRHandNet，累计 510 篇。
+- [code](https://github.com/mks0601/3DMPPE_POSENET_RELEASE) **[Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet)**
+
 ## 最近更新 · 2026-12-27（UTC+8）
 
 - 补录 ORPM（3DV 2018）与 JUMP-Hand（CVPR 2026），累计 505 篇。

@@ -1,5 +1,669 @@
 [
   {
+    "id": "prior-guided-decoupled-mv",
+    "title": "Prior-guided decoupled convolutional fusion network for multi-view 3D human pose estimation",
+    "url": "https://doi.org/10.1088/1361-6501/aebd06",
+    "venue": "Measurement Science and Technology",
+    "year": 2027,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Yuyuan Li",
+      "Runze Ye",
+      "Sheng Luo"
+    ],
+    "summary": "将多视角人体姿态分为运动学先验增强、无显式标定视角对齐和大核深度卷积时间解码三阶段。",
+    "tags": [
+      "多视角",
+      "免显式标定",
+      "运动学先验",
+      "深度卷积",
+      "时空解耦"
+    ],
+    "verified_at": "2026-12-28",
+    "sources": [
+      "https://doi.org/10.1088/1361-6501/aebd06",
+      "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06",
+      "https://zenodo.org/records/23757355"
+    ],
+    "analysis": {
+      "problem": "传统多视角方法对相机标定敏感，联合建模视角和时序可能增加冗余。",
+      "method": "出版社摘要：先在二维表示中加入解剖约束；再以双分支语义注意权重和几何变换矩阵自适应融合视角；最后用大核 depth-wise 卷积进行时间解码。",
+      "inputs_outputs": "多视角二维表示→三维人体关节序列；摘要未列完整输入协议。",
+      "contribution": "出版社摘要报告 Human3.6M 无标定条件 MPJPE 25.0 mm、7.9M 参数和单样本 9.1ms。2026-12-24 首次在线正式发表，2027 卷 38 015401。",
+      "limitations": "全文受访问限制，尚未核验相机分组、对齐方式、表格、硬件与消融；不能将 9.1ms 视为含二维前端的端到端速度。作者声明 Zenodo 数据入口，目前返回 403，未验证代码、载荷或许可。",
+      "evidence_level": "primary_abstract",
+      "evidence_scope": "出版社摘要、日期及数据可用性声明；未获取全文、未运行代码。",
+      "verified_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06"
+        },
+        {
+          "label": "数据可用性声明（入口尚未验证）",
+          "url": "https://zenodo.org/records/23757355"
+        },
+        {
+          "label": "Human3.6M · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将多视角人体姿态分为运动学先验增强、无显式标定视角对齐和大核深度卷积时间解码三阶段。",
+      "steps": [
+        {
+          "title": "二维表示",
+          "description": "按摘要获取各视角二维姿态表示。"
+        },
+        {
+          "title": "先验增强",
+          "description": "利用运动学解剖约束细化二维表示。"
+        },
+        {
+          "title": "视角对齐",
+          "description": "联合学习语义注意权重与几何变换矩阵。"
+        },
+        {
+          "title": "时序解码",
+          "description": "大核逐通道卷积与时间连续性归纳偏置。"
+        }
+      ],
+      "figure_reading": "仅核验出版社摘要，未取得全文结构图。",
+      "figure_status": "architecture_not_located",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06"
+        }
+      ],
+      "reviewed_at": "2026-12-28",
+      "training": "摘要未提供各损失、参数设置及训练划分，待全文核验。",
+      "inference": "摘要称不需要显式相机标定；输入视角、评测约定与实际运行未核验。"
+    },
+    "figure": {
+      "source": "https://iopscience.iop.org/article/10.1088/1361-6501/aebd06",
+      "figure_number": "原文结构图（未获取）",
+      "caption": "仅核验出版社摘要，未取得全文结构图。",
+      "attribution": "Yuyuan Li、Runze Ye、Sheng Luo",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "doi": "10.1088/1361-6501/aebd06",
+    "published_at": "2026-12-24"
+  },
+  {
+    "id": "srhandnet",
+    "title": "SRHandNet: Real-Time 2D Hand Pose Estimation with Simultaneous Region Localization",
+    "url": "https://doi.org/10.1109/TIP.2019.2955280",
+    "venue": "IEEE TIP",
+    "year": 2020,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Yangang Wang",
+      "Baowen Zhang",
+      "Cong Peng"
+    ],
+    "summary": "统一编码解码网络输出手区域图及 21 个二维关键点热图，可按检测手大小对预测裁剪再执行同一网络。",
+    "tags": [
+      "SRHandNet",
+      "OneHand10K",
+      "2D",
+      "小手",
+      "区域图",
+      "循环检测"
+    ],
+    "verified_at": "2026-12-28",
+    "sources": [
+      "https://doi.org/10.1109/TIP.2019.2955280",
+      "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=3",
+      "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=7",
+      "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=4",
+      "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=5",
+      "https://www.yangangwang.com/papers/WANG-SRH-2019-07.html",
+      "https://pubmed.ncbi.nlm.nih.gov/31796404/"
+    ],
+    "analysis": {
+      "problem": "小手区域分辨率不足，先逐手检测再估计会增加推理成本。",
+      "method": "单网络共享特征，联合预测中心/宽高比例区域图和关键点热图；非极大值抑制获得手框与关节，对小手扩大裁剪再回归。",
+      "inputs_outputs": "单张 RGB→每只手的位置与 21 个二维像素关节。",
+      "contribution": "表 1 PCK@0.2（按 GT 框较长边归一）无→有循环：单手 0.85→0.94，双手 0.70→0.84，小手 0.34→0.55；同表时间 15→30ms，GTX1080Ti。",
+      "limitations": "40FPS 指手框检测；全循环 >20FPS；选择性对小手循环可达 30FPS。自建三类验证非 OneHand10K 标准划分；不可和绝对像素 PCK 混用。训练 Caffe2，作者另列 PyTorch 模型和测试数据，未下载或运行，代码非商业使用。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=7"
+        },
+        {
+          "label": "区域图",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=4"
+        },
+        {
+          "label": "循环与阈值",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=5"
+        },
+        {
+          "label": "作者模型与访问条款",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-07.html"
+        },
+        {
+          "label": "出版记录",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31796404/"
+        },
+        {
+          "label": "OneHand10K · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=onehand10k"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "统一编码解码网络输出手区域图及 21 个二维关键点热图，可按检测手大小对预测裁剪再执行同一网络。",
+      "steps": [
+        {
+          "title": "共享编码解码",
+          "description": "352×352 图像经卷积及多尺度特征解码。"
+        },
+        {
+          "title": "区域图预测",
+          "description": "三通道编码手中心及宽高比例。"
+        },
+        {
+          "title": "关节热图",
+          "description": "预测 21 关节；遮挡未见关节监督为零。"
+        },
+        {
+          "title": "预测反馈",
+          "description": "以区域图裁剪放大再前向回归，小手条件由宽高比例决定。"
+        }
+      ],
+      "figure_reading": "图 2 展示编码解码、中间监督与推理时反馈循环。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-28",
+      "training": "OneHand10K 训练，使用中间监督及联合区域/关键点热图；原始 Caffe2 训练。",
+      "inference": "NMS 后按区域比例决定是否循环；可批量处理多手 ROI，预测映回原图。"
+    },
+    "figure": {
+      "source": "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=3",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示编码解码、中间监督与推理时反馈循环。",
+      "attribution": "Yangang Wang、Baowen Zhang、Cong Peng",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "source": "https://kyc.lsu.edu.cn/_upload/article/files/20/77/2cbaa3754eb9aff9ed74cafed8ff/23a8de02-594c-445f-b084-69b0193c05b3.pdf#page=44",
+      "version": "2026 第七版（目录原文转载）",
+      "venue": "TIP"
+    },
+    "doi": "10.1109/TIP.2019.2955280"
+  },
+  {
+    "id": "ganerated-hands",
+    "title": "GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB",
+    "url": "https://doi.org/10.1109/CVPR.2018.00013",
+    "venue": "CVPR",
+    "year": 2018,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "authors": [
+      "Franziska Mueller",
+      "Florian Bernard",
+      "Oleksandr Sotnychenko",
+      "Dushyant Mehta",
+      "Srinath Sridhar",
+      "Dan Casas",
+      "Christian Theobalt"
+    ],
+    "summary": "使用几何一致的合成到真实外观转换训练联合二维与三维手部回归，并通过运动学优化追踪全局手姿态。",
+    "tags": [
+      "GANerated Hands",
+      "GeoConGAN",
+      "RegNet",
+      "单目 RGB",
+      "手部跟踪",
+      "合成数据"
+    ],
+    "verified_at": "2026-12-28",
+    "sources": [
+      "https://doi.org/10.1109/CVPR.2018.00013",
+      "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=5",
+      "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=7",
+      "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=6",
+      "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/",
+      "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/GANeratedDataset.htm",
+      "https://arxiv.org/abs/1712.01057"
+    ],
+    "analysis": {
+      "problem": "合成图像准确标注与真实外观有域差异，单目二维观测难以确定三维关节与全局尺度。",
+      "method": "GeoConGAN 约束外观转换保持姿态；RegNet 同时输出 21 点二维热图与中指 MCP 相对归一化三维关节；投影层融合两类预测；运动学拟合加时间约束。",
+      "inputs_outputs": "单目 RGB 裁剪→二维关键点、根相对三维；相机内参及已知骨长可用于度量全局三维。",
+      "contribution": "图 7(a) Stereo 全 12 段均未参与训练，合成图像→增加 GANerated 的 3D PCK@50mm 约 0.55→0.80；图 7(b) 另为腕对齐、10 训练/2 测试，AUC 0.948→0.965，未训练 Stereo 版本 0.825。图 7(c) 2D PCK AUC Dexter+Object 0.49→0.64、EgoDexter 0.44→0.54。",
+      "limitations": "后两数据集仅标注可见指尖，不能量化被遮挡关节；单目全局尺度仍有歧义，须提供一条真实骨长。上一帧预测裁剪易累积误差。作者提供注册下载模型及 C++ 库；未下载或运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=7"
+        },
+        {
+          "label": "运动学及尺度",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=6"
+        },
+        {
+          "label": "作者项目及注册入口",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/"
+        },
+        {
+          "label": "数据集官方页面",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/GANeratedDataset.htm"
+        },
+        {
+          "label": "固定预印本",
+          "url": "https://arxiv.org/abs/1712.01057"
+        },
+        {
+          "label": "GANerated Hands Dataset · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ganerated-hands"
+        },
+        {
+          "label": "STB (Stereo Hand Pose Tracking Benchmark) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=stb"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "使用几何一致的合成到真实外观转换训练联合二维与三维手部回归，并通过运动学优化追踪全局手姿态。",
+      "steps": [
+        {
+          "title": "外观转换",
+          "description": "GeoConGAN 训练时保持合成标签几何一致。"
+        },
+        {
+          "title": "图像裁剪",
+          "description": "利用上一帧二维检测初始化下一帧手区域。"
+        },
+        {
+          "title": "联合回归",
+          "description": "RegNet 与投影层联合预测二维热图与归一化相对三维关节。"
+        },
+        {
+          "title": "运动学拟合",
+          "description": "利用二维重投影、三维骨段、关节角限制及时间项恢复姿态。"
+        }
+      ],
+      "figure_reading": "图 6 的 RegNet 联合二维/三维分支和投影层；使用原文链接。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=7"
+        }
+      ],
+      "reviewed_at": "2026-12-28",
+      "training": "约 44 万训练样本，实验中 60% 为 GANerated 图。该训练混合规模不同于发布的 331,499 张数据。",
+      "inference": "首帧中心裁剪，后续依靠上一帧检测；用户骨段适配，已知骨长才能消除绝对尺度歧义。"
+    },
+    "figure": {
+      "source": "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=5",
+      "figure_number": "Figure 6",
+      "caption": "图 6 的 RegNet 联合二维/三维分支和投影层；使用原文链接。",
+      "attribution": "Franziska Mueller、Florian Bernard、Oleksandr Sotnychenko、Dushyant Mehta、Srinath Sridhar、Dan Casas、Christian Theobalt",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    },
+    "doi": "10.1109/CVPR.2018.00013"
+  },
+  {
+    "id": "cdmp-rootnet-posenet",
+    "title": "Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image",
+    "url": "https://doi.org/10.1109/ICCV.2019.01023",
+    "venue": "ICCV",
+    "year": 2019,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Gyeongsik Moon",
+      "Ju Yong Chang",
+      "Kyoung Mu Lee"
+    ],
+    "summary": "将人体检测、根位置绝对深度预测和逐人相对深度估计拆成 DetectNet、RootNet、PoseNet，再通过相机内参联合恢复绝对三维骨架。",
+    "tags": [
+      "CDMP",
+      "RootNet",
+      "PoseNet",
+      "多人",
+      "深度",
+      "单目"
+    ],
+    "verified_at": "2026-12-28",
+    "sources": [
+      "https://doi.org/10.1109/ICCV.2019.01023",
+      "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=3",
+      "https://openaccess.thecvf.com/content_ICCV_2019/supplemental/Moon_Camera_Distance-Aware_Top-Down_ICCV_2019_supplemental.pdf#page=2",
+      "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=6",
+      "https://github.com/mks0601/3DMPPE_ROOTNET_RELEASE",
+      "https://github.com/mks0601/3DMPPE_POSENET_RELEASE",
+      "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7",
+      "https://arxiv.org/abs/1907.11346"
+    ],
+    "analysis": {
+      "problem": "二维框与局部关节不足以确定多人在相机空间的距离。",
+      "method": "DetectNet 输出框，同一裁剪分别估计根的二维位置和绝对深度、关节二维位置与相对深度；合成绝对关节深度，映射回原图再反投影。",
+      "inputs_outputs": "单张 RGB 与内参及参考物理尺度→多人相机坐标三维关节。",
+      "contribution": "补充表 C MuPoTS 绝对 3DPCK 全部/匹配人 31.5/31.8%；DRM 表 1 后续重列相对 PCK 81.8/82.5%。RootNet 单独 AP@25cm 31.0% 是根检测指标，不是 150mm 全身 PCK。",
+      "limitations": "作者 RootNet 测试用未扩展 DetectNet 框；扩展框+预测根仅供 PoseNet；3DPW 的公开根结果使用 GT 框，不能混作端到端结果。权重链接存在但未下载，旧环境尚未运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/supplemental/Moon_Camera_Distance-Aware_Top-Down_ICCV_2019_supplemental.pdf#page=2"
+        },
+        {
+          "label": "训练说明",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=6"
+        },
+        {
+          "label": "RootNet 官方实现",
+          "url": "https://github.com/mks0601/3DMPPE_ROOTNET_RELEASE"
+        },
+        {
+          "label": "PoseNet 官方实现",
+          "url": "https://github.com/mks0601/3DMPPE_POSENET_RELEASE"
+        },
+        {
+          "label": "对照表",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7"
+        },
+        {
+          "label": "预印本",
+          "url": "https://arxiv.org/abs/1907.11346"
+        },
+        {
+          "label": "MuPoTS-3D (Multiperson Pose Test Set in 3D) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mupots-3d"
+        },
+        {
+          "label": "MuCo-3DHP (Multiperson Composited 3D Human Pose) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=muco-3dhp"
+        },
+        {
+          "label": "Human3.6M · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        },
+        {
+          "label": "COCO Keypoints · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将人体检测、根位置绝对深度预测和逐人相对深度估计拆成 DetectNet、RootNet、PoseNet，再通过相机内参联合恢复绝对三维骨架。",
+      "steps": [
+        {
+          "title": "检测",
+          "description": "Mask R-CNN 检测人体并裁剪。"
+        },
+        {
+          "title": "根定位",
+          "description": "RootNet 估计根的图像位置与绝对深度。"
+        },
+        {
+          "title": "相对关节",
+          "description": "PoseNet 估计裁剪像素及根相对深度。"
+        },
+        {
+          "title": "相机反投影",
+          "description": "相对深度加根深度，映射原图像素并结合内参生成三维关节。"
+        }
+      ],
+      "figure_reading": "图 2 显示三模块输入输出和原图反投影；不是直接回归相机平移的单网络。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/supplemental/Moon_Camera_Distance-Aware_Top-Down_ICCV_2019_supplemental.pdf#page=2"
+        }
+      ],
+      "reviewed_at": "2026-12-28",
+      "training": "RootNet / PoseNet 分开训练；MuCo 与额外二维 COCO，Human3.6M 另有协议。根据数据单位设置物理框尺度。",
+      "inference": "以预测检测框与根深度运行；对比时固定框、单位、内参和匹配人群。"
+    },
+    "figure": {
+      "source": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Moon_Camera_Distance-Aware_Top-Down_Approach_for_3D_Multi-Person_Pose_Estimation_From_ICCV_2019_paper.pdf#page=3",
+      "figure_number": "Figure 2",
+      "caption": "图 2 显示三模块输入输出和原图反投影；不是直接回归相机平移的单网络。",
+      "attribution": "Gyeongsik Moon、Ju Yong Chang、Kyoung Mu Lee",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    },
+    "doi": "10.1109/ICCV.2019.01023",
+    "code": "https://github.com/mks0601/3DMPPE_POSENET_RELEASE"
+  },
+  {
+    "id": "hmor",
+    "title": "HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation",
+    "url": "https://doi.org/10.1007/978-3-030-58580-8_15",
+    "venue": "ECCV",
+    "year": 2020,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Can Wang",
+      "Jiefeng Li",
+      "Wentao Liu",
+      "Chen Qian",
+      "Cewu Lu"
+    ],
+    "summary": "将多人之间的深度和骨段角度排序作为分层训练监督，结合共享检测、姿态与粗到细深度预测，恢复相机坐标系内多人三维骨架。",
+    "tags": [
+      "HMOR",
+      "多人",
+      "绝对姿态",
+      "序关系",
+      "单目"
+    ],
+    "verified_at": "2026-12-28",
+    "sources": [
+      "https://doi.org/10.1007/978-3-030-58580-8_15",
+      "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=5",
+      "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=13",
+      "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=11",
+      "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=6",
+      "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7",
+      "https://link.springer.com/chapter/10.1007/978-3-030-58580-8_15",
+      "https://arxiv.org/abs/2008.00206"
+    ],
+    "analysis": {
+      "problem": "逐人裁剪独立估计难以维持同一场景中人物前后关系，准确根相对骨架不一定具有准确绝对位置。",
+      "method": "共享 ResNet-50/FPN 产生人体框、根相对姿态和粗到细深度；实例（所有关节的均值）与关节沿视线方向排序，骨段向量投影角度排序。",
+      "inputs_outputs": "单张 RGB 与内参→多人相机坐标三维关节。",
+      "contribution": "MuPoTS 全部人绝对 PCK Moon 31.5→43.8%，相对 PCK 81.8→82.0%；这是跨论文报告。3DPW 表 4 控制消融的 ABS-MPJPE 169.3→158.2（直接 L1）→119.6 mm（三级序关系），虚拟视角训练后 118.5 mm。",
+      "limitations": "序关系正确不代表绝对深度准确；去深度精化 ABS-MPJPE 133.6 mm，骨段粒子版本 119.5 mm 略低于向量版 119.6 mm，但对齐指标较差。未定位官方代码或权重。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=13"
+        },
+        {
+          "label": "MuPoTS 表 1",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=11"
+        },
+        {
+          "label": "分层定义",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=6"
+        },
+        {
+          "label": "DRM 全体/匹配口径",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Jin_Single-Stage_Is_Enough_Multi-Person_Absolute_3D_Pose_Estimation_CVPR_2022_paper.pdf#page=7"
+        },
+        {
+          "label": "会议原文",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-58580-8_15"
+        },
+        {
+          "label": "预印本（共同第一作者排序不同）",
+          "url": "https://arxiv.org/abs/2008.00206"
+        },
+        {
+          "label": "MuPoTS-3D (Multiperson Pose Test Set in 3D) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mupots-3d"
+        },
+        {
+          "label": "MuCo-3DHP (Multiperson Composited 3D Human Pose) · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=muco-3dhp"
+        },
+        {
+          "label": "3DPW · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=3dpw"
+        },
+        {
+          "label": "CMU Panoptic Studio · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=panoptic"
+        },
+        {
+          "label": "Human3.6M · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human36m"
+        },
+        {
+          "label": "COCO Keypoints · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=coco-keypoints"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将多人之间的深度和骨段角度排序作为分层训练监督，结合共享检测、姿态与粗到细深度预测，恢复相机坐标系内多人三维骨架。",
+      "steps": [
+        {
+          "title": "共享图像特征",
+          "description": "提取全图多尺度特征并定位人框。"
+        },
+        {
+          "title": "并行姿态",
+          "description": "逐人预测二维关节、根相对深度和全图粗深度。"
+        },
+        {
+          "title": "深度残差细化",
+          "description": "用人区域特征修正根深度并反投影。"
+        },
+        {
+          "title": "分层序关系",
+          "description": "训练时分别约束实例/关节深度和投影骨段角度；虚拟视点增强训练。"
+        }
+      ],
+      "figure_reading": "图 1 展示实例、骨段和关节三级监督；并非完整网络图，仅链接原文。",
+      "figure_status": "architecture_not_located",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=5"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=13"
+        }
+      ],
+      "reviewed_at": "2026-12-28",
+      "training": "2D/3D 混合训练；MuCo 合成训练帧 40 万，额外 COCO 2D；虚拟视点采样仅用于训练。",
+      "inference": "输入单目图像，预测框与绝对深度，结合内参反投影，不要求输入多视角图像。"
+    },
+    "figure": {
+      "source": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=5",
+      "figure_number": "Figure 1",
+      "caption": "图 1 展示实例、骨段和关节三级监督；并非完整网络图，仅链接原文。",
+      "attribution": "Can Wang、Jiefeng Li、Wentao Liu、Chen Qian、Cewu Lu",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "B",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/bl/2017-04-25/592064.shtml",
+      "version": "CCF 官方目录",
+      "venue": "ECCV"
+    },
+    "doi": "10.1007/978-3-030-58580-8_15"
+  },
+  {
     "id": "jump-hand",
     "title": "JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction",
     "url": "https://doi.org/10.1109/CVPR54509.2026.02645",

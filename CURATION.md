@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-27。共 505 篇，已展开 505 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-28。共 510 篇，已展开 510 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,11 @@
 
 ## 已展开并提供原文链接
 
+- [Prior-guided decoupled convolutional fusion network for multi-view 3D human pose estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=prior-guided-decoupled-mv)
+- [SRHandNet: Real-Time 2D Hand Pose Estimation with Simultaneous Region Localization](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=srhandnet)
+- [GANerated Hands for Real-Time 3D Hand Tracking from Monocular RGB](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ganerated-hands)
+- [Camera Distance-Aware Top-Down Approach for 3D Multi-Person Pose Estimation From a Single RGB Image](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=cdmp-rootnet-posenet)
+- [HMOR: Hierarchical Multi-Person Ordinal Relations for Monocular Multi-Person 3D Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hmor)
 - [JUMP-Hand: Learning Joint-wise Uncertainty to Gate Mixture of View Experts for Multi-View 3D Hand Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=jump-hand)
 - [Single-Shot Multi-Person 3D Pose Estimation From Monocular RGB](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=orpm-single-shot)
 - [A Gated Attention Transformer for Multi-Person Pose Tracking](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=gated-attention-pose-tracking)

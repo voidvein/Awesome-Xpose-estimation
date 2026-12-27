@@ -205,6 +205,11 @@ for(const p of pipelinePapers){
   (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||
   /^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+#\S+$/.test(s.url)||
   /^https:\/\/openaccess\.thecvf\.com\/content[^#]+\/papers\/[^#]+\.pdf#page=\d+$/.test(s.url)||
+  (p.id==='hmor'&&new Set(["https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=5", "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123480256.pdf#page=13"]).has(s.url))||
+  (p.id==='cdmp-rootnet-posenet'&&new Set(["https://openaccess.thecvf.com/content_ICCV_2019/supplemental/Moon_Camera_Distance-Aware_Top-Down_ICCV_2019_supplemental.pdf#page=2"]).has(s.url))||
+  (p.id==='ganerated-hands'&&new Set(["https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=5", "https://handtracker.mpi-inf.mpg.de/projects/GANeratedHands/content/GANeratedHands_CVPR2018.pdf#page=7"]).has(s.url))||
+  (p.id==='srhandnet'&&new Set(["https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=3", "https://www.yangangwang.com/papers/WANG-SRH-2019-11.pdf#page=7"]).has(s.url))||
+  (p.id==='prior-guided-decoupled-mv'&&new Set(["https://iopscience.iop.org/article/10.1088/1361-6501/aebd06"]).has(s.url))||
   (p.id==='orpm-single-shot'&&new Set(['https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=5','https://virtualhumans.mpi-inf.mpg.de/papers/mehta2018multiperson/mehta2018multiperson.pdf#page=7']).has(s.url))||
   (p.id==='jump-hand'&&new Set(['https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=1','https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kuang_JUMP-Hand_Learning_Joint-wise_CVPR_2026_supplemental.pdf#page=2']).has(s.url))||
   (p.id==='handy'&&s.url==='https://openaccess.thecvf.com/content/CVPR2023/supplemental/Potamias_Handy_Towards_a_CVPR_2023_supplemental.pdf#page=1')||
