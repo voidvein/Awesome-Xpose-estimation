@@ -1,5 +1,391 @@
 [
   {
+    "id": "egocentric-stereo-video-akada",
+    "title": "3D Human Pose Perception from Egocentric Stereo Videos",
+    "url": "https://doi.org/10.1109/CVPR52733.2024.00079",
+    "venue": "CVPR",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Hiroyasu Akada",
+      "Jian Wang",
+      "Vladislav Golyanik",
+      "Christian Theobalt"
+    ],
+    "summary": "将双目鱼眼视频的二维关键点、场景深度与视频时序关节查询融合，缓解自遮挡下的第一人称人体三维估计，并提出 UnrealEgo2 与 UnrealEgo-RW。",
+    "tags": [
+      "UnrealEgo2",
+      "UnrealEgo-RW",
+      "鱼眼",
+      "双目",
+      "场景深度",
+      "Transformer"
+    ],
+    "verified_at": "2026-12-29",
+    "sources": [
+      "https://doi.org/10.1109/CVPR52733.2024.00079",
+      "https://arxiv.org/pdf/2401.00889v2#page=4",
+      "https://arxiv.org/pdf/2401.00889v2#page=5",
+      "https://unrealego.mpi-inf.mpg.de/",
+      "https://github.com/hiroyasuakada/3D-Human-Pose-Perception-from-Egocentric-Stereo-Videos",
+      "https://4dqv.mpi-inf.mpg.de/UnrealEgo2/"
+    ],
+    "analysis": {
+      "problem": "紧凑的眼镜基线及身体自遮挡使单帧深度与局部关节估计不稳定，场景重建可能因遮挡失败。",
+      "method": "双目 2D 模块输出关节热图；使用 SfM 场景重建提供深度，构建无效深度掩码；时间上下文增强人体关节查询，由 Transformer 联合解码三维骨架。",
+      "inputs_outputs": "已标定的双目鱼眼视频→设备相对或骨盆相对三维关节，场景深度作为额外输入。",
+      "contribution": "论文表 3 UnrealEgo-RW 设备相对 MPJPE Baseline 115.95→104.14 mm，PA-MPJPE 85.00→82.18 mm；作者网站另列双数据集训练 72.89 / 56.19 mm，训练设置不同，不混作论文同一行。",
+      "limitations": "场景重建可能缺深度，padding mask 不补出真实深度；对比时统一原始/重投影标注、16 关节与设备坐标，不把相对误差当世界绝对误差。发布代码为推理实现，权重虽列出但未实际运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "CVPR 2024 出版记录、固定 arXiv v2 全文图 3 和表 3、官方数据/推理页；未运行代码。",
+      "verified_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/pdf/2401.00889v2#page=4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/pdf/2401.00889v2#page=5"
+        },
+        {
+          "label": "官方数据与基准",
+          "url": "https://unrealego.mpi-inf.mpg.de/"
+        },
+        {
+          "label": "官方推理实现",
+          "url": "https://github.com/hiroyasuakada/3D-Human-Pose-Perception-from-Egocentric-Stereo-Videos"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://4dqv.mpi-inf.mpg.de/UnrealEgo2/"
+        },
+        {
+          "label": "UnrealEgo-RW · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=unrealego-rw"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将双目鱼眼视频的二维关键点、场景深度与视频时序关节查询融合，缓解自遮挡下的第一人称人体三维估计，并提出 UnrealEgo2 与 UnrealEgo-RW。",
+      "steps": [
+        {
+          "title": "二维估计",
+          "description": "双目 fisheye RGB 视频编码并预测二维关节热图。"
+        },
+        {
+          "title": "背景重建",
+          "description": "从均匀时间窗口估计三维场景与深度；缺失深度设置掩码。"
+        },
+        {
+          "title": "时序查询",
+          "description": "利用视频特征增强关节查询，同时编码热图与深度。"
+        },
+        {
+          "title": "三维解码",
+          "description": "Transformer 结合不同线索回归设备相对或骨盆相对的三维关节。"
+        }
+      ],
+      "figure_reading": "图 3 展示二维热图、场景深度、掩码及视频相关关节查询的融合。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/pdf/2401.00889v2#page=4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/pdf/2401.00889v2#page=5"
+        }
+      ],
+      "reviewed_at": "2026-12-29",
+      "training": "分别训练二维和三维模块；原论文比较使用相应数据划分，作者另提供预训练 UnrealEgo2 的模型。",
+      "inference": "从双目视频构建场景/时序特征；T=5 为论文设置，不是单帧输入。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/pdf/2401.00889v2#page=4",
+      "figure_number": "Figure 3",
+      "caption": "图 3 展示二维热图、场景深度、掩码及视频相关关节查询的融合。",
+      "attribution": "Hiroyasu Akada、Jian Wang、Vladislav Golyanik、Christian Theobalt",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "A",
+      "version": "CCF 推荐目录 · 人工智能",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592031.shtml"
+    },
+    "doi": "10.1109/CVPR52733.2024.00079",
+    "code": "https://github.com/hiroyasuakada/3D-Human-Pose-Perception-from-Egocentric-Stereo-Videos"
+  },
+  {
+    "id": "handloop",
+    "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+    "url": "https://arxiv.org/abs/2612.27022v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Junzhou Chen",
+      "Yuchen Wang",
+      "Huajie Shao",
+      "Gang Zhou",
+      "Jindong Wang",
+      "Kaiwen Guo",
+      "Teresa Lyu"
+    ],
+    "summary": "将手部运动轨迹先验与相机图像反馈闭环结合，修正遮挡和深度歧义中的相机坐标手部重建，并另行输出多模态未来轨迹。",
+    "tags": [
+      "HandLoop",
+      "TWM",
+      "TFM",
+      "MANO",
+      "视频",
+      "手部轨迹"
+    ],
+    "verified_at": "2026-12-29",
+    "sources": [
+      "https://arxiv.org/abs/2612.27022v1",
+      "https://arxiv.org/html/2612.27022v1#S1.F2",
+      "https://arxiv.org/html/2612.27022v1#S5.T2",
+      "https://arxiv.org/html/2612.27022v1#S5",
+      "https://junzhouchen.com/HandLoop/",
+      "https://github.com/Junzhou-Chen/HandLoop",
+      "https://github.com/Junzhou-Chen/HandLoop/releases"
+    ],
+    "analysis": {
+      "problem": "逐帧重建可能形状合理却位置错误；纯时序平滑不重新查看图像。",
+      "method": "HaWoR 初始化，按腕参考系编码 16 节点旋转与腕平移；TWM 关节空间注意力、因果 Mamba 和四专家混合恢复当前状态。TFM 将关节投影回图像、局部和全局注意力校正视觉残差，再送回 TWM。",
+      "inputs_outputs": "RGB 视频、相机内参及手框/裁剪→当前相机空间手姿态与网格、状态不确定性和独立预测的未来轨迹。",
+      "contribution": "表 2 HOT3D 同帧同源手框，HaWoR 40.50→无 TFM 29.31 / 无 TWM 30.62→完整 21.14 mm 相机空间 MPJPE；PA-J 6.83→4.87 mm，完整加速度误差 3.94 m/s² 略高于表 1 HandFlow 3.88。ARCTIC/HO-3D 完整 MPJPE 30.32/26.34 mm。",
+      "limitations": "ARCTIC P2 验证、HO-3D v2 测试、HOT3D 27 段 Aria 留出子集；三者均进入 RGB 训练数据来源，不能称跨数据集零样本。表 1 使用共同手框与各方法原生裁剪，非端到端检测；不是未来轨迹准确率。代码与 release 入口已定位，未运行或下载权重。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.27022v1#S1.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.27022v1#S5.T2"
+        },
+        {
+          "label": "共同手框及评测划分",
+          "url": "https://arxiv.org/html/2612.27022v1#S5"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://junzhouchen.com/HandLoop/"
+        },
+        {
+          "label": "作者代码",
+          "url": "https://github.com/Junzhou-Chen/HandLoop"
+        },
+        {
+          "label": "权重发布入口",
+          "url": "https://github.com/Junzhou-Chen/HandLoop/releases"
+        },
+        {
+          "label": "OakInk2 · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        },
+        {
+          "label": "HOT3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "DexYCB · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        },
+        {
+          "label": "ARCTIC · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "InterHand2.6M · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=interhand26m"
+        },
+        {
+          "label": "GigaHands · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=gigahands"
+        },
+        {
+          "label": "HO-3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将手部运动轨迹先验与相机图像反馈闭环结合，修正遮挡和深度歧义中的相机坐标手部重建，并另行输出多模态未来轨迹。",
+      "steps": [
+        {
+          "title": "轨迹预训练",
+          "description": "九个数据集手轨迹扰动/遮罩训练，当前状态复原和多模态未来速度积分。"
+        },
+        {
+          "title": "视觉初始化",
+          "description": "HaWoR 提供初始状态、形状、图像特征。"
+        },
+        {
+          "title": "投影视觉查询",
+          "description": "以当前状态投影关节，空间偏置交叉注意力给出平移和旋转修正。"
+        },
+        {
+          "title": "闭环恢复",
+          "description": "TWM 结合历史恢复候选状态，重复两轮；最终状态及不确定性写入历史，未来输出不回写。"
+        }
+      ],
+      "figure_reading": "图 2(a) 轨迹预训练，(b) RGB 反馈闭环。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.27022v1#S1.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.27022v1#S5.T2"
+        }
+      ],
+      "reviewed_at": "2026-12-29",
+      "training": "轨迹阶段 20,000 更新；RGB 阶段 10,500 更新（ARCTIC、HO-3D、HOT3D），每三次 RGB 更新插入一次轨迹回放。",
+      "inference": "每帧一次视觉估计，两轮共享参数闭环；未来多模态输出与当前姿态重建分离。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.27022v1#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2(a) 轨迹预训练，(b) RGB 反馈闭环。",
+      "attribution": "Junzhou Chen、Yuchen Wang、Huajie Shao、Gang Zhou、Jindong Wang、Kaiwen Guo、Teresa Lyu",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint",
+    "code": "https://github.com/Junzhou-Chen/HandLoop"
+  },
+  {
+    "id": "egoreal",
+    "title": "EgoReal: Scaling Egocentric 3D Human Pose Estimation in the Wild",
+    "url": "https://arxiv.org/abs/2612.26540v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "authors": [
+      "Hairong Qu",
+      "Hongyu Ma",
+      "Shiqi Zhao",
+      "Kai Shi",
+      "Hai Zhang",
+      "Peng Yin"
+    ],
+    "summary": "利用四视角鱼眼视频生成经人工复核的 SMPL 伪标签，训练从一对双目鱼眼图像恢复人体姿态、形状和根位置的 EgoRealMesh。",
+    "tags": [
+      "EgoReal",
+      "EgoRealMesh",
+      "双目",
+      "鱼眼",
+      "伪标注",
+      "第一人称"
+    ],
+    "verified_at": "2026-12-29",
+    "sources": [
+      "https://arxiv.org/abs/2612.26540v1",
+      "https://arxiv.org/html/2612.26540v1#S3",
+      "https://arxiv.org/html/2612.26540v1#S6",
+      "https://arxiv.org/html/2612.26540v1#S5",
+      "https://arxiv.org/html/2612.26540v1#S4"
+    ],
+    "analysis": {
+      "problem": "日常穿戴视频难以获取光学真值，短基线与遮挡会放大三角化误差。",
+      "method": "先以约 3 万人工标注图像训练共享双目 DINOv3 提取器；四视角联合 SMPL 拟合和人工时序复核扩充监督。冻结提取器后，以关节热图、肢段方向和标定射线构造令牌，跨视角注意力回归 VPoser 潜变量、SMPL 形状和根位姿。",
+      "inputs_outputs": "推理输入单对鱼眼 RGB 与相机标定→15 个关节及相机坐标 SMPL 网格；四视角及时序仅用于离线监督。",
+      "contribution": "表 II(a) 同一网络训练域 MoCap→MoCap+EgoReal，RW 测试髋相对 MPJPE 144.3→121.3 mm、PA 105.9→85.9 mm，MoCap 验证 54.6→54.0 mm。无 RW 训练图像/标签但使用目标标定；含 RW 训练的旧模型 83.3 mm 是另一协议。",
+      "limitations": "2.0M 同步样本、127 人、18 活动是拟合伪标签而非全部光学真值。表 I 选择性诊断使用参考姿态对齐时序与筛选片段，不能视为无偏标签精度；目标装配变换也曾用 RW 诊断。代码、标注、数据仅计划发布，许可未核验。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.26540v1#S3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.26540v1#S6"
+        },
+        {
+          "label": "二维及标定融合",
+          "url": "https://arxiv.org/html/2612.26540v1#S5"
+        },
+        {
+          "label": "采集与标签性质",
+          "url": "https://arxiv.org/html/2612.26540v1#S4"
+        },
+        {
+          "label": "UnrealEgo-RW · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=unrealego-rw"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "利用四视角鱼眼视频生成经人工复核的 SMPL 伪标签，训练从一对双目鱼眼图像恢复人体姿态、形状和根位置的 EgoRealMesh。",
+      "steps": [
+        {
+          "title": "共享二维提取",
+          "description": "冻结 DINOv3，合并双目特征，解码每视角 15 个关节和 14 个肢段方向场。"
+        },
+        {
+          "title": "生成训练监督",
+          "description": "四视角带标定联合 SMPL 优化，DPoser 先验和时序约束后人工复核、迭代扩充。"
+        },
+        {
+          "title": "关节令牌",
+          "description": "热图池化外观、二维位置、方向、置信度与标定射线；低置信位置和射线受抑制。"
+        },
+        {
+          "title": "三维融合",
+          "description": "跨视角注意力与自注意力，回归 VPoser 潜变量及根位姿，经 SMPL 生成网格与关节。"
+        }
+      ],
+      "figure_reading": "图 3 区分离线监督和部署，图 5 展示双目共享提取器。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.26540v1#S3"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.26540v1#S6"
+        }
+      ],
+      "reviewed_at": "2026-12-29",
+      "training": "四视角拟合仅为监督生成；冻结二维提取器，训练 lifting 网络；虚拟相机一致变换观测和参考，无需渲染 RGB。",
+      "inference": "一对标定双目图像，无需四视角或时间窗口；二维前端不接收标定，不代表完整模型无需标定。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.26540v1#S3",
+      "figure_number": "Figure 3 / Figure 5",
+      "caption": "图 3 区分离线监督和部署，图 5 展示双目共享提取器。",
+      "attribution": "Hairong Qu、Hongyu Ma、Shiqi Zhao、Kai Shi、Hai Zhang、Peng Yin",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
     "id": "prior-guided-decoupled-mv",
     "title": "Prior-guided decoupled convolutional fusion network for multi-view 3D human pose estimation",
     "url": "https://doi.org/10.1088/1361-6501/aebd06",

@@ -1,13 +1,46 @@
 {
-  "updated_at": "2026-12-28",
-  "total": 510,
+  "updated_at": "2026-12-29",
+  "total": 513,
   "counts": {
     "complete": 67,
-    "figure_pending": 443,
+    "figure_pending": 446,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "egocentric-stereo-video-akada",
+      "category": "Human",
+      "title": "3D Human Pose Perception from Egocentric Stereo Videos",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/CVPR52733.2024.00079",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-29",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "handloop",
+      "category": "Hand",
+      "title": "HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.27022v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-29",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "egoreal",
+      "category": "Human",
+      "title": "EgoReal: Scaling Egocentric 3D Human Pose Estimation in the Wild",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.26540v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-29",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "prior-guided-decoupled-mv",
       "category": "Human",

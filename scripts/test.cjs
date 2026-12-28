@@ -201,6 +201,7 @@ for(const p of pipelinePapers){
   (p.id==='facescape-dual-expert'&&s.url==='https://www.mdpi.com/1424-8220/26/15/4989')||
   (p.id==='manipose'&&s.url==='https://proceedings.neurips.cc/paper_files/paper/2024/file/c223aaf2c89379cbde179858d3af1b0d-Paper-Conference.pdf#page=3')||
   (p.id==='mask-pose-cascaded-cnn'&&s.url==='https://www.yangangwang.com/papers/WANG-MCC-2018-10.html')||
+  (p.id==='egocentric-stereo-video-akada'&&new Set(['https://arxiv.org/pdf/2401.00889v2#page=4','https://arxiv.org/pdf/2401.00889v2#page=5']).has(s.url))||
   (p.id==='qlot'&&s.url==='https://arxiv.org/pdf/2612.04692v1#page=3')||
   (p.id==='imuposer'&&s.url==='https://karan-ahuja.com/assets/docs/paper/imuposer.pdf#page=4')||
   /^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+#\S+$/.test(s.url)||

@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-29（UTC+8）
+
+- 新收录 EgoReal、HandLoop，补录 CVPR 2024 双目鱼眼方法，累计 513 篇。
+- [code](https://github.com/Junzhou-Chen/HandLoop) **[HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handloop)**
+- [code](https://github.com/hiroyasuakada/3D-Human-Pose-Perception-from-Egocentric-Stereo-Videos) **[3D Human Pose Perception from Egocentric Stereo Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=egocentric-stereo-video-akada)**
+
 ## 最近更新 · 2026-12-28（UTC+8）
 
 - 新收录多视角解耦融合研究，补录 HMOR、CDMP、GANerated Hands、SRHandNet，累计 510 篇。
