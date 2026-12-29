@@ -1,13 +1,46 @@
 {
-  "updated_at": "2026-12-29",
-  "total": 513,
+  "updated_at": "2026-12-30",
+  "total": 516,
   "counts": {
     "complete": 67,
-    "figure_pending": 446,
+    "figure_pending": 449,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "ipn-hands",
+      "category": "Hand",
+      "title": "IPN HandS: Efficient Annotation Tool and Dataset for Skeleton-Based Hand Gesture Recognition",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.3390/app15116321",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-30",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "dopplerjepa",
+      "category": "Human",
+      "title": "DopplerJEPA: Doppler-Informed Joint-Embedding Predictive Architecture for mmWave-Based Human Pose Estimation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.43888v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-30",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "critic-hand",
+      "category": "Hand",
+      "title": "Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.43640v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-30",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "egocentric-stereo-video-akada",
       "category": "Human",

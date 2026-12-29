@@ -1,5 +1,366 @@
 [
   {
+    "id": "ipn-hands",
+    "title": "IPN HandS: Efficient Annotation Tool and Dataset for Skeleton-Based Hand Gesture Recognition",
+    "url": "https://doi.org/10.3390/app15116321",
+    "venue": "Applied Sciences",
+    "year": 2025,
+    "category": "Hand",
+    "dimensions": [
+      "2D"
+    ],
+    "authors": [
+      "Gibran Benitez-Garcia",
+      "Jesus Olivares-Mercado",
+      "Gabriel Sanchez-Perez",
+      "Hiroki Takahashi"
+    ],
+    "summary": "IPN Hand 的手势视频补充逐帧手关键点和修订动作边界，通过交互式标注减少自动检测漂移。",
+    "tags": [
+      "IPN HandS",
+      "MediaPipe",
+      "2D landmarks",
+      "annotation",
+      "gesture"
+    ],
+    "verified_at": "2026-12-30",
+    "sources": [
+      "https://doi.org/10.3390/app15116321",
+      "https://www.mdpi.com/2076-3417/15/11/6321",
+      "https://github.com/GibranBenitez/IPN-hand/blob/2b6972fd08592f949eb561f5c79ee0be708e4bc2/README_HandS.md",
+      "https://gibranbenitez.github.io/IPN_Hand/"
+    ],
+    "analysis": {
+      "problem": "快速动作、遮挡与模糊造成检测失败及手指关键点漂移，逐帧手工标注成本高。",
+      "method": "MediaPipe 初始化后人工调整整手、手指与单个关节；复制插值跨帧修补并修订手势时间边界，使用 LSTM 对改进标注的下游价值进行验证。",
+      "inputs_outputs": "输入原始手势视频与自动关键点→人工校正 2D 手部轨迹和手势区间；不是新的通用姿态估计网络。",
+      "contribution": "作者报告每段约 4,000 帧视频标注耗时 70→27 min；表 6 HandS 训练/测试手势识别准确率 91.2%、平均召回 78.0%，Holistic 为 89.2%/66.9%；表 7 固定 Holistic 测试标注，HandS 训练 89.6%/74.7%。",
+      "limitations": "手势分类指标不等于关键点 AP，模型训练数据变化，不是固定 checkpoint。原始论文 2025 年；数据作者 2026 年发布。下载到的精简元数据 ZIP 哈希与 README 声明不同，不能作为哈希已验证的训练数据。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-30",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.mdpi.com/2076-3417/15/11/6321"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.mdpi.com/2076-3417/15/11/6321"
+        },
+        {
+          "label": "作者发布说明",
+          "url": "https://github.com/GibranBenitez/IPN-hand/blob/2b6972fd08592f949eb561f5c79ee0be708e4bc2/README_HandS.md"
+        },
+        {
+          "label": "原始 IPN 项目",
+          "url": "https://gibranbenitez.github.io/IPN_Hand/"
+        },
+        {
+          "label": "IPN HandS · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ipn-hands"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "IPN Hand 的手势视频补充逐帧手关键点和修订动作边界，通过交互式标注减少自动检测漂移。",
+      "steps": [
+        {
+          "title": "初始标注",
+          "description": "MediaPipe 生成视频逐帧手关键点。"
+        },
+        {
+          "title": "交互修正",
+          "description": "移动整手、手指或单个关节，修正左右手。"
+        },
+        {
+          "title": "时序完善",
+          "description": "拷贝、插值并修订手势动作边界。"
+        },
+        {
+          "title": "下游验证",
+          "description": "将序列输入 LSTM，比较手势识别结果。"
+        }
+      ],
+      "figure_reading": "图 2 为标注界面，图 3 为手动调整方式，不是网络结构。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://www.mdpi.com/2076-3417/15/11/6321"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://www.mdpi.com/2076-3417/15/11/6321"
+        }
+      ],
+      "reviewed_at": "2026-12-30",
+      "training": "交互标注工具本身不训练新姿态估计器；下游 LSTM 使用不同标注训练。",
+      "inference": "工具由自动估计和人工校正组成；下游测试识别手势而不是单独估计关键点。"
+    },
+    "figure": {
+      "source": "https://www.mdpi.com/2076-3417/15/11/6321",
+      "figure_number": "Figures 2–3",
+      "caption": "图 2 为标注界面，图 3 为手动调整方式，不是网络结构。",
+      "attribution": "Gibran Benitez-Garcia、Jesus Olivares-Mercado、Gabriel Sanchez-Perez、Hiroki Takahashi",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "doi": "10.3390/app15116321"
+  },
+  {
+    "id": "dopplerjepa",
+    "title": "DopplerJEPA: Doppler-Informed Joint-Embedding Predictive Architecture for mmWave-Based Human Pose Estimation",
+    "url": "https://arxiv.org/abs/2612.43888v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Hoang Hai Pham",
+      "Shuntian Zheng",
+      "Jiaqi Li",
+      "Xiaoman Lu",
+      "Shuyan Zhang",
+      "Sai Gu",
+      "Hesheng Wang",
+      "Yu Guan"
+    ],
+    "summary": "保留毫米波雷达的多普勒谱，采用空间与多普勒潜变量预测预训练，并以预测惊讶度引导姿态编码。",
+    "tags": [
+      "DopplerJEPA",
+      "mmWave",
+      "Radar",
+      "JEPA",
+      "自监督",
+      "3D skeleton"
+    ],
+    "verified_at": "2026-12-30",
+    "sources": [
+      "https://arxiv.org/abs/2612.43888v1",
+      "https://arxiv.org/html/2612.43888v1#S2.F2",
+      "https://arxiv.org/html/2612.43888v1#S4.T1",
+      "https://arxiv.org/html/2612.43888v1#S5.T2",
+      "https://arxiv.org/html/2612.43888v1#A2"
+    ],
+    "analysis": {
+      "problem": "传感器配置决定可迁移性，原始雷达信号含噪声和杂波，有标签三维数据昂贵。",
+      "method": "骨架点反射模拟真实雷达；保留多普勒谱的 range-azimuth token，经双预测任务学习潜变量。以幅度输入预测多普勒特征的偏差构造秩归一化软注意力先验，下游用可变形解码器回归人体骨架。",
+      "inputs_outputs": "单视角 9 帧 RAD 雷达张量→三维人体关节；使用针对各数据集的预训练与有标签微调。",
+      "contribution": "表 1 全部训练标签：DopplerJEPA real→sim+real，HuPR MPJPE 45.5→41.0、mmRadPose 72.5→65.8、RT-Pose 192.2→178.2 mm；PA 分别 41.6→36.7、62.8→55.6、100.5→93.0 mm。原文 milliMamba 同协议 44.3/74.3/181.0 mm。",
+      "limitations": "各基线统一重训为单视角九帧 RAD，不直接等同原论文成绩；HuPR/mmRadPose 根相对，RT-Pose 绝对位置。低标签实验同时限制真实预训练录像与微调标签，不能当作固定预训练下仅减标签；代码及模拟数据下载未核实。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-30",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.43888v1#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.43888v1#S4.T1"
+        },
+        {
+          "label": "消融",
+          "url": "https://arxiv.org/html/2612.43888v1#S5.T2"
+        },
+        {
+          "label": "补充数据与协议",
+          "url": "https://arxiv.org/html/2612.43888v1#A2"
+        },
+        {
+          "label": "HuPR · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hupr"
+        },
+        {
+          "label": "mmRadPose · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=mmradpose"
+        },
+        {
+          "label": "RT-Pose · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rt-pose"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "保留毫米波雷达的多普勒谱，采用空间与多普勒潜变量预测预训练，并以预测惊讶度引导姿态编码。",
+      "steps": [
+        {
+          "title": "传感器相容模拟",
+          "description": "骨架稀疏点反射，保留运动和场景信号特征。"
+        },
+        {
+          "title": "谱保留令牌",
+          "description": "卷积将空间单元及完整多普勒轴编码，遮蔽空间单元。"
+        },
+        {
+          "title": "两种预测",
+          "description": "预测遮蔽空间目标及从幅度恢复的完整多普勒特征，使用 JEPA 潜变量损失。"
+        },
+        {
+          "title": "引导姿态解码",
+          "description": "冻结预测模型构造谱预测偏差的软先验，微调雷达编码器及可变形姿态解码器。"
+        }
+      ],
+      "figure_reading": "图 2 展示保留谱的 token、空间及多普勒预测和下游注意力。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.43888v1#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.43888v1#S4.T1"
+        }
+      ],
+      "reviewed_at": "2026-12-30",
+      "training": "15 epoch 自监督预训练，每数据集 30 万模拟样本及相应真实录制子集；再有标签微调 15 epoch。",
+      "inference": "单视角九帧输入，非单帧方法；输出协议依数据集而异。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.43888v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示保留谱的 token、空间及多普勒预测和下游注意力。",
+      "attribution": "Hoang Hai Pham、Shuntian Zheng、Jiaqi Li、Xiaoman Lu、Shuyan Zhang、Sai Gu、Hesheng Wang、Yu Guan",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
+    "id": "critic-hand",
+    "title": "Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video",
+    "url": "https://arxiv.org/abs/2612.43640v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Zhexin Liang",
+      "Yuxi Wang",
+      "Wenqi Ouyang",
+      "Xingang Pan"
+    ],
+    "summary": "CriticHand 使用冻结的视频扩散模型作为训练评价器，仅用无手部标注的目标域视频调整现有 MANO 重建模型输出头。",
+    "tags": [
+      "CriticHand",
+      "MANO",
+      "无标注视频",
+      "视频扩散",
+      "第一人称"
+    ],
+    "verified_at": "2026-12-30",
+    "sources": [
+      "https://arxiv.org/abs/2612.43640v1",
+      "https://arxiv.org/html/2612.43640v1#S1.F2",
+      "https://arxiv.org/html/2612.43640v1#S3.T1",
+      "https://arxiv.org/html/2612.43640v1#S2.T5",
+      "https://zhexinliang.github.io/CriticHand_page/",
+      "https://github.com/ZhexinLiang/CriticHand"
+    ],
+    "analysis": {
+      "problem": "第一人称数据的绝对深度与手部尺度受单目歧义影响，现成模型在新设备上可能出现较大空间偏差。",
+      "method": "将预测手网格的深度合成到预先去除手区域的场景深度，冻结条件视频扩散模型，以流匹配残差对可微渲染和手模型回传梯度；SAM 补漏检，单目度量深度约束尺度。",
+      "inputs_outputs": "训练输入视频、相机内参及冻结模型预测；输出更新后的手部重建头，推理不需扩散评价器。",
+      "contribution": "表 1 三目标域均值，ACE-Ego-Hand 相机 MPJPE* 175.06→50.08 mm、PA-MPJPE* 8.90→8.84；ViDiHand 235.05→62.15 mm，检测 F1 0.918→0.989；MINT 56.77→38.19 mm、PA 7.91→7.91。主要改善绝对空间，非所有局部关节精度均提升。",
+      "limitations": "EgoDemo-Std/Pro 按录制划分，Gen-HumanEgo 是未参与适配的域；漏检用均值 MANO 放置在图像中央射线 0.5m 处计罚，星号不是仅匹配手误差。训练仍依赖外部预训练权重与伪深度；400 更新约一张 H200 一天，非实时训练。项目与代码入口已定位，未运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-30",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.43640v1#S1.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.43640v1#S3.T1"
+        },
+        {
+          "label": "分域结果",
+          "url": "https://arxiv.org/html/2612.43640v1#S2.T5"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://zhexinliang.github.io/CriticHand_page/"
+        },
+        {
+          "label": "作者代码",
+          "url": "https://github.com/ZhexinLiang/CriticHand"
+        },
+        {
+          "label": "ARCTIC · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "H2O · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "HOT3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "OakInk2 · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "CriticHand 使用冻结的视频扩散模型作为训练评价器，仅用无手部标注的目标域视频调整现有 MANO 重建模型输出头。",
+      "steps": [
+        {
+          "title": "原始手模型",
+          "description": "从现有重建模型预测每帧 MANO，冻结主干。"
+        },
+        {
+          "title": "构建控制视频",
+          "description": "手区域预先遮蔽，渲染手深度并与场景深度合成，避免复制原手深度捷径。"
+        },
+        {
+          "title": "冻结扩散评价",
+          "description": "对视频扩散流匹配残差求梯度，通过可微渲染调整重建头。"
+        },
+        {
+          "title": "补充正则",
+          "description": "SAM 恢复漏检，单目深度锚定尺度；可联合使用真值训练。"
+        }
+      ],
+      "figure_reading": "图 2 展示 MANO 渲染深度、遮罩场景与冻结视频扩散训练反馈。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.43640v1#S1.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.43640v1#S3.T1"
+        }
+      ],
+      "reviewed_at": "2026-12-30",
+      "training": "无标签设置使用一小时 EgoDemo，联合设置另用 ARCTIC、H2O、HOT3D、OakInk2 的 3.5 小时标注片段。",
+      "inference": "直接使用适配后的原重建模型；扩散评价器仅用于训练。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.43640v1#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示 MANO 渲染深度、遮罩场景与冻结视频扩散训练反馈。",
+      "attribution": "Zhexin Liang、Yuxi Wang、Wenqi Ouyang、Xingang Pan",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint",
+    "code": "https://github.com/ZhexinLiang/CriticHand"
+  },
+  {
     "id": "egocentric-stereo-video-akada",
     "title": "3D Human Pose Perception from Egocentric Stereo Videos",
     "url": "https://doi.org/10.1109/CVPR52733.2024.00079",

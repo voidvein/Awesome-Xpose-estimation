@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-30（UTC+8）
+
+- 新收录 CriticHand、DopplerJEPA，补录 IPN HandS，累计 516 篇。
+- [code](https://github.com/ZhexinLiang/CriticHand) **[Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=critic-hand)**
+
 ## 最近更新 · 2026-12-29（UTC+8）
 
 - 新收录 EgoReal、HandLoop，补录 CVPR 2024 双目鱼眼方法，累计 513 篇。
