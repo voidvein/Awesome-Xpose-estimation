@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-30。共 516 篇，已展开 516 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2026-12-31。共 520 篇，已展开 520 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,10 @@
 
 ## 已展开并提供原文链接
 
+- [CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=charmhand)
+- [HandVista: Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handvista)
+- [RT-Pose: A 4D Radar-Tensor based 3D Human Pose Estimation and Localization Benchmark](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rt-pose-paper)
+- [HuPR: A Benchmark for Human Pose Estimation Using Millimeter Wave Radar](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hupr-paper)
 - [IPN HandS: Efficient Annotation Tool and Dataset for Skeleton-Based Hand Gesture Recognition](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ipn-hands)
 - [DopplerJEPA: Doppler-Informed Joint-Embedding Predictive Architecture for mmWave-Based Human Pose Estimation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=dopplerjepa)
 - [Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=critic-hand)

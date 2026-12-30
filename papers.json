@@ -1,5 +1,559 @@
 [
   {
+    "id": "charmhand",
+    "title": "CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling",
+    "url": "https://arxiv.org/abs/2612.46540v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Xin Zhao",
+      "Pengzhan Zhou",
+      "Ziyi Li",
+      "Zhida Qin",
+      "Wentao Qu",
+      "Chao Chen",
+      "Jia-Wang Bian"
+    ],
+    "summary": "利用解剖区域的可见性、空间支持平面及一维凸风险修正，实现第一人称单帧绝对相机空间手重建。",
+    "tags": [
+      "CharmHand",
+      "DINOv3",
+      "MANO",
+      "Region Transformer",
+      "support plane",
+      "Camera-space"
+    ],
+    "verified_at": "2026-12-31",
+    "sources": [
+      "https://arxiv.org/abs/2612.46540v1",
+      "https://arxiv.org/html/2612.46540v1#S2.F2",
+      "https://arxiv.org/html/2612.46540v1#S3.T1",
+      "https://arxiv.org/html/2612.46540v1#S3.T2",
+      "https://arxiv.org/html/2612.46540v1#S4.T6",
+      "https://arxiv.org/html/2612.46540v1#A5.T10"
+    ],
+    "analysis": {
+      "problem": "遮挡和深度歧义使关键点难以可靠定位，仅由裁剪手图直接回归全局平移易出现相机空间误差。",
+      "method": "冻结 DINOv3，区域引导 Transformer 将 16 个手部 region 的可见性和运动学关系用于旋转/形状回归；区域边界反投影为支撑平面，通过变量投影精化旋转，再预测单调风险斜率并沿几何方向优化平移。",
+      "inputs_outputs": "RGB 单帧、相机内参和冻结 YOLOv8 检测框→MANO 参数及绝对相机坐标。",
+      "contribution": "表 1 六域全测试手（含漏检计罚）：WiLoR→CharmHand F1 96.15→99.02%，CS-MPJPE 48.43→25.55 mm；共同检出手 30.17→20.58 mm，PA 5.71→5.03。表 2 未见 Gen-HumanEgo：全测试 CS 57.92→38.94，共同检出 30.85→28.16。表 6 PRR+Risk 在 EgoDemo Standard 23.71→22.93，但 95% CI 跨零。",
+      "limitations": "全测试手失检以 0.5m 图像中央射线的均值 MANO 计罚，与共同检出手不混报；训练 3617 clips 来自六域，测试 642 clips，另 Gen-HumanEgo 46 clips 不参与训练。不同方法检测器不同；风险模块只修正平移，不改局部关节。代码称未来释放，尚未定位。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-31",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.46540v1#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.46540v1#S3.T1"
+        },
+        {
+          "label": "域外结果",
+          "url": "https://arxiv.org/html/2612.46540v1#S3.T2"
+        },
+        {
+          "label": "风险消融",
+          "url": "https://arxiv.org/html/2612.46540v1#S4.T6"
+        },
+        {
+          "label": "数据划分",
+          "url": "https://arxiv.org/html/2612.46540v1#A5.T10"
+        },
+        {
+          "label": "ARCTIC · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "H2O · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=h2o"
+        },
+        {
+          "label": "HOT3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "OakInk2 · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=oakink2"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "利用解剖区域的可见性、空间支持平面及一维凸风险修正，实现第一人称单帧绝对相机空间手重建。",
+      "steps": [
+        {
+          "title": "检测与特征",
+          "description": "冻结 YOLOv8 和 DINOv3；从手框获取图像 patch。"
+        },
+        {
+          "title": "区域建模",
+          "description": "解剖区域响应、可见性和运动学先验引导 cross/self attention 摘取局部信息。"
+        },
+        {
+          "title": "MANO 与支撑平面",
+          "description": "区域及整体特征回归 pose/shape/wrist，边界反投影建立几何约束。"
+        },
+        {
+          "title": "变量投影与风险",
+          "description": "先求平移并 refine rotation，再使用几何方向上的单调斜率估计一维凸风险最小点。"
+        }
+      ],
+      "figure_reading": "图 2 展示区域引导旋转、支持平面与风险平移修正的分工。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.46540v1#S2.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.46540v1#S3.T1"
+        }
+      ],
+      "reviewed_at": "2026-12-31",
+      "training": "冻结检测器、DINOv3，其余联合训练；风险斜率从指定几何方向上的真实误差导数监督，最终极小化不回传。",
+      "inference": "输入内参与单帧手检测，输出精化 MANO 相机空间关节及网格；不需要时序模型。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.46540v1#S2.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示区域引导旋转、支持平面与风险平移修正的分工。",
+      "attribution": "Xin Zhao、Pengzhan Zhou、Ziyi Li、Zhida Qin、Wentao Qu、Chao Chen、Jia-Wang Bian",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint"
+  },
+  {
+    "id": "handvista",
+    "title": "HandVista: Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation",
+    "url": "https://arxiv.org/abs/2612.46295v1",
+    "venue": "arXiv",
+    "year": 2026,
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "authors": [
+      "Jinglei Zhang",
+      "Bingde Liu",
+      "Yang Zhou",
+      "Kaijing Ma",
+      "Dingning Liu",
+      "Ronghao Dang",
+      "Chao Ma"
+    ],
+    "summary": "将手部几何渲染和受控图像生成结合，构建约 9.3M 合成数据；提出带相机条件及透视投影的 WiLoR 变体。",
+    "tags": [
+      "HandVista",
+      "MANO",
+      "合成数据",
+      "WiLoR",
+      "相机内参",
+      "手物交互"
+    ],
+    "verified_at": "2026-12-31",
+    "sources": [
+      "https://arxiv.org/abs/2612.46295v1",
+      "https://arxiv.org/html/2612.46295v1#S3.F2",
+      "https://arxiv.org/html/2612.46295v1#S4.T4",
+      "https://arxiv.org/html/2612.46295v1#S3.T2",
+      "https://arxiv.org/html/2612.46295v1#S3.T3",
+      "https://arxiv.org/html/2612.46295v1#S6.T5",
+      "https://thundervvv.github.io/HandVista/",
+      "https://github.com/ThunderVVV/HandVista/blob/39f03ae5bc3626f2242343a8aef8a1b1443f7982/README.md",
+      "https://github.com/ThunderVVV/HandVista/blob/39f03ae5bc3626f2242343a8aef8a1b1443f7982/docs/EVAL.md",
+      "https://modelscope.cn/datasets/ThunderVVV/HandVista",
+      "https://modelscope.cn/models/ThunderVVV/WiLoR-Plus-HandVista"
+    ],
+    "analysis": {
+      "problem": "训练图像规模、背景、相机焦距、偏心位置和全身遮挡变化不足，直接图像生成可能破坏关节几何。",
+      "method": "从现有姿态和学习生成的姿态出发，改变相机、手部位置和纹理，渲染控制图；提示 Boogu-Image 保持前景，使用掩码 IoU>0.9 筛选。WiLoR† 加入相机感知 box token 和全图透视投影。",
+      "inputs_outputs": "训练生成带 MANO、3D 关节、网格及内参的 RGB；推理输入 RGB 手框和内参，输出三维手网格及关键点。",
+      "contribution": "表 2/3 WiLoR→WiLoR†+HandVista，FreiHAND PA-MPJPE 5.50→5.36 mm，HO-3D v2 7.50→7.27 mm；AnyHand-WiLoR 7.36→7.27。表 4 同配置 3M→6M→9.3M，FreiHAND 5.55→5.48→5.36，HO-3D 7.73→7.33→7.27。",
+      "limitations": "与原 WiLoR 的比较同时改变数据和相机条件，不是纯数据消融；掩码 IoU 只核验轮廓，不保证每个关节几何完全一致。源姿态包含 FreiHAND 和 HO-3D，源划分/去重未在本文独立核实。作者 12 月 30 日仓库列出数据、模型和评测；ModelScope 返回 503，实际归档/权重未下载。训练及合成代码未发布。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-31",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.46295v1#S3.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.46295v1#S4.T4"
+        },
+        {
+          "label": "基准表 2",
+          "url": "https://arxiv.org/html/2612.46295v1#S3.T2"
+        },
+        {
+          "label": "基准表 3",
+          "url": "https://arxiv.org/html/2612.46295v1#S3.T3"
+        },
+        {
+          "label": "数据构成",
+          "url": "https://arxiv.org/html/2612.46295v1#S6.T5"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://thundervvv.github.io/HandVista/"
+        },
+        {
+          "label": "作者代码",
+          "url": "https://github.com/ThunderVVV/HandVista/blob/39f03ae5bc3626f2242343a8aef8a1b1443f7982/README.md"
+        },
+        {
+          "label": "评测说明",
+          "url": "https://github.com/ThunderVVV/HandVista/blob/39f03ae5bc3626f2242343a8aef8a1b1443f7982/docs/EVAL.md"
+        },
+        {
+          "label": "作者公布数据入口",
+          "url": "https://modelscope.cn/datasets/ThunderVVV/HandVista"
+        },
+        {
+          "label": "作者公布权重",
+          "url": "https://modelscope.cn/models/ThunderVVV/WiLoR-Plus-HandVista"
+        },
+        {
+          "label": "HandVista · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=handvista"
+        },
+        {
+          "label": "FreiHAND · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=freihand"
+        },
+        {
+          "label": "HO-3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho3d"
+        },
+        {
+          "label": "DexYCB · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=dexycb"
+        },
+        {
+          "label": "ARCTIC · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=arctic"
+        },
+        {
+          "label": "HOT3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "将手部几何渲染和受控图像生成结合，构建约 9.3M 合成数据；提出带相机条件及透视投影的 WiLoR 变体。",
+      "steps": [
+        {
+          "title": "姿态与相机采样",
+          "description": "采集已有 MANO 和 DPoser-Hand/GraspXL 姿态；多焦距、位置和截断。"
+        },
+        {
+          "title": "几何渲染",
+          "description": "纹理手或手物及部分全身场景；保留可见掩码与投影标签。"
+        },
+        {
+          "title": "生成与过滤",
+          "description": "结构化提示及渲染条件生成复杂外观，以掩码 IoU 阈值 0.9 筛选。"
+        },
+        {
+          "title": "相机条件训练",
+          "description": "WiLoR 加入相机盒子 token、真实焦距投影和 MANO/2D/3D 监督。"
+        }
+      ],
+      "figure_reading": "图 2 展示从姿态采样到渲染、生成和一致性筛选的合成链路。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2612.46295v1#S3.F2"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2612.46295v1#S4.T4"
+        }
+      ],
+      "reviewed_at": "2026-12-31",
+      "training": "原 WiLoR 约 4.2M 数据与 HandVista 混合采样，概率 0.6/0.4；合成规模消融保持其他训练设置。",
+      "inference": "发布 demo 需内参、单独 detector 和 MANO；README 说明使用 fx 且假设主点居中。评测 FreiHAND v2 3960 帧、HO-3D v2 11524 帧；使用检测框及数据内参。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.46295v1#S3.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示从姿态采样到渲染、生成和一致性筛选的合成链路。",
+      "attribution": "Jinglei Zhang、Bingde Liu、Yang Zhou、Kaijing Ma、Dingning Liu、Ronghao Dang、Chao Ma",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Preprint",
+    "code": "https://github.com/ThunderVVV/HandVista",
+    "code_provenance": {
+      "url": "https://github.com/ThunderVVV/HandVista",
+      "verified_at": "2026-12-31",
+      "source": "https://github.com/ThunderVVV/HandVista/blob/39f03ae5bc3626f2242343a8aef8a1b1443f7982/README.md",
+      "note": "作者发布推理与评测代码；训练、合成未发布。"
+    }
+  },
+  {
+    "id": "rt-pose-paper",
+    "title": "RT-Pose: A 4D Radar-Tensor based 3D Human Pose Estimation and Localization Benchmark",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7989_ECCV_2024_paper.php",
+    "venue": "ECCV",
+    "year": 2024,
+    "category": "Human",
+    "dimensions": [
+      "3D"
+    ],
+    "authors": [
+      "Yuan-Hao Ho",
+      "Jen-Hao Cheng",
+      "Sheng Yao Kuan",
+      "Zhongyu Jiang",
+      "Wenhao Chai",
+      "Hsiang-Wei Huang",
+      "Chih-Lung Lin",
+      "Jenq-Neng Hwang"
+    ],
+    "summary": "RT-Pose 基于同步多模态雷达张量、LiDAR 和 RGB 标注，提出一阶段 HRRadarPose 预测人体中心及关节偏移。",
+    "tags": [
+      "RT-Pose",
+      "HRRadarPose",
+      "4D radar tensor",
+      "3D localization",
+      "HRNet"
+    ],
+    "verified_at": "2026-12-31",
+    "sources": [
+      "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7989_ECCV_2024_paper.php",
+      "https://arxiv.org/html/2407.13930v1#S4.F6",
+      "https://arxiv.org/html/2407.13930v1#S5.T2",
+      "https://arxiv.org/html/2407.13930v1#S3.F5",
+      "https://huggingface.co/datasets/andaba/RT-Pose",
+      "https://github.com/Andy-Cheng/RT-POSE"
+    ],
+    "analysis": {
+      "problem": "保留原始四维张量应对复杂动作及强反射杂波，同时减少点云生成丢失空间与速度信息。",
+      "method": "对笛卡尔雷达张量进行多分辨率三维卷积，最高分辨率特征预测骨盆中心置信图和关节偏移；峰值解码并执行范围 NMS。",
+      "inputs_outputs": "输入单雷达 4D 张量，输出全局三维骨架与人体位置；RGB/LiDAR 主要用于标注阶段。",
+      "contribution": "表 2 HRRadarPose 对 RF-Pose3D：MRPE 29.17→9.91 cm，MPJPE 18.43→9.93 cm，绝对 MPJPE 38.05→14.73 cm。摘要将 9.91 写作 MPJPE，但正文与表 2 明确它是 MRPE。表 5 多普勒消融的 9.91 与表 2 的 9.93 也略有差异。",
+      "limitations": "标注经 HRNet、LiDAR、ZeDO 和人工筛改，并非纯光学动作捕捉；论文采集距离 2–8m，复杂动作仍较难。笛卡尔张量可达每帧 100 MB；与 DopplerJEPA 根中心及绝对协议不能直接横比。未运行代码。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-31",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2407.13930v1#S4.F6"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2407.13930v1#S5.T2"
+        },
+        {
+          "label": "标注流程",
+          "url": "https://arxiv.org/html/2407.13930v1#S3.F5"
+        },
+        {
+          "label": "官方数据",
+          "url": "https://huggingface.co/datasets/andaba/RT-Pose"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/Andy-Cheng/RT-POSE"
+        },
+        {
+          "label": "RT-Pose · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=rt-pose"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "RT-Pose 基于同步多模态雷达张量、LiDAR 和 RGB 标注，提出一阶段 HRRadarPose 预测人体中心及关节偏移。",
+      "steps": [
+        {
+          "title": "同步与标注",
+          "description": "雷达、LiDAR、RGB 时空同步，以二维估计、LiDAR 和 ZeDO 联合优化，人工筛改。"
+        },
+        {
+          "title": "雷达张量",
+          "description": "FFT 后保留空间及速度信息，并转到笛卡尔网格。"
+        },
+        {
+          "title": "高分辨率卷积",
+          "description": "并行多分辨率分支交换特征保留细节。"
+        },
+        {
+          "title": "全局解码",
+          "description": "预测中心热图与关节偏移，在峰值位置解码多人骨架并使用范围 NMS。"
+        }
+      ],
+      "figure_reading": "图 6 展示 HRRadarPose 高分辨率骨干及中心/关节偏移双头。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2407.13930v1#S4.F6"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2407.13930v1#S5.T2"
+        }
+      ],
+      "reviewed_at": "2026-12-31",
+      "training": "训练中心高斯置信图和关节偏移损失，监督来自同步多模态半自动标注。",
+      "inference": "雷达张量单阶段执行关节与中心检测，不需要测试图像。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2407.13930v1#S4.F6",
+      "figure_number": "Figure 6",
+      "caption": "图 6 展示 HRRadarPose 高分辨率骨干及中心/关节偏移双头。",
+      "attribution": "Yuan-Hao Ho、Jen-Hao Cheng、Sheng Yao Kuan、Zhongyu Jiang、Wenhao Chai、Hsiang-Wei Huang、Chih-Lung Lin、Jenq-Neng Hwang",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "ccf": {
+      "tier": "B",
+      "source": "https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/bl/2017-04-25/592064.shtml",
+      "version": "CCF 官方目录",
+      "venue": "ECCV"
+    },
+    "doi": "10.1007/978-3-031-73036-8_7",
+    "code": "https://github.com/Andy-Cheng/RT-POSE"
+  },
+  {
+    "id": "hupr-paper",
+    "title": "HuPR: A Benchmark for Human Pose Estimation Using Millimeter Wave Radar",
+    "url": "https://openaccess.thecvf.com/content/WACV2023/html/Lee_HuPR_A_Benchmark_for_Human_Pose_Estimation_Using_Millimeter_Wave_WACV_2023_paper.html",
+    "venue": "WACV",
+    "year": 2023,
+    "category": "Human",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "authors": [
+      "Shih-Po Lee",
+      "Niraj Prakash Kini",
+      "Wen-Hsiao Peng",
+      "Ching-Wen Ma",
+      "Jenq-Neng Hwang"
+    ],
+    "summary": "以正交双毫米波雷达的速度谱和 RGB 生成伪标注训练二维人体关键点估计器，再利用 VideoPose3D 提升为三维。",
+    "tags": [
+      "HuPR",
+      "mmWave",
+      "Radar",
+      "CSAM",
+      "PRGCN"
+    ],
+    "verified_at": "2026-12-31",
+    "sources": [
+      "https://openaccess.thecvf.com/content/WACV2023/html/Lee_HuPR_A_Benchmark_for_Human_Pose_Estimation_Using_Millimeter_Wave_WACV_2023_paper.html",
+      "https://arxiv.org/html/2210.12564v1#S3.F4",
+      "https://arxiv.org/html/2210.12564v1#S4.T3",
+      "https://arxiv.org/html/2210.12564v1#S4.T2",
+      "https://arxiv.org/html/2210.12564v1#S4.T4",
+      "https://mapl.cs.nycu.edu.tw/HuPR/",
+      "https://github.com/robert80203/HuPR-A-Benchmark-for-Human-Pose-Estimation-Using-Millimeter-Wave-Radar"
+    ],
+    "analysis": {
+      "problem": "雷达在暗光下可提供运动信息，但直接降维丢失速度线索；关节弱反射和跨传感器对齐困难。",
+      "method": "间隔采样保留 VRDAEMap，双流跨尺度注意力融合水平与垂直雷达特征，再以骨架图卷积细化二维置信热图。",
+      "inputs_outputs": "原方法输入双雷达八帧（0.8 s）→14 个关键点热图；外接预训练 VideoPose3D 转换为三维。",
+      "contribution": "固定预处理消融表 2：RAEMap→VRDAEMap，总 AP 61.6→64.3。表 3 基准 57.6→CSAM+PRGCN 63.4，腕 AP 18.8→22.3。表 4 与 mmMesh 比较 71.3→68.2 mm MPJPE，腕 218.2→156.4 mm。",
+      "limitations": "2D 训练和测试参考均是 HRNet 生成，3D 参考来自 VideoPose3D，并非独立光学真值；3D 结果需谨慎解释。单场景单人、六名对象，原作者另有遮挡/低照度测试。九帧单雷达 DopplerJEPA 重训协议不同。未运行代码。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "正式来源或固定预印本版本、图示和指定实验表；未运行代码。",
+      "verified_at": "2026-12-31",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2210.12564v1#S3.F4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2210.12564v1#S4.T3"
+        },
+        {
+          "label": "预处理消融",
+          "url": "https://arxiv.org/html/2210.12564v1#S4.T2"
+        },
+        {
+          "label": "三维评测",
+          "url": "https://arxiv.org/html/2210.12564v1#S4.T4"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://mapl.cs.nycu.edu.tw/HuPR/"
+        },
+        {
+          "label": "官方代码",
+          "url": "https://github.com/robert80203/HuPR-A-Benchmark-for-Human-Pose-Estimation-Using-Millimeter-Wave-Radar"
+        },
+        {
+          "label": "HuPR · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hupr"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "以正交双毫米波雷达的速度谱和 RGB 生成伪标注训练二维人体关键点估计器，再利用 VideoPose3D 提升为三维。",
+      "steps": [
+        {
+          "title": "雷达采集",
+          "description": "水平和垂直雷达与 RGB 同步标定。"
+        },
+        {
+          "title": "谱预处理",
+          "description": "多维 FFT，提取速度窗口，保留复数与多普勒信息。"
+        },
+        {
+          "title": "特征融合",
+          "description": "CSAM 在多尺度上进行跨模态和自注意力。"
+        },
+        {
+          "title": "姿态输出",
+          "description": "PRGCN 细化关节热图；需要三维时以 VideoPose3D 进行后续提升。"
+        }
+      ],
+      "figure_reading": "图 4 给出双雷达、跨尺度融合及姿态图卷积。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文结构图 / 方法",
+          "url": "https://arxiv.org/html/2210.12564v1#S3.F4"
+        },
+        {
+          "label": "实验与评测口径",
+          "url": "https://arxiv.org/html/2210.12564v1#S4.T3"
+        }
+      ],
+      "reviewed_at": "2026-12-31",
+      "training": "以 HRNet 从训练视频生成二维参考；学习雷达热图和骨架图，Adam 0.0001；三维部分使用预训练提升器。",
+      "inference": "仅雷达双视角八帧；二维坐标从热图获得，三维需额外 VideoPose3D。"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2210.12564v1#S3.F4",
+      "figure_number": "Figure 4",
+      "caption": "图 4 给出双雷达、跨尺度融合及姿态图卷积。",
+      "attribution": "Shih-Po Lee、Niraj Prakash Kini、Wen-Hsiao Peng、Ching-Wen Ma、Jenq-Neng Hwang",
+      "note": "仅链接原文图，未转载。"
+    },
+    "status": "Published",
+    "doi": "10.1109/WACV56688.2023.00567",
+    "code": "https://github.com/robert80203/HuPR-A-Benchmark-for-Human-Pose-Estimation-Using-Millimeter-Wave-Radar"
+  },
+  {
     "id": "ipn-hands",
     "title": "IPN HandS: Efficient Annotation Tool and Dataset for Skeleton-Based Hand Gesture Recognition",
     "url": "https://doi.org/10.3390/app15116321",

@@ -4,6 +4,13 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2026-12-31（UTC+8）
+
+- 新收录 CharmHand、HandVista（2026-12-29 预印本），补录 HuPR WACV 2023、RT-Pose ECCV 2024 创始论文，累计 520 篇。
+- [code](https://github.com/ThunderVVV/HandVista) **[HandVista: Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handvista)**
+- [code](https://github.com/robert80203/HuPR-A-Benchmark-for-Human-Pose-Estimation-Using-Millimeter-Wave-Radar) **[HuPR: A Benchmark for Human Pose Estimation Using Millimeter Wave Radar](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=hupr-paper)**
+- [code](https://github.com/Andy-Cheng/RT-POSE) **[RT-Pose: A 4D Radar-Tensor based 3D Human Pose Estimation and Localization Benchmark](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rt-pose-paper)**
+
 ## 最近更新 · 2026-12-30（UTC+8）
 
 - 新收录 CriticHand、DopplerJEPA，补录 IPN HandS，累计 516 篇。

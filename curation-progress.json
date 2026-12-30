@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-30",
-  "total": 516,
+  "updated_at": "2026-12-31",
+  "total": 520,
   "counts": {
     "complete": 67,
-    "figure_pending": 449,
+    "figure_pending": 453,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "charmhand",
+      "category": "Hand",
+      "title": "CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.46540v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-31",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "handvista",
+      "category": "Hand",
+      "title": "HandVista: Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.46295v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-31",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "rt-pose-paper",
+      "category": "Human",
+      "title": "RT-Pose: A 4D Radar-Tensor based 3D Human Pose Estimation and Localization Benchmark",
+      "status": "figure_pending",
+      "paper_url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7989_ECCV_2024_paper.php",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-31",
+      "figure_note": "仅链接原文图，未转载。"
+    },
+    {
+      "id": "hupr-paper",
+      "category": "Human",
+      "title": "HuPR: A Benchmark for Human Pose Estimation Using Millimeter Wave Radar",
+      "status": "figure_pending",
+      "paper_url": "https://openaccess.thecvf.com/content/WACV2023/html/Lee_HuPR_A_Benchmark_for_Human_Pose_Estimation_Using_Millimeter_Wave_WACV_2023_paper.html",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2026-12-31",
+      "figure_note": "仅链接原文图，未转载。"
+    },
     {
       "id": "ipn-hands",
       "category": "Hand",
