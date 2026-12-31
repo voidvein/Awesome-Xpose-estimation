@@ -1,13 +1,57 @@
 {
-  "updated_at": "2026-12-31",
-  "total": 520,
+  "updated_at": "2027-01-01",
+  "total": 524,
   "counts": {
     "complete": 67,
-    "figure_pending": 453,
+    "figure_pending": 457,
     "pending": 0
   },
   "completion_standard": "Source-checked module-level pipeline or survey classification, separate use contexts, and a figure guide. Embed paper originals when reuse permission is clear, otherwise link to the original figure or method section. Summaries alone do not count.",
   "entries": [
+    {
+      "id": "eventpointmesh-paper",
+      "category": "Human",
+      "title": "EventPointMesh: Human Mesh Recovery Solely From Event Point Clouds",
+      "status": "figure_pending",
+      "paper_url": "https://doi.org/10.1109/TVCG.2024.3462816",
+      "reading_level": "primary_project_and_implementation",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2027-01-01",
+      "figure_note": "只链接原文，不转载图像。"
+    },
+    {
+      "id": "phoir",
+      "category": "Hand",
+      "title": "PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.48124v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2027-01-01",
+      "figure_note": "只链接原文，不转载图像。"
+    },
+    {
+      "id": "bytehand",
+      "category": "Hand",
+      "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.47693v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "architecture_not_located",
+      "reviewed_at": "2027-01-01",
+      "figure_note": "只链接原文，不转载图像。"
+    },
+    {
+      "id": "vimo",
+      "category": "Hand",
+      "title": "ViMo: Visual-Motion Context for Causal 3D Hand Pose Reconstruction",
+      "status": "figure_pending",
+      "paper_url": "https://arxiv.org/abs/2612.48197v1",
+      "reading_level": "primary_abstract_and_targeted_fulltext",
+      "figure_status": "original_link_only",
+      "reviewed_at": "2027-01-01",
+      "figure_note": "只链接原文，不转载图像。"
+    },
     {
       "id": "charmhand",
       "category": "Hand",

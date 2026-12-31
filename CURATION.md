@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2026-12-31。共 520 篇，已展开 520 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2027-01-01。共 524 篇，已展开 524 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,10 @@
 
 ## 已展开并提供原文链接
 
+- [EventPointMesh: Human Mesh Recovery Solely From Event Point Clouds](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=eventpointmesh-paper)
+- [PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=phoir)
+- [ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=bytehand)
+- [ViMo: Visual-Motion Context for Causal 3D Hand Pose Reconstruction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=vimo)
 - [CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=charmhand)
 - [HandVista: Scaling and Diversifying 3D Hand Pose Data through Rendering-Conditioned Image Generation](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=handvista)
 - [RT-Pose: A 4D Radar-Tensor based 3D Human Pose Estimation and Localization Benchmark](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=rt-pose-paper)

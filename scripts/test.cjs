@@ -198,6 +198,7 @@ for(const p of pipelinePapers){
  assert.ok(pipeline.steps.length>=4,`${p.id}: module-level steps`);
  assert.ok(paperFigures(p).some(f=>f.src)||(p.pipeline.figure_status==='original_link_only'||p.pipeline.figure_status==='architecture_not_located')&&paperFigures(p).some(f=>f.source),`${p.id}: pipeline needs a verified figure or an explicitly pending original-source link`);
  assert.ok(pipeline.sources.every(s=>
+  (p.id==='eventpointmesh-paper'&&new Set(["https://ryosukehori.github.io/EPM_ProjectPage/", "https://github.com/RyosukeHori/EventPointMesh/blob/db9434abbe4550aa6076e72877e3e8c79baaf5ba/src/config/DAVIS_all_15f_imgFPS_GL.yaml"]).has(s.url))||
   (p.id==='ipn-hands'&&s.url==='https://www.mdpi.com/2076-3417/15/11/6321')||
   (p.id==='facescape-dual-expert'&&s.url==='https://www.mdpi.com/1424-8220/26/15/4989')||
   (p.id==='manipose'&&s.url==='https://proceedings.neurips.cc/paper_files/paper/2024/file/c223aaf2c89379cbde179858d3af1b0d-Paper-Conference.pdf#page=3')||

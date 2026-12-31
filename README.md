@@ -4,6 +4,11 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2027-01-01（UTC+8）
+
+- 新收录 ViMo、ByteHand、PHOIR（2026-12-30 预印本），补录 EventPointMesh（TVCG 2025），累计 524 篇；补充 EHR 评测口径。
+- [code](https://github.com/RyosukeHori/EventPointMesh) **[EventPointMesh: Human Mesh Recovery Solely From Event Point Clouds](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=eventpointmesh-paper)**
+
 ## 最近更新 · 2026-12-31（UTC+8）
 
 - 新收录 CharmHand、HandVista（2026-12-29 预印本），补录 HuPR WACV 2023、RT-Pose ECCV 2024 创始论文，累计 520 篇。
