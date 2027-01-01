@@ -1,5 +1,314 @@
 [
   {
+    "id": "share-stereo-hand",
+    "title": "SHaRe: Stereo 3D Hand Reconstruction from Egocentric Videos in the Wild",
+    "authors": [
+      "Xinhai Chang",
+      "Ziyi Zhao",
+      "Yang Bai",
+      "Tianle Chen",
+      "Tianyi Yang",
+      "Yuehan Liu",
+      "Yuluyang Xie",
+      "Jiaheng Li",
+      "Wenzheng Chen"
+    ],
+    "category": "Hand",
+    "dimensions": [
+      "3D"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "status": "Preprint",
+    "url": "https://arxiv.org/abs/2612.49221v1",
+    "code": "https://github.com/DepthCore-Intelligence/SHaRe",
+    "summary": "以显式度量深度、全图视觉和双目表面投影统一单目/双目手姿，在冻结空间网络上进行因果时序细化。",
+    "tags": [
+      "SHaRe",
+      "stereo",
+      "egocentric",
+      "MANO",
+      "metric depth",
+      "causal"
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2612.49221v1",
+      "https://arxiv.org/html/2612.49221v1#S1.F2",
+      "https://arxiv.org/html/2612.49221v1#S4.T2",
+      "https://arxiv.org/html/2612.49221v1#S3.T1",
+      "https://arxiv.org/html/2612.49221v1#S4.T3",
+      "https://arxiv.org/html/2612.49221v1#S4.T4",
+      "https://arxiv.org/html/2612.49221v1#S4.T5",
+      "https://depthcore-intelligence.github.io/SHaRe/",
+      "https://github.com/DepthCore-Intelligence/SHaRe",
+      "https://huggingface.co/WalkerCH/SHaRe"
+    ],
+    "verified_at": "2027-01-02",
+    "analysis": {
+      "problem": "单目尺度深度耦合，双目手部外表面深度不同于内部骨骼位置，实际头戴相机和手套造成域差异。",
+      "method": "全图 DINOv3-L 与可换立体深度编码；不确定性门控融合单目与几何腕深；每手投影 21 关节和 64 MANO 表面点到双眼特征，Point-First Head 细化，冻结空间主干后用 0.14M MLP 因果更新。",
+      "inputs_outputs": "标定双目或给定内参的单目视频→穿戴者双手存在概率、左相机坐标系 21 点和 778 顶点 MANO。",
+      "contribution": "表 2 五数据集等权均值，StereoHand 28.23、SHaRe 单目 20.70、同一 dense 权重双目 13.51 mm Abs-MPJPE；EHLE 零样本 AP50 90.24%。表 5 sparse 独立训练 14.13 mm；batch8 134.41 FPS，batch1 19.92 ms/帧。表 4 三集抖动 −24.4%，lag 4.46 ms，快速运动 Abs +1.3%。",
+      "limitations": "Abs 是匹配手误差，漏检用 Abs-p 另罚固定 0.5 m 参考位，非固定毫米罚分。Human-1M Glove 是留出域内集，不是零样本；EHLE AP50 是定位指标。表 5 RTX PRO 5000 BF16 96 帧片段，含传输和前后处理；38.26/141.64 FPS 为 batch8，不等同单帧延迟。Sparse 权重独立；仅检阅代码/数据卡未运行。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对正式/固定版原文、图表及作者公开代码说明；未运行模型。",
+      "verified_at": "2027-01-02",
+      "sources": [
+        {
+          "label": "固定预印本",
+          "url": "https://arxiv.org/abs/2612.49221v1"
+        },
+        {
+          "label": "图 2 · 方法",
+          "url": "https://arxiv.org/html/2612.49221v1#S1.F2"
+        },
+        {
+          "label": "表 2 · 五基准平均",
+          "url": "https://arxiv.org/html/2612.49221v1#S4.T2"
+        },
+        {
+          "label": "表 1 · 检测/关节误差",
+          "url": "https://arxiv.org/html/2612.49221v1#S3.T1"
+        },
+        {
+          "label": "表 3 · 几何消融",
+          "url": "https://arxiv.org/html/2612.49221v1#S4.T3"
+        },
+        {
+          "label": "表 4 · 因果时序",
+          "url": "https://arxiv.org/html/2612.49221v1#S4.T4"
+        },
+        {
+          "label": "表 5 · 速度",
+          "url": "https://arxiv.org/html/2612.49221v1#S4.T5"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://depthcore-intelligence.github.io/SHaRe/"
+        },
+        {
+          "label": "代码（非商业）",
+          "url": "https://github.com/DepthCore-Intelligence/SHaRe"
+        },
+        {
+          "label": "权重入口（未运行）",
+          "url": "https://huggingface.co/WalkerCH/SHaRe"
+        },
+        {
+          "label": "Human-1M Glove · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=human-1m-glove"
+        },
+        {
+          "label": "SHOW3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=show3d"
+        },
+        {
+          "label": "HOT3D · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hot3d"
+        },
+        {
+          "label": "EHLE · Ego Hands’ Last Exam · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ehle"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "以显式度量深度、全图视觉和双目表面投影统一单目/双目手姿，在冻结空间网络上进行因果时序细化。",
+      "steps": [
+        {
+          "title": "全图与显式几何",
+          "description": "共享全图上下文，标定视差转换为米制深度，几何缺失用 mask token。"
+        },
+        {
+          "title": "腕深融合",
+          "description": "六层 Transformer 估计 MANO、不确定性以及表面到腕关节偏移。"
+        },
+        {
+          "title": "双眼表面细化",
+          "description": "85 锚点投影到左右图，迭代更新位置、姿势、形状并给出关节不确定性。"
+        },
+        {
+          "title": "因果序列更新",
+          "description": "冻结空间权重，用过往运动与时间间隔更新平移和 SO(3) 旋转，无历史保留单帧结果。"
+        }
+      ],
+      "training": "空间网络通过随机视角 dropout 训练；冻结其权重后训练因果 MLP，16 帧片段。Sparse 为单独训练。",
+      "inference": "Dense 模型同权重支持双目和单目；sparse 双目不运行视差模型但必须有双目标定；输出以左相机为基准。",
+      "figure_reading": "图 2 展示视觉/度量深度解码、表面细化和因果时序。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法图",
+          "url": "https://arxiv.org/html/2612.49221v1#S1.F2"
+        },
+        {
+          "label": "表 2 · 五基准平均",
+          "url": "https://arxiv.org/html/2612.49221v1#S4.T2"
+        }
+      ],
+      "reviewed_at": "2027-01-02"
+    },
+    "figure": {
+      "source": "https://arxiv.org/html/2612.49221v1#S1.F2",
+      "figure_number": "Figure 2",
+      "caption": "图 2 展示视觉/度量深度解码、表面细化和因果时序。",
+      "attribution": "Xinhai Chang、Ziyi Zhao、Yang Bai、Tianle Chen、Tianyi Yang、Yuehan Liu、Yuluyang Xie、Jiaheng Li、Wenzheng Chen",
+      "note": "仅链接原始论文，不转载图像。"
+    },
+    "code_provenance": {
+      "url": "https://github.com/DepthCore-Intelligence/SHaRe",
+      "verified_at": "2027-01-02",
+      "basis": "作者仓库 883fbe68989b70a4d662e95ea79c457ca67b9034 含视频推理和评价入口；dense/sparse 权重说明已发布，模型及代码仅非商业研究、教育和评估；MANO 单独获取。"
+    },
+    "publication_date": "2026-12-30"
+  },
+  {
+    "id": "ho-cap-paper",
+    "title": "HO-Cap: A Capture System and Dataset for 3D Reconstruction and Pose Tracking of Hand-Object Interaction",
+    "authors": [
+      "Jikai Wang",
+      "Qifan Zhang",
+      "Yu-Wei Chao",
+      "Bowen Wen",
+      "Xiaohu Guo",
+      "Yu Xiang"
+    ],
+    "category": "Hand",
+    "dimensions": [
+      "2D",
+      "3D"
+    ],
+    "year": 2025,
+    "venue": "NeurIPS Datasets and Benchmarks",
+    "status": "Published",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f92532079ab50a5db4109ca8f0cb0849-Abstract-Datasets_and_Benchmarks_Track.html",
+    "code": "https://github.com/IRVLUTD/HO-Cap",
+    "summary": "八机 RGB-D 与头戴相机采集自然手物交互，以多视角关键点和几何优化半自动恢复 3D 手物标注。",
+    "tags": [
+      "HO-Cap",
+      "RGB-D",
+      "dataset",
+      "benchmark",
+      "MANO",
+      "HOI"
+    ],
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f92532079ab50a5db4109ca8f0cb0849-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=5",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=9",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=8",
+      "https://irvlutd.github.io/HOCap/#dataset",
+      "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_hpe.json",
+      "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_odet.json",
+      "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_ope.json",
+      "https://arxiv.org/abs/2406.06843"
+    ],
+    "verified_at": "2027-01-02",
+    "doi": "10.52202/085713-5683",
+    "analysis": {
+      "problem": "研究自然手物交互时，昂贵动捕、扫描与人工标注难扩展。",
+      "method": "独立重建刚体物体模型；FoundationPose 初始化，跨视角 RANSAC 与 SDF 优化跟踪物体；MediaPipe 多视角三角化及轨迹补全，拟合 MANO，再联合优化手物 SDF 与时序平滑。",
+      "inputs_outputs": "同步多视角 RGB-D 与头戴记录→手部 21 关节、MANO 网格、物体 6DoF、掩码、标定和投影。",
+      "contribution": "64 段、9 人、64 个物体；72,944 时间帧约对应 656K 九视角帧。表 4 真值手框下 HaMeR MPJPE 28.9 mm、InterWild 57.6、A2J-Transformer 78.7。",
+      "limitations": "半自动拟合而非光学动捕真值；表 3 对 800 个人工审核抽样图像的三角化标注差异，最终左/右手 14.25/11.51 mm，不是模型测试 MPJPE。固定 Toolkit HPE 测试为 2 名留出参与者、7 序列、675 个时间索引、5,400 八视角记录，未证明与表 4 完全相同；PHOIR 单独选 20 段。",
+      "evidence_level": "primary_abstract_and_targeted_fulltext",
+      "evidence_scope": "核对正式/固定版原文、图表及作者公开代码说明；未运行模型。",
+      "verified_at": "2027-01-02",
+      "sources": [
+        {
+          "label": "正式发表（Datasets and Benchmarks Track）",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f92532079ab50a5db4109ca8f0cb0849-Abstract-Datasets_and_Benchmarks_Track.html"
+        },
+        {
+          "label": "图 4 · 标注流程",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=5"
+        },
+        {
+          "label": "表 4 · 手姿基线",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=9"
+        },
+        {
+          "label": "表 2–3 · 数据统计及标注质量",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=8"
+        },
+        {
+          "label": "作者数据与许可",
+          "url": "https://irvlutd.github.io/HOCap/#dataset"
+        },
+        {
+          "label": "HPE 固定划分",
+          "url": "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_hpe.json"
+        },
+        {
+          "label": "ODet / OPE 划分",
+          "url": "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_odet.json"
+        },
+        {
+          "label": "OPE 划分",
+          "url": "https://github.com/IRVLUTD/HO-Cap/blob/576c63ebf3b84dfec8744ba0f021234213bf0dab/config/hocap_ope.json"
+        },
+        {
+          "label": "2024 预印本（同一工作）",
+          "url": "https://arxiv.org/abs/2406.06843"
+        },
+        {
+          "label": "HO-Cap · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho-cap"
+        }
+      ]
+    },
+    "pipeline": {
+      "kind": "method",
+      "overview": "八机 RGB-D 与头戴相机采集自然手物交互，以多视角关键点和几何优化半自动恢复 3D 手物标注。",
+      "steps": [
+        {
+          "title": "标定与物体模型",
+          "description": "校准八个 RealSense 和 HoloLens；Azure Kinect 采物体、SAM2 与 BundleSDF 建模。"
+        },
+        {
+          "title": "物体初始跟踪",
+          "description": "FoundationPose 多视角位姿转到世界坐标，RANSAC 筛除异常。"
+        },
+        {
+          "title": "手部关键点",
+          "description": "MediaPipe 21 点多视角三角化，缺帧插值并拟合 MANO。"
+        },
+        {
+          "title": "几何与时序细化",
+          "description": "物体 SDF、手物联合优化、时序平滑，生成投影和标注。"
+        }
+      ],
+      "training": "标注流水线用预训练检测/重建模块及几何拟合，不是训练一个专用手姿网络；基线均由外部数据训练。",
+      "inference": "在标定的多视角采集上生成数据；原文手姿基准给模型真值框，头戴视角另有不同用途。",
+      "figure_reading": "图 4 展示多视角 RGB-D 到手物位姿的半自动标注流程。",
+      "figure_status": "original_link_only",
+      "sources": [
+        {
+          "label": "原文方法图",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=5"
+        },
+        {
+          "label": "表 4 · 手姿基线",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=9"
+        }
+      ],
+      "reviewed_at": "2027-01-02"
+    },
+    "figure": {
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f92532079ab50a5db4109ca8f0cb0849-Paper-Datasets_and_Benchmarks_Track.pdf#page=5",
+      "figure_number": "Figure 4",
+      "caption": "图 4 展示多视角 RGB-D 到手物位姿的半自动标注流程。",
+      "attribution": "Jikai Wang、Qifan Zhang、Yu-Wei Chao、Bowen Wen、Xiaohu Guo、Yu Xiang",
+      "note": "仅链接原始论文，不转载图像。"
+    },
+    "code_provenance": {
+      "url": "https://github.com/IRVLUTD/HO-Cap",
+      "verified_at": "2027-01-02",
+      "basis": "作者工具包与固定 HPE、对象检测及姿态划分；MANO 独立取得，软件 GPL-3.0。"
+    }
+  },
+  {
     "id": "eventpointmesh-paper",
     "title": "EventPointMesh: Human Mesh Recovery Solely From Event Point Clouds",
     "authors": [
@@ -165,7 +474,7 @@
       "https://zjh21.github.io/PHOIR/",
       "https://arxiv.org/html/2612.48124v1#S5"
     ],
-    "verified_at": "2027-01-01",
+    "verified_at": "2027-01-02",
     "analysis": {
       "problem": "移动头戴相机下，手和物体互相遮挡、大范围移动，单靠二维对齐可能得到错误三维姿态。",
       "method": "微调 VGGT-Ω 获取深度和相机，按掩码采样三维手物点；HOI Transformer 每手预测 80 个 MANO 地标、物体 256 个有序完整点，Kabsch 估计刚体变换，拟合 MANO 并两阶段优化。",
@@ -174,7 +483,7 @@
       "limitations": "ARCTIC 选 22 段固定物体关节的视频，HO-Cap 20 段；非完整测试集。W-MPJPE 对前两帧双手拟合一次相似变换；物体 ATE 另用首帧 GT 深度校尺度。不能称绝对无校正世界误差。作者项目标记代码 soon；数据与权重未核验下载。",
       "evidence_level": "primary_abstract_and_targeted_fulltext",
       "evidence_scope": "定向核对固定 v1 正文、方法和实验表；未运行模型。",
-      "verified_at": "2027-01-01",
+      "verified_at": "2027-01-02",
       "sources": [
         {
           "label": "方法图",
@@ -215,6 +524,10 @@
         {
           "label": "HOI4D · 关联数据",
           "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=hoi4d"
+        },
+        {
+          "label": "HO-Cap · 关联数据",
+          "url": "https://voidvein.github.io/Awesome-Xpose-Datasets/#dataset=ho-cap"
         }
       ]
     },
@@ -52621,7 +52934,7 @@
       "Jie Qin",
       "Nicu Sebe"
     ],
-    "year": 2026,
+    "year": 2027,
     "category": "Human",
     "dimensions": [
       "3D"
@@ -52629,7 +52942,7 @@
     "venue": "TPAMI",
     "status": "Published",
     "url": "https://doi.org/10.1109/TPAMI.2026.3751442",
-    "summary": "MvP 分别去噪关键帧姿态与帧间关节位移，再做端点校正，兼顾空间骨架与连续运动。",
+    "summary": "MvP 分别去噪关键帧姿态与帧间关节位移，再做端点校正，兼顾空间骨架与连续运动。 2026-11-06 在线发表，正式卷期 2027 年 49(1):1858–1873。",
     "tags": [
       "2D-to-3D",
       "diffusion",
@@ -52651,14 +52964,18 @@
       "method": "把关键帧骨架和连续帧之间的关节相对位移分开建模，由两个扩散去噪器分别处理；聚合时约束到相邻关键帧。",
       "inputs_outputs": "二维关键点序列输入，输出三维关节序列；相邻帧位移是辅助表示。",
       "contribution": "公开摘要报告 Human3.6M、MPI-INF-3DHP 和 3DPW 评估，分别描述了零样本的空间表现和目标域适配后的时序表现；不混作同一指标。",
-      "limitations": "目前仅核实在线优先发表与摘要，未确认正式卷页、模型图或可执行代码，也未核验量化结果。",
+      "limitations": "Crossref 已登记 2027 年 49(1):1858–1873（2026-11-06 在线优先）。未确认模型图、可执行代码或量化结果。",
       "sources": [
         "https://doi.org/10.1109/TPAMI.2026.3751442",
-        "https://pubmed.ncbi.nlm.nih.gov/42993644/"
+        "https://pubmed.ncbi.nlm.nih.gov/42993644/",
+        {
+          "label": "正式卷期 Crossref 登记",
+          "url": "https://api.crossref.org/works/10.1109/TPAMI.2026.3751442"
+        }
       ],
       "evidence_level": "primary_abstract",
-      "evidence_scope": "出版社登记与公开摘要；未核查全文图表。",
-      "verified_at": "2026-11-26"
+      "evidence_scope": "出版社 DOI、正式卷期登记与公开摘要；未核查全文图表。",
+      "verified_at": "2027-01-02"
     },
     "pipeline": {
       "kind": "method",
@@ -52701,7 +53018,8 @@
       "source": "https://pubmed.ncbi.nlm.nih.gov/42993644/",
       "caption": "用摘要对照关键帧、位移去噪与端点聚合；未核实架构图。",
       "note": "链接为论文索引及摘要；未确认架构图。"
-    }
+    },
+    "verified_at": "2027-01-02"
   },
   {
     "id": "cohere4d",

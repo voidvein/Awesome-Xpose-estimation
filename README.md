@@ -4,6 +4,12 @@ A curated, non-exhaustive index of 2D and 3D head, hand and human pose estimatio
 
 [Browse the site](https://voidvein.github.io/Awesome-Xpose-estimation/) · [Sources and curation notes](SOURCES.md) · [Detail-page progress](CURATION.md)
 
+## 最近更新 · 2027-01-02（UTC+8）
+
+- 新收录 SHaRe（arXiv），补录 HO-Cap（NeurIPS 2025 Datasets and Benchmarks），累计 526 篇；更正 MvP 正式卷期为 2027 年。
+- [code](https://github.com/DepthCore-Intelligence/SHaRe) **[SHaRe: Stereo 3D Hand Reconstruction from Egocentric Videos in the Wild](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=share-stereo-hand)**
+- [code](https://github.com/IRVLUTD/HO-Cap) **[HO-Cap: A Capture System and Dataset for 3D Reconstruction and Pose Tracking of Hand-Object Interaction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ho-cap-paper)**
+
 ## 最近更新 · 2027-01-01（UTC+8）
 
 - 新收录 ViMo、ByteHand、PHOIR（2026-12-30 预印本），补录 EventPointMesh（TVCG 2025），累计 524 篇；补充 EHR 评测口径。

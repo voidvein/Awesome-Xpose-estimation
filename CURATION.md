@@ -1,6 +1,6 @@
 # 详情页构建进度
 
-更新于 2027-01-01。共 524 篇，已展开 524 篇，其中 67 篇嵌入原图。待展开 0 篇。
+更新于 2027-01-02。共 526 篇，已展开 526 篇，其中 67 篇嵌入原图。待展开 0 篇。
 
 方法页按原文说明数据流、模块、训练与推理。数据集和综述分别说明采集与评测或分类与比较。原图按许可收录，未确认许可的保留原图链接。论文无独立结构图时，链接至对应的算法或方法正文。已在各页注明可核对的原文范围。
 
@@ -78,6 +78,8 @@
 
 ## 已展开并提供原文链接
 
+- [SHaRe: Stereo 3D Hand Reconstruction from Egocentric Videos in the Wild](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=share-stereo-hand)
+- [HO-Cap: A Capture System and Dataset for 3D Reconstruction and Pose Tracking of Hand-Object Interaction](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=ho-cap-paper)
 - [EventPointMesh: Human Mesh Recovery Solely From Event Point Clouds](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=eventpointmesh-paper)
 - [PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=phoir)
 - [ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?](https://voidvein.github.io/Awesome-Xpose-estimation/#paper=bytehand)
